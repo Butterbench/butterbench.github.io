@@ -1,0 +1,156 @@
+# mmWaveStudio Room Blueprint 07 — Living Room 3-Zone: Couch / TV / Door (HLK-LD2450)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   3 independent hardware detection zones + 1 software exclusion box for a
+#   spinning ceiling fan:
+#     - Zone 1 (Couch Seating):   X [-2200..1200] mm, Y [2400..4400] mm
+#     - Zone 2 (TV / Media Area): X [-1400..1000] mm, Y [400..1900] mm
+#     - Zone 3 (Entry Doorway):   X [1300..2900] mm,  Y [800..2600] mm
+#     - Exclusion (Ceiling Fan):  X [-600..600] mm,   Y [1900..2800] mm
+#
+# Mounting Tip:
+#   Mount centered on the TV wall at 1.4-1.8m height facing straight into the room.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: living_room_zones_radar
+  friendly_name: "Living Room 3-Zone Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2450_uart
+  tx_pin: GPIO43
+  rx_pin: GPIO44
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2450:
+  id: ld2450_radar
+  uart_id: ld2450_uart
+
+select:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    zone_type:
+      id: ld2450_zone_type
+      name: "Zone Mode"
+
+binary_sensor:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    has_target:
+      name: "Living Room Raw Presence"
+    has_moving_target:
+      name: "Living Room Moving Target"
+    has_still_target:
+      name: "Living Room Still Target"
+  - platform: template
+    name: "Living Room Presence (Fan Excluded)"
+    filters:
+      - delayed_off: 5s
+    lambda: |-
+      auto in_excl = [](float x, float y) {
+        return (x >= -600 && x <= 600 && y >= 1900 && y <= 2800);
+      };
+      bool t1 = !isnan(id(t1_x).state) && id(t1_y).state > 0 && !in_excl(id(t1_x).state, id(t1_y).state);
+      bool t2 = !isnan(id(t2_x).state) && id(t2_y).state > 0 && !in_excl(id(t2_x).state, id(t2_y).state);
+      bool t3 = !isnan(id(t3_x).state) && id(t3_y).state > 0 && !in_excl(id(t3_x).state, id(t3_y).state);
+      return t1 || t2 || t3;
+
+sensor:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    target_count:
+      name: "Target Count"
+    target_1:
+      x:
+        id: t1_x
+        name: "Target 1 X"
+      y:
+        id: t1_y
+        name: "Target 1 Y"
+      speed:
+        name: "Target 1 Speed"
+    target_2:
+      x:
+        id: t2_x
+        name: "Target 2 X"
+      y:
+        id: t2_y
+        name: "Target 2 Y"
+      speed:
+        name: "Target 2 Speed"
+    target_3:
+      x:
+        id: t3_x
+        name: "Target 3 X"
+      y:
+        id: t3_y
+        name: "Target 3 Y"
+      speed:
+        name: "Target 3 Speed"
+    zone_1:
+      target_count:
+        name: "Couch Zone Targets"
+    zone_2:
+      target_count:
+        name: "TV Console Zone Targets"
+    zone_3:
+      target_count:
+        name: "Entry Doorway Targets"
+
+number:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    presence_timeout:
+      id: ld2450_presence_timeout
+      name: "Presence Timeout"
+    zone_1: # Couch Zone (-2200,2400) to (1200,4400) mm
+      x1: { id: z1_x1, name: "Couch X1" }
+      y1: { id: z1_y1, name: "Couch Y1" }
+      x2: { id: z1_x2, name: "Couch X2" }
+      y2: { id: z1_y2, name: "Couch Y2" }
+    zone_2: # TV Console Zone (-1400,400) to (1000,1900) mm
+      x1: { id: z2_x1, name: "TV Console X1" }
+      y1: { id: z2_y1, name: "TV Console Y1" }
+      x2: { id: z2_x2, name: "TV Console X2" }
+      y2: { id: z2_y2, name: "TV Console Y2" }
+    zone_3: # Entry Doorway Zone (1300,800) to (2900,2600) mm
+      x1: { id: z3_x1, name: "Doorway X1" }
+      y1: { id: z3_y1, name: "Doorway Y1" }
+      x2: { id: z3_x2, name: "Doorway X2" }
+      y2: { id: z3_y2, name: "Doorway Y2" }
+
+button:
+  - platform: template
+    name: "Apply Suggested Living Room Zones"
+    on_press:
+      - select.set:
+          id: ld2450_zone_type
+          option: "Detection"
+      - number.set: { id: z1_x1, value: -2200 }
+      - number.set: { id: z1_y1, value: 2400 }
+      - number.set: { id: z1_x2, value: 1200 }
+      - number.set: { id: z1_y2, value: 4400 }
+      - number.set: { id: z2_x1, value: -1400 }
+      - number.set: { id: z2_y1, value: 400 }
+      - number.set: { id: z2_x2, value: 1000 }
+      - number.set: { id: z2_y2, value: 1900 }
+      - number.set: { id: z3_x1, value: 1300 }
+      - number.set: { id: z3_y1, value: 800 }
+      - number.set: { id: z3_x2, value: 2900 }
+      - number.set: { id: z3_y2, value: 2600 }

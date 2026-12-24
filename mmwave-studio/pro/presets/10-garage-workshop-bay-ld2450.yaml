@@ -1,0 +1,159 @@
+# mmWaveStudio Room Blueprint 10 — Garage & Workshop Bay (HLK-LD2450)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Tracks workbench tasks, EV/tool bay activity, and side-door entry and is
+#   meant to ignore metal garage door panel vibration & opener track movement:
+#     - Zone 1 (Workbench):        X [-2600..-700] mm, Y [600..2200] mm
+#     - Zone 2 (EV / Tool Bay):    X [-600..1800] mm,  Y [1600..4400] mm
+#     - Zone 3 (Side Door Entry):  X [1900..3100] mm,  Y [500..2100] mm
+#     - Exclusion (Garage Door):   X [-2800..2800] mm, Y [4600..5900] mm
+#
+# Mounting Tip:
+#   Mount on the rear workshop wall at 1.8m height pointing toward the EV bay
+#   and side door. Keep the overhead metal garage door track inside the Y>=4600
+#   exclusion box so that a door rattling in the wind is less likely to count
+#   as presence.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: garage_workshop_radar
+  friendly_name: "Garage Workshop Bay Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2450_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2450:
+  id: ld2450_radar
+  uart_id: ld2450_uart
+
+select:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    zone_type:
+      id: ld2450_zone_type
+      name: "Zone Mode"
+
+binary_sensor:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    has_target:
+      name: "Garage Raw Presence"
+    has_moving_target:
+      name: "Garage Moving Target"
+    has_still_target:
+      name: "Garage Still Target"
+  - platform: template
+    name: "Garage Presence (Overhead Door Excluded)"
+    filters:
+      - delayed_off: 5s
+    lambda: |-
+      auto in_excl = [](float x, float y) {
+        return (x >= -2800 && x <= 2800 && y >= 4600 && y <= 5900);
+      };
+      bool t1 = !isnan(id(t1_x).state) && id(t1_y).state > 0 && !in_excl(id(t1_x).state, id(t1_y).state);
+      bool t2 = !isnan(id(t2_x).state) && id(t2_y).state > 0 && !in_excl(id(t2_x).state, id(t2_y).state);
+      bool t3 = !isnan(id(t3_x).state) && id(t3_y).state > 0 && !in_excl(id(t3_x).state, id(t3_y).state);
+      return t1 || t2 || t3;
+
+sensor:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    target_count:
+      name: "Target Count"
+    target_1:
+      x:
+        id: t1_x
+        name: "Target 1 X"
+      y:
+        id: t1_y
+        name: "Target 1 Y"
+      speed:
+        name: "Target 1 Speed"
+    target_2:
+      x:
+        id: t2_x
+        name: "Target 2 X"
+      y:
+        id: t2_y
+        name: "Target 2 Y"
+      speed:
+        name: "Target 2 Speed"
+    target_3:
+      x:
+        id: t3_x
+        name: "Target 3 X"
+      y:
+        id: t3_y
+        name: "Target 3 Y"
+      speed:
+        name: "Target 3 Speed"
+    zone_1:
+      target_count:
+        name: "Workbench Zone Targets"
+    zone_2:
+      target_count:
+        name: "EV Tool Bay Targets"
+    zone_3:
+      target_count:
+        name: "Side Door Entry Targets"
+
+number:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    presence_timeout:
+      id: ld2450_presence_timeout
+      name: "Presence Timeout"
+    zone_1: # Workbench (-2600,600) to (-700,2200) mm
+      x1: { id: z1_x1, name: "Workbench X1" }
+      y1: { id: z1_y1, name: "Workbench Y1" }
+      x2: { id: z1_x2, name: "Workbench X2" }
+      y2: { id: z1_y2, name: "Workbench Y2" }
+    zone_2: # EV / Tool Bay (-600,1600) to (1800,4400) mm
+      x1: { id: z2_x1, name: "EV Bay X1" }
+      y1: { id: z2_y1, name: "EV Bay Y1" }
+      x2: { id: z2_x2, name: "EV Bay X2" }
+      y2: { id: z2_y2, name: "EV Bay Y2" }
+    zone_3: # Side Door Entry (1900,500) to (3100,2100) mm
+      x1: { id: z3_x1, name: "Side Door X1" }
+      y1: { id: z3_y1, name: "Side Door Y1" }
+      x2: { id: z3_x2, name: "Side Door X2" }
+      y2: { id: z3_y2, name: "Side Door Y2" }
+
+button:
+  - platform: template
+    name: "Apply Suggested Garage Bay Zones"
+    on_press:
+      - select.set:
+          id: ld2450_zone_type
+          option: "Detection"
+      - number.set: { id: z1_x1, value: -2600 }
+      - number.set: { id: z1_y1, value: 600 }
+      - number.set: { id: z1_x2, value: -700 }
+      - number.set: { id: z1_y2, value: 2200 }
+      - number.set: { id: z2_x1, value: -600 }
+      - number.set: { id: z2_y1, value: 1600 }
+      - number.set: { id: z2_x2, value: 1800 }
+      - number.set: { id: z2_y2, value: 4400 }
+      - number.set: { id: z3_x1, value: 1900 }
+      - number.set: { id: z3_y1, value: 500 }
+      - number.set: { id: z3_x2, value: 3100 }
+      - number.set: { id: z3_y2, value: 2100 }

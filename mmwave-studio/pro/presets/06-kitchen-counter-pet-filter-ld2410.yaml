@@ -1,0 +1,174 @@
+# mmWaveStudio Room Blueprint 06 — Kitchen Counter Pet Filter (HLK-LD2410)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Meant to notice adults cooking & prep along kitchen counters (g1-g3, 0.75m-3.00m)
+#   and to ignore floor-level pets and refrigerator/dishwasher compressor
+#   rumble (raised move/still thresholds on g4-g6 + counter-height aiming).
+#
+# Mounting Tip:
+#   Mount at upper-cabinet height (1.65-1.85m) angled horizontally across the
+#   countertops rather than downward at the floor so that small dogs/cats are more likely
+#   to stay below the main radar lobe.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: kitchen_counter_radar
+  friendly_name: "Kitchen Counter Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2410_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  id: ld2410_radar
+  uart_id: ld2410_uart
+
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    has_target:
+      name: "Kitchen Presence"
+    has_moving_target:
+      name: "Kitchen Moving Target"
+    has_still_target:
+      name: "Kitchen Still Target"
+
+sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    moving_distance:
+      name: "Moving Distance"
+    still_distance:
+      name: "Still Distance"
+    detection_distance:
+      name: "Detection Distance"
+    moving_energy:
+      name: "Moving Energy"
+    still_energy:
+      name: "Still Energy"
+
+switch:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    engineering_mode:
+      name: "Engineering Mode"
+
+number:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    timeout:
+      id: ld2410_timeout
+      name: "Absence Timeout"
+    max_move_distance_gate:
+      id: ld2410_max_move_gate
+      name: "Max Move Distance Gate"
+    max_still_distance_gate:
+      id: ld2410_max_still_gate
+      name: "Max Still Distance Gate"
+    g0: # 0.00m - 0.75m (cabinet mount proximity; suggested: move=60, still=100)
+      move_threshold:
+        id: ld2410_g0_move_thr
+        name: "Gate 0 Move Threshold"
+      still_threshold:
+        id: ld2410_g0_still_thr
+        name: "Gate 0 Still Threshold"
+    g1: # 0.75m - 1.50m (prep counter near; suggested: move=52, still=42)
+      move_threshold:
+        id: ld2410_g1_move_thr
+        name: "Gate 1 Move Threshold"
+      still_threshold:
+        id: ld2410_g1_still_thr
+        name: "Gate 1 Still Threshold"
+    g2: # 1.50m - 2.25m (sink & stove counter; suggested: move=50, still=38)
+      move_threshold:
+        id: ld2410_g2_move_thr
+        name: "Gate 2 Move Threshold"
+      still_threshold:
+        id: ld2410_g2_still_thr
+        name: "Gate 2 Still Threshold"
+    g3: # 2.25m - 3.00m (island / main walkway; suggested: move=54, still=40)
+      move_threshold:
+        id: ld2410_g3_move_thr
+        name: "Gate 3 Move Threshold"
+      still_threshold:
+        id: ld2410_g3_still_thr
+        name: "Gate 3 Still Threshold"
+    g4: # 3.00m - 3.75m (fridge compressor & pet bowl notch; suggested: move=68, still=64)
+      move_threshold:
+        id: ld2410_g4_move_thr
+        name: "Gate 4 Move Threshold"
+      still_threshold:
+        id: ld2410_g4_still_thr
+        name: "Gate 4 Still Threshold"
+    g5: # 3.75m - 4.50m (pet floor traffic & appliance hum; suggested: move=72, still=68)
+      move_threshold:
+        id: ld2410_g5_move_thr
+        name: "Gate 5 Move Threshold"
+      still_threshold:
+        id: ld2410_g5_still_thr
+        name: "Gate 5 Still Threshold"
+    g6: # 4.50m - 5.25m (meant to ignore dining edge; suggested: move=85, still=85)
+      move_threshold:
+        id: ld2410_g6_move_thr
+        name: "Gate 6 Move Threshold"
+      still_threshold:
+        id: ld2410_g6_still_thr
+        name: "Gate 6 Still Threshold"
+    g7: # 5.25m - 6.00m (masked; suggested: move=95, still=95)
+      move_threshold:
+        id: ld2410_g7_move_thr
+        name: "Gate 7 Move Threshold"
+      still_threshold:
+        id: ld2410_g7_still_thr
+        name: "Gate 7 Still Threshold"
+    g8: # 6.00m - 6.75m (masked; suggested: move=100, still=100)
+      move_threshold:
+        id: ld2410_g8_move_thr
+        name: "Gate 8 Move Threshold"
+      still_threshold:
+        id: ld2410_g8_still_thr
+        name: "Gate 8 Still Threshold"
+
+button:
+  - platform: template
+    name: "Apply Suggested Kitchen Pet Filter Thresholds"
+    on_press:
+      - number.set: { id: ld2410_timeout, value: 15 }
+      - number.set: { id: ld2410_max_move_gate, value: 5 }
+      - number.set: { id: ld2410_max_still_gate, value: 5 }
+      - number.set: { id: ld2410_g0_move_thr, value: 60 }
+      - number.set: { id: ld2410_g0_still_thr, value: 100 }
+      - number.set: { id: ld2410_g1_move_thr, value: 52 }
+      - number.set: { id: ld2410_g1_still_thr, value: 42 }
+      - number.set: { id: ld2410_g2_move_thr, value: 50 }
+      - number.set: { id: ld2410_g2_still_thr, value: 38 }
+      - number.set: { id: ld2410_g3_move_thr, value: 54 }
+      - number.set: { id: ld2410_g3_still_thr, value: 40 }
+      - number.set: { id: ld2410_g4_move_thr, value: 68 }
+      - number.set: { id: ld2410_g4_still_thr, value: 64 }
+      - number.set: { id: ld2410_g5_move_thr, value: 72 }
+      - number.set: { id: ld2410_g5_still_thr, value: 68 }
+      - number.set: { id: ld2410_g6_move_thr, value: 85 }
+      - number.set: { id: ld2410_g6_still_thr, value: 85 }
+      - number.set: { id: ld2410_g7_move_thr, value: 95 }
+      - number.set: { id: ld2410_g7_still_thr, value: 95 }
+      - number.set: { id: ld2410_g8_move_thr, value: 100 }
+      - number.set: { id: ld2410_g8_still_thr, value: 100 }

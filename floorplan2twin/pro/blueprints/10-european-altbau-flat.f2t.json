@@ -1,0 +1,608 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "european-altbau-flat",
+    "version": 1,
+    "name": "European Altbau Flat",
+    "subtitle": "Pro blueprint · 7 rooms · classic 3.4 m high-ceiling corridor apartment",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "salon",
+        "name": "Street Salon",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            4.8,
+            0
+          ],
+          [
+            4.8,
+            4.6
+          ],
+          [
+            0,
+            4.6
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "dining_parlor",
+        "name": "Dining Parlor",
+        "kind": "dining",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#34d399",
+        "poly": [
+          [
+            4.8,
+            0
+          ],
+          [
+            9.2,
+            0
+          ],
+          [
+            9.2,
+            4.6
+          ],
+          [
+            4.8,
+            4.6
+          ]
+        ],
+        "entities": {
+          "light": "light.dining",
+          "climate": "climate.dining",
+          "temp": "sensor.dining_temp"
+        }
+      },
+      {
+        "id": "study",
+        "name": "Corner Library Study",
+        "kind": "office",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#60a5fa",
+        "poly": [
+          [
+            9.2,
+            0
+          ],
+          [
+            13.2,
+            0
+          ],
+          [
+            13.2,
+            4.6
+          ],
+          [
+            9.2,
+            4.6
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "corridor",
+        "name": "Grand Altbau Corridor",
+        "kind": "hallway",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#818cf8",
+        "poly": [
+          [
+            0,
+            4.6
+          ],
+          [
+            13.2,
+            4.6
+          ],
+          [
+            13.2,
+            6.2
+          ],
+          [
+            0,
+            6.2
+          ]
+        ],
+        "entities": {
+          "light": "light.hallway",
+          "climate": "climate.hallway",
+          "temp": "sensor.hallway_temp"
+        }
+      },
+      {
+        "id": "kitchen",
+        "name": "Courtyard Eat-In Kitchen",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            0,
+            6.2
+          ],
+          [
+            4.6,
+            6.2
+          ],
+          [
+            4.6,
+            9.6
+          ],
+          [
+            0,
+            9.6
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "bath",
+        "name": "Tall Altbau Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            4.6,
+            6.2
+          ],
+          [
+            7.6,
+            6.2
+          ],
+          [
+            7.6,
+            9.6
+          ],
+          [
+            4.6,
+            9.6
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "bedroom",
+        "name": "Quiet Courtyard Bedroom",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 3.4,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            7.6,
+            6.2
+          ],
+          [
+            13.2,
+            6.2
+          ],
+          [
+            13.2,
+            9.6
+          ],
+          [
+            7.6,
+            9.6
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "ab_sofa",
+        "kind": "furniture",
+        "label": "Velvet Altbau Sofa",
+        "x": 0.65,
+        "y": 1.2,
+        "z": 0.0,
+        "w": 2.55,
+        "d": 0.98,
+        "h": 0.8,
+        "color": "#475569"
+      },
+      {
+        "id": "ab_coffee",
+        "kind": "furniture",
+        "label": "Herringbone Coffee Table",
+        "x": 1.25,
+        "y": 2.5,
+        "z": 0.0,
+        "w": 1.35,
+        "d": 0.72,
+        "h": 0.44,
+        "color": "#b45309"
+      },
+      {
+        "id": "ab_dining",
+        "kind": "furniture",
+        "label": "Grand Oak Dining Table",
+        "x": 5.65,
+        "y": 1.65,
+        "z": 0.0,
+        "w": 2.6,
+        "d": 1.1,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "ab_desk",
+        "kind": "furniture",
+        "label": "Library Desk",
+        "x": 10.1,
+        "y": 1.45,
+        "z": 0.0,
+        "w": 1.95,
+        "d": 0.85,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "ab_books",
+        "kind": "furniture",
+        "label": "Floor-to-Ceiling Bookcase",
+        "x": 12.6,
+        "y": 0.65,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 3.3,
+        "h": 2.95,
+        "color": "#64748b"
+      },
+      {
+        "id": "ab_k_run",
+        "kind": "furniture",
+        "label": "Galley Kitchen Run",
+        "x": 0.25,
+        "y": 8.75,
+        "z": 0.0,
+        "w": 3.9,
+        "d": 0.65,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "ab_k_tbl",
+        "kind": "furniture",
+        "label": "Breakfast Table",
+        "x": 1.2,
+        "y": 6.95,
+        "z": 0.0,
+        "w": 1.5,
+        "d": 0.85,
+        "h": 0.75,
+        "color": "#b45309"
+      },
+      {
+        "id": "ab_tub",
+        "kind": "furniture",
+        "label": "Clawfoot Tub",
+        "x": 4.95,
+        "y": 8.45,
+        "z": 0.0,
+        "w": 1.75,
+        "d": 0.8,
+        "h": 0.62,
+        "color": "#0284c7"
+      },
+      {
+        "id": "ab_vanity",
+        "kind": "furniture",
+        "label": "Tall Mirror Vanity",
+        "x": 5.05,
+        "y": 6.5,
+        "z": 0.0,
+        "w": 1.25,
+        "d": 0.5,
+        "h": 0.86,
+        "color": "#64748b"
+      },
+      {
+        "id": "ab_bed",
+        "kind": "furniture",
+        "label": "Courtyard King Bed",
+        "x": 9.6,
+        "y": 7.0,
+        "z": 0.0,
+        "w": 2.2,
+        "d": 1.95,
+        "h": 0.58,
+        "color": "#6366f1"
+      },
+      {
+        "id": "ab_wardrobe",
+        "kind": "furniture",
+        "label": "3m Altbau Wardrobe",
+        "x": 7.9,
+        "y": 6.45,
+        "z": 0.0,
+        "w": 0.65,
+        "d": 2.75,
+        "h": 2.65,
+        "color": "#475569"
+      },
+      {
+        "id": "ab_fdoor",
+        "kind": "door",
+        "label": "Double-Leaf Entry Door",
+        "x": 0.0,
+        "y": 4.9,
+        "z": 0.0,
+        "w": 0.16,
+        "d": 1.05,
+        "h": 2.45,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "ab_win1",
+        "kind": "window",
+        "label": "Tall Casement 1",
+        "x": 1.2,
+        "y": 0.0,
+        "z": 0.8,
+        "w": 1.9,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "ab_win2",
+        "kind": "window",
+        "label": "Tall Casement 2",
+        "x": 6.0,
+        "y": 0.0,
+        "z": 0.8,
+        "w": 1.9,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "ab_win3",
+        "kind": "window",
+        "label": "Tall Casement 3",
+        "x": 10.2,
+        "y": 0.0,
+        "z": 0.8,
+        "w": 1.9,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#38bdf8"
+      }
+    ],
+    "devices": [
+      {
+        "id": "ab_radar_cor",
+        "kind": "radar",
+        "label": "Corridor Spine LD2410",
+        "room": "corridor",
+        "x": 0.45,
+        "y": 5.4,
+        "z": 1.55,
+        "entity": "binary_sensor.hallway_radar",
+        "yaw_deg": 0,
+        "range_m": 5.5,
+        "fov_deg": 48
+      },
+      {
+        "id": "ab_radar_sal",
+        "kind": "radar",
+        "label": "Salon Corner mmWave",
+        "room": "salon",
+        "x": 4.55,
+        "y": 0.35,
+        "z": 1.5,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 135,
+        "range_m": 4.6,
+        "fov_deg": 78
+      },
+      {
+        "id": "ab_door_cnt",
+        "kind": "sensor",
+        "label": "Altbau Entry Contact",
+        "room": "corridor",
+        "x": 0.25,
+        "y": 5.4,
+        "z": 1.25,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "ab_spk_sal",
+        "kind": "speaker",
+        "label": "Salon Smart Speaker",
+        "room": "salon",
+        "x": 2.4,
+        "y": 4.25,
+        "z": 1.15,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "ab_spk_kit",
+        "kind": "speaker",
+        "label": "Kitchen Radio Pod",
+        "room": "kitchen",
+        "x": 2.2,
+        "y": 9.1,
+        "z": 1.05,
+        "entity": "media_player.kitchen_speaker"
+      },
+      {
+        "id": "ab_l_sal",
+        "kind": "light",
+        "label": "Salon Stucco Chandelier",
+        "room": "salon",
+        "x": 2.4,
+        "y": 2.3,
+        "z": 3.05,
+        "entity": "light.living"
+      },
+      {
+        "id": "ab_l_din",
+        "kind": "light",
+        "label": "Dining Parlor Pendant",
+        "room": "dining_parlor",
+        "x": 7.0,
+        "y": 2.3,
+        "z": 2.95,
+        "entity": "light.dining"
+      },
+      {
+        "id": "ab_l_std",
+        "kind": "light",
+        "label": "Study Brass Lamp",
+        "room": "study",
+        "x": 11.2,
+        "y": 2.3,
+        "z": 3.05,
+        "entity": "light.office"
+      },
+      {
+        "id": "ab_l_cor",
+        "kind": "light",
+        "label": "Corridor Gallery Spots",
+        "room": "corridor",
+        "x": 6.6,
+        "y": 5.4,
+        "z": 3.25,
+        "entity": "light.hallway"
+      },
+      {
+        "id": "ab_l_kit",
+        "kind": "light",
+        "label": "Kitchen Ceiling Globe",
+        "room": "kitchen",
+        "x": 2.3,
+        "y": 7.9,
+        "z": 3.15,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "ab_l_bed",
+        "kind": "light",
+        "label": "Bedroom Soft Pendant",
+        "room": "bedroom",
+        "x": 10.4,
+        "y": 7.9,
+        "z": 3.1,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "ab_trv_sal",
+        "kind": "thermostat",
+        "label": "Salon Cast-Iron TRV",
+        "room": "salon",
+        "x": 2.15,
+        "y": 0.22,
+        "z": 0.65,
+        "entity": "climate.living"
+      },
+      {
+        "id": "ab_trv_din",
+        "kind": "thermostat",
+        "label": "Parlor Radiator TRV",
+        "room": "dining_parlor",
+        "x": 6.95,
+        "y": 0.22,
+        "z": 0.65,
+        "entity": "climate.dining"
+      },
+      {
+        "id": "ab_trv_std",
+        "kind": "thermostat",
+        "label": "Study Radiator TRV",
+        "room": "study",
+        "x": 11.15,
+        "y": 0.22,
+        "z": 0.65,
+        "entity": "climate.office"
+      },
+      {
+        "id": "ab_trv_bed",
+        "kind": "thermostat",
+        "label": "Bedroom Radiator TRV",
+        "room": "bedroom",
+        "x": 10.6,
+        "y": 9.38,
+        "z": 0.65,
+        "entity": "climate.bedroom"
+      },
+      {
+        "id": "ab_washer",
+        "kind": "washer",
+        "label": "Bath Stacked Washer",
+        "room": "bath",
+        "x": 6.85,
+        "y": 6.75,
+        "z": 0.6,
+        "entity": "sensor.washer_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "salon",
+        "to": "dining_parlor",
+        "label": "Classic Flügeltür double doors"
+      },
+      {
+        "from": "dining_parlor",
+        "to": "study",
+        "label": "Parlor connecting door"
+      },
+      {
+        "from": "corridor",
+        "to": "salon",
+        "label": "Corridor spine bleed"
+      },
+      {
+        "from": "corridor",
+        "to": "kitchen",
+        "label": "Kitchen doorway"
+      },
+      {
+        "from": "corridor",
+        "to": "bedroom",
+        "label": "Quiet wing door"
+      }
+    ]
+  }
+}

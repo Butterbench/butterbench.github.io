@@ -1,0 +1,782 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "nordic-loft",
+    "version": 1,
+    "name": "Nordic Split-Level Loft",
+    "subtitle": "Pro blueprint · 7 rooms · split-level sunken living (-0.6 m)",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "living",
+        "name": "Living Studio",
+        "kind": "living",
+        "floor_z": -0.6,
+        "wall_h": 3.1,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            5.2,
+            0
+          ],
+          [
+            5.2,
+            4.4
+          ],
+          [
+            0,
+            4.4
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "hallway",
+        "name": "Central Hallway",
+        "kind": "hallway",
+        "floor_z": 0.0,
+        "wall_h": 2.5,
+        "color": "#818cf8",
+        "poly": [
+          [
+            7.4,
+            0
+          ],
+          [
+            8.8,
+            0
+          ],
+          [
+            8.8,
+            4.4
+          ],
+          [
+            5.2,
+            4.4
+          ],
+          [
+            5.2,
+            1.8
+          ],
+          [
+            7.4,
+            1.8
+          ]
+        ],
+        "entities": {
+          "light": "light.hallway",
+          "climate": "climate.hallway",
+          "temp": "sensor.hallway_temp"
+        }
+      },
+      {
+        "id": "dining",
+        "name": "Dining Alcove",
+        "kind": "dining",
+        "floor_z": 0.0,
+        "wall_h": 2.5,
+        "color": "#34d399",
+        "poly": [
+          [
+            5.2,
+            4.4
+          ],
+          [
+            8.8,
+            4.4
+          ],
+          [
+            8.8,
+            7.2
+          ],
+          [
+            5.2,
+            7.2
+          ]
+        ],
+        "entities": {
+          "light": "light.dining",
+          "climate": "climate.dining",
+          "temp": "sensor.dining_temp"
+        }
+      },
+      {
+        "id": "kitchen",
+        "name": "Open Kitchen",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 2.5,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            8.8,
+            4.4
+          ],
+          [
+            12.0,
+            4.4
+          ],
+          [
+            12.0,
+            7.2
+          ],
+          [
+            8.8,
+            7.2
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "bedroom",
+        "name": "Primary Bedroom",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 2.5,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            8.8,
+            0
+          ],
+          [
+            12.0,
+            0
+          ],
+          [
+            12.0,
+            4.4
+          ],
+          [
+            8.8,
+            4.4
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      },
+      {
+        "id": "office",
+        "name": "Home Office",
+        "kind": "office",
+        "floor_z": 0.0,
+        "wall_h": 2.5,
+        "color": "#60a5fa",
+        "poly": [
+          [
+            0,
+            4.4
+          ],
+          [
+            5.2,
+            4.4
+          ],
+          [
+            5.2,
+            7.2
+          ],
+          [
+            0,
+            7.2
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "bath",
+        "name": "Nordic Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.5,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            5.2,
+            0
+          ],
+          [
+            7.4,
+            0
+          ],
+          [
+            7.4,
+            1.8
+          ],
+          [
+            5.2,
+            1.8
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "nl_st1",
+        "kind": "stair",
+        "label": "Oak Step 1",
+        "x": 4.4,
+        "y": 2.15,
+        "z": -0.6,
+        "w": 0.2,
+        "d": 1.55,
+        "h": 0.15,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "nl_st2",
+        "kind": "stair",
+        "label": "Oak Step 2",
+        "x": 4.6,
+        "y": 2.15,
+        "z": -0.6,
+        "w": 0.2,
+        "d": 1.55,
+        "h": 0.3,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "nl_st3",
+        "kind": "stair",
+        "label": "Oak Step 3",
+        "x": 4.8,
+        "y": 2.15,
+        "z": -0.6,
+        "w": 0.2,
+        "d": 1.55,
+        "h": 0.45,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "nl_st4",
+        "kind": "stair",
+        "label": "Oak Step 4",
+        "x": 5.0,
+        "y": 2.15,
+        "z": -0.6,
+        "w": 0.2,
+        "d": 1.55,
+        "h": 0.6,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "nl_sofa",
+        "kind": "furniture",
+        "label": "Modular Sofa",
+        "x": 0.45,
+        "y": 0.65,
+        "z": -0.6,
+        "w": 2.45,
+        "d": 0.92,
+        "h": 0.78,
+        "color": "#475569"
+      },
+      {
+        "id": "nl_chaise",
+        "kind": "furniture",
+        "label": "Sofa Chaise",
+        "x": 0.45,
+        "y": 1.57,
+        "z": -0.6,
+        "w": 0.95,
+        "d": 1.05,
+        "h": 0.5,
+        "color": "#475569"
+      },
+      {
+        "id": "nl_coffee",
+        "kind": "furniture",
+        "label": "Oak Coffee Table",
+        "x": 1.7,
+        "y": 1.95,
+        "z": -0.6,
+        "w": 1.25,
+        "d": 0.7,
+        "h": 0.4,
+        "color": "#b45309"
+      },
+      {
+        "id": "nl_media",
+        "kind": "furniture",
+        "label": "Media Console",
+        "x": 0.75,
+        "y": 3.78,
+        "z": -0.6,
+        "w": 2.4,
+        "d": 0.44,
+        "h": 0.54,
+        "color": "#64748b"
+      },
+      {
+        "id": "nl_chair",
+        "kind": "furniture",
+        "label": "Lounge Chair",
+        "x": 3.3,
+        "y": 0.8,
+        "z": -0.6,
+        "w": 0.82,
+        "d": 0.82,
+        "h": 0.76,
+        "color": "#d97706"
+      },
+      {
+        "id": "nl_win_liv",
+        "kind": "window",
+        "label": "South Panorama",
+        "x": 0.75,
+        "y": 0.0,
+        "z": -0.1,
+        "w": 3.5,
+        "d": 0.12,
+        "h": 1.95,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "nl_bench",
+        "kind": "furniture",
+        "label": "Entry Bench",
+        "x": 5.55,
+        "y": 3.85,
+        "z": 0.0,
+        "w": 1.3,
+        "d": 0.42,
+        "h": 0.48,
+        "color": "#b45309"
+      },
+      {
+        "id": "nl_door",
+        "kind": "door",
+        "label": "Front Door",
+        "x": 7.62,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.96,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "nl_dining",
+        "kind": "furniture",
+        "label": "Nordic Dining Table",
+        "x": 6.0,
+        "y": 5.15,
+        "z": 0.0,
+        "w": 2.0,
+        "d": 1.0,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "nl_credenza",
+        "kind": "furniture",
+        "label": "Credenza",
+        "x": 5.5,
+        "y": 6.66,
+        "z": 0.0,
+        "w": 1.8,
+        "d": 0.42,
+        "h": 0.84,
+        "color": "#64748b"
+      },
+      {
+        "id": "nl_k_north",
+        "kind": "furniture",
+        "label": "Kitchen Counter",
+        "x": 9.0,
+        "y": 6.46,
+        "z": 0.0,
+        "w": 2.85,
+        "d": 0.64,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "nl_k_east",
+        "kind": "furniture",
+        "label": "Appliance Wall",
+        "x": 11.24,
+        "y": 4.82,
+        "z": 0.0,
+        "w": 0.64,
+        "d": 1.64,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "nl_island",
+        "kind": "furniture",
+        "label": "Kitchen Island",
+        "x": 9.15,
+        "y": 4.95,
+        "z": 0.0,
+        "w": 1.55,
+        "d": 0.76,
+        "h": 0.92,
+        "color": "#475569"
+      },
+      {
+        "id": "nl_win_kit",
+        "kind": "window",
+        "label": "Kitchen Window",
+        "x": 9.45,
+        "y": 7.08,
+        "z": 0.95,
+        "w": 1.85,
+        "d": 0.12,
+        "h": 1.15,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "nl_bed",
+        "kind": "furniture",
+        "label": "Queen Platform Bed",
+        "x": 9.65,
+        "y": 1.2,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 1.75,
+        "h": 0.56,
+        "color": "#6366f1"
+      },
+      {
+        "id": "nl_wardrobe",
+        "kind": "furniture",
+        "label": "Built-in Wardrobe",
+        "x": 9.05,
+        "y": 3.7,
+        "z": 0.0,
+        "w": 2.4,
+        "d": 0.58,
+        "h": 2.1,
+        "color": "#475569"
+      },
+      {
+        "id": "nl_night",
+        "kind": "furniture",
+        "label": "Nightstand",
+        "x": 11.15,
+        "y": 0.5,
+        "z": 0.0,
+        "w": 0.52,
+        "d": 0.45,
+        "h": 0.5,
+        "color": "#b45309"
+      },
+      {
+        "id": "nl_win_bed",
+        "kind": "window",
+        "label": "East Window",
+        "x": 11.88,
+        "y": 1.35,
+        "z": 0.75,
+        "w": 0.12,
+        "d": 1.65,
+        "h": 1.35,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "nl_desk",
+        "kind": "furniture",
+        "label": "Standing Desk",
+        "x": 0.65,
+        "y": 5.95,
+        "z": 0.0,
+        "w": 1.8,
+        "d": 0.8,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "nl_ochair",
+        "kind": "furniture",
+        "label": "Task Chair",
+        "x": 1.25,
+        "y": 5.2,
+        "z": 0.0,
+        "w": 0.62,
+        "d": 0.62,
+        "h": 0.92,
+        "color": "#334155"
+      },
+      {
+        "id": "nl_shelf",
+        "kind": "furniture",
+        "label": "Oak Bookshelf",
+        "x": 3.15,
+        "y": 6.66,
+        "z": 0.0,
+        "w": 1.65,
+        "d": 0.38,
+        "h": 1.9,
+        "color": "#64748b"
+      },
+      {
+        "id": "nl_win_off",
+        "kind": "window",
+        "label": "Office Window",
+        "x": 0.8,
+        "y": 7.08,
+        "z": 0.8,
+        "w": 1.9,
+        "d": 0.12,
+        "h": 1.3,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "nl_tub",
+        "kind": "furniture",
+        "label": "Soaking Tub",
+        "x": 5.34,
+        "y": 0.14,
+        "z": 0.0,
+        "w": 1.45,
+        "d": 0.74,
+        "h": 0.56,
+        "color": "#0284c7"
+      },
+      {
+        "id": "nl_vanity",
+        "kind": "furniture",
+        "label": "Vanity Sink",
+        "x": 5.45,
+        "y": 1.22,
+        "z": 0.0,
+        "w": 1.12,
+        "d": 0.46,
+        "h": 0.84,
+        "color": "#64748b"
+      }
+    ],
+    "devices": [
+      {
+        "id": "nl_radar_hall",
+        "kind": "radar",
+        "label": "Hallway LD2410 mmWave",
+        "room": "hallway",
+        "x": 8.55,
+        "y": 2.95,
+        "z": 1.45,
+        "entity": "binary_sensor.hallway_radar",
+        "yaw_deg": 180,
+        "range_m": 3.7,
+        "fov_deg": 64
+      },
+      {
+        "id": "nl_radar_liv",
+        "kind": "radar",
+        "label": "Living Studio LD2450",
+        "room": "living",
+        "x": 0.3,
+        "y": 0.3,
+        "z": 1.15,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 42,
+        "range_m": 4.6,
+        "fov_deg": 90
+      },
+      {
+        "id": "nl_door_cnt",
+        "kind": "sensor",
+        "label": "Front Door Contact",
+        "room": "hallway",
+        "x": 8.1,
+        "y": 0.18,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "nl_spk_liv",
+        "kind": "speaker",
+        "label": "Living Studio Speaker",
+        "room": "living",
+        "x": 2.75,
+        "y": 3.92,
+        "z": 0.1,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "nl_spk_kit",
+        "kind": "speaker",
+        "label": "Kitchen Voice Pod",
+        "room": "kitchen",
+        "x": 10.65,
+        "y": 6.72,
+        "z": 1.05,
+        "entity": "media_player.kitchen_speaker"
+      },
+      {
+        "id": "nl_spk_bed",
+        "kind": "speaker",
+        "label": "Bedroom Smart Speaker",
+        "room": "bedroom",
+        "x": 11.4,
+        "y": 0.72,
+        "z": 0.65,
+        "entity": "media_player.bedroom_speaker"
+      },
+      {
+        "id": "nl_l_liv",
+        "kind": "light",
+        "label": "Studio Pendant",
+        "room": "living",
+        "x": 2.4,
+        "y": 2.2,
+        "z": 2.2,
+        "entity": "light.living"
+      },
+      {
+        "id": "nl_l_hall",
+        "kind": "light",
+        "label": "Hallway Spots",
+        "room": "hallway",
+        "x": 7.0,
+        "y": 3.1,
+        "z": 2.35,
+        "entity": "light.hallway"
+      },
+      {
+        "id": "nl_l_din",
+        "kind": "light",
+        "label": "Dining Linear Lamp",
+        "room": "dining",
+        "x": 7.0,
+        "y": 5.65,
+        "z": 2.15,
+        "entity": "light.dining"
+      },
+      {
+        "id": "nl_l_kit",
+        "kind": "light",
+        "label": "Kitchen Island LED",
+        "room": "kitchen",
+        "x": 9.95,
+        "y": 5.35,
+        "z": 2.35,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "nl_l_off",
+        "kind": "light",
+        "label": "Desk Lightbar",
+        "room": "office",
+        "x": 1.65,
+        "y": 6.15,
+        "z": 1.85,
+        "entity": "light.office"
+      },
+      {
+        "id": "nl_l_bed",
+        "kind": "light",
+        "label": "Bedroom Halo",
+        "room": "bedroom",
+        "x": 10.45,
+        "y": 2.1,
+        "z": 2.35,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "nl_trv_liv",
+        "kind": "thermostat",
+        "label": "Living Radiator TRV",
+        "room": "living",
+        "x": 2.5,
+        "y": 0.2,
+        "z": -0.1,
+        "entity": "climate.living"
+      },
+      {
+        "id": "nl_trv_off",
+        "kind": "thermostat",
+        "label": "Office Radiator TRV",
+        "room": "office",
+        "x": 1.75,
+        "y": 6.95,
+        "z": 0.55,
+        "entity": "climate.office"
+      },
+      {
+        "id": "nl_trv_bed",
+        "kind": "thermostat",
+        "label": "Bedroom TRV",
+        "room": "bedroom",
+        "x": 11.75,
+        "y": 2.15,
+        "z": 0.55,
+        "entity": "climate.bedroom"
+      },
+      {
+        "id": "nl_trv_kit",
+        "kind": "thermostat",
+        "label": "Kitchen TRV",
+        "room": "kitchen",
+        "x": 10.35,
+        "y": 6.95,
+        "z": 0.65,
+        "entity": "climate.kitchen"
+      },
+      {
+        "id": "nl_washer",
+        "kind": "washer",
+        "label": "Heat-Pump Washer",
+        "room": "bath",
+        "x": 6.95,
+        "y": 0.5,
+        "z": 0.55,
+        "entity": "sensor.washer_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "living",
+        "to": "hallway",
+        "label": "Open stairs"
+      },
+      {
+        "from": "hallway",
+        "to": "dining",
+        "label": "Open archway"
+      },
+      {
+        "from": "dining",
+        "to": "kitchen",
+        "label": "Island pass-through"
+      },
+      {
+        "from": "living",
+        "to": "dining",
+        "label": "Split-level acoustic spine"
+      },
+      {
+        "from": "hallway",
+        "to": "office",
+        "label": "Glass door bleed"
+      }
+    ]
+  }
+}

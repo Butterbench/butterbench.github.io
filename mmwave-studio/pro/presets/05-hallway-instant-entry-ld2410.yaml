@@ -1,0 +1,173 @@
+# mmWaveStudio Room Blueprint 05 — Hallway Fast Entry (HLK-LD2410)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Fast walk-through hallway trigger with a 3-second absence timeout.
+#   Prioritizes moving targets along the corridor (g0-g5, up to 4.5m) while
+#   raising still thresholds, meant to ignore the adjacent room through drywall.
+#
+# Mounting Tip:
+#   Mount at one end of the hallway pointing straight down the corridor at
+#   chest height (1.3-1.6m). Avoid mounting directly opposite thin bedroom drywall.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: hallway_entry_radar
+  friendly_name: "Hallway Entry Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-c3-devkitm-1
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2410_uart
+  tx_pin: GPIO21
+  rx_pin: GPIO20
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  id: ld2410_radar
+  uart_id: ld2410_uart
+
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    has_target:
+      name: "Hallway Presence"
+    has_moving_target:
+      name: "Hallway Moving Target"
+    has_still_target:
+      name: "Hallway Still Target"
+
+sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    moving_distance:
+      name: "Moving Distance"
+    still_distance:
+      name: "Still Distance"
+    detection_distance:
+      name: "Detection Distance"
+    moving_energy:
+      name: "Moving Energy"
+    still_energy:
+      name: "Still Energy"
+
+switch:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    engineering_mode:
+      name: "Engineering Mode"
+
+number:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    timeout:
+      id: ld2410_timeout
+      name: "Absence Timeout"
+    max_move_distance_gate:
+      id: ld2410_max_move_gate
+      name: "Max Move Distance Gate"
+    max_still_distance_gate:
+      id: ld2410_max_still_gate
+      name: "Max Still Distance Gate"
+    g0: # 0.00m - 0.75m (corridor entry; suggested: move=30, still=100)
+      move_threshold:
+        id: ld2410_g0_move_thr
+        name: "Gate 0 Move Threshold"
+      still_threshold:
+        id: ld2410_g0_still_thr
+        name: "Gate 0 Still Threshold"
+    g1: # 0.75m - 1.50m (corridor near; suggested: move=28, still=100)
+      move_threshold:
+        id: ld2410_g1_move_thr
+        name: "Gate 1 Move Threshold"
+      still_threshold:
+        id: ld2410_g1_still_thr
+        name: "Gate 1 Still Threshold"
+    g2: # 1.50m - 2.25m (corridor mid; suggested: move=28, still=60)
+      move_threshold:
+        id: ld2410_g2_move_thr
+        name: "Gate 2 Move Threshold"
+      still_threshold:
+        id: ld2410_g2_still_thr
+        name: "Gate 2 Still Threshold"
+    g3: # 2.25m - 3.00m (corridor mid-far; suggested: move=30, still=65)
+      move_threshold:
+        id: ld2410_g3_move_thr
+        name: "Gate 3 Move Threshold"
+      still_threshold:
+        id: ld2410_g3_still_thr
+        name: "Gate 3 Still Threshold"
+    g4: # 3.00m - 3.75m (corridor far; suggested: move=35, still=75)
+      move_threshold:
+        id: ld2410_g4_move_thr
+        name: "Gate 4 Move Threshold"
+      still_threshold:
+        id: ld2410_g4_still_thr
+        name: "Gate 4 Still Threshold"
+    g5: # 3.75m - 4.50m (corridor end; suggested: move=42, still=90)
+      move_threshold:
+        id: ld2410_g5_move_thr
+        name: "Gate 5 Move Threshold"
+      still_threshold:
+        id: ld2410_g5_still_thr
+        name: "Gate 5 Still Threshold"
+    g6: # 4.50m - 5.25m (meant to ignore adjacent room; suggested: move=85, still=100)
+      move_threshold:
+        id: ld2410_g6_move_thr
+        name: "Gate 6 Move Threshold"
+      still_threshold:
+        id: ld2410_g6_still_thr
+        name: "Gate 6 Still Threshold"
+    g7: # 5.25m - 6.00m (masked; suggested: move=95, still=100)
+      move_threshold:
+        id: ld2410_g7_move_thr
+        name: "Gate 7 Move Threshold"
+      still_threshold:
+        id: ld2410_g7_still_thr
+        name: "Gate 7 Still Threshold"
+    g8: # 6.00m - 6.75m (masked; suggested: move=100, still=100)
+      move_threshold:
+        id: ld2410_g8_move_thr
+        name: "Gate 8 Move Threshold"
+      still_threshold:
+        id: ld2410_g8_still_thr
+        name: "Gate 8 Still Threshold"
+
+button:
+  - platform: template
+    name: "Apply Suggested Hallway Entry Thresholds"
+    on_press:
+      - number.set: { id: ld2410_timeout, value: 3 }
+      - number.set: { id: ld2410_max_move_gate, value: 5 }
+      - number.set: { id: ld2410_max_still_gate, value: 4 }
+      - number.set: { id: ld2410_g0_move_thr, value: 30 }
+      - number.set: { id: ld2410_g0_still_thr, value: 100 }
+      - number.set: { id: ld2410_g1_move_thr, value: 28 }
+      - number.set: { id: ld2410_g1_still_thr, value: 100 }
+      - number.set: { id: ld2410_g2_move_thr, value: 28 }
+      - number.set: { id: ld2410_g2_still_thr, value: 60 }
+      - number.set: { id: ld2410_g3_move_thr, value: 30 }
+      - number.set: { id: ld2410_g3_still_thr, value: 65 }
+      - number.set: { id: ld2410_g4_move_thr, value: 35 }
+      - number.set: { id: ld2410_g4_still_thr, value: 75 }
+      - number.set: { id: ld2410_g5_move_thr, value: 42 }
+      - number.set: { id: ld2410_g5_still_thr, value: 90 }
+      - number.set: { id: ld2410_g6_move_thr, value: 85 }
+      - number.set: { id: ld2410_g6_still_thr, value: 100 }
+      - number.set: { id: ld2410_g7_move_thr, value: 95 }
+      - number.set: { id: ld2410_g7_still_thr, value: 100 }
+      - number.set: { id: ld2410_g8_move_thr, value: 100 }
+      - number.set: { id: ld2410_g8_still_thr, value: 100 }

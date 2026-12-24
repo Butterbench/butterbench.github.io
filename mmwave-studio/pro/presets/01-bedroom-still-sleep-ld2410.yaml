@@ -1,0 +1,173 @@
+# mmWaveStudio Room Blueprint 01 — Bedroom Still-Sleep Presence (HLK-LD2410)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Sensitive still thresholds across bed gates (g1-g4, 0.75m-3.75m) meant
+#   to notice slow breathing under a duvet, while g5-g8 are desensitized and max
+#   gates are capped at g5 (4.50m), meant to avoid hallway/doorway false triggers.
+#
+# Mounting Tip:
+#   Mount 1.4-1.8m high facing across the bed, angled slightly away from the
+#   bedroom door and exterior window curtains.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: bedroom_sleep_radar
+  friendly_name: "Bedroom Sleep Radar"
+  uart_baud_rate: "256000"  # Change to "115200" if your LD2410 module uses 115200 bps
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2410_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  id: ld2410_radar
+  uart_id: ld2410_uart
+
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    has_target:
+      name: "Bedroom Presence"
+    has_moving_target:
+      name: "Bedroom Moving Target"
+    has_still_target:
+      name: "Bedroom Still Target"
+
+sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    moving_distance:
+      name: "Moving Distance"
+    still_distance:
+      name: "Still Distance"
+    detection_distance:
+      name: "Detection Distance"
+    moving_energy:
+      name: "Moving Energy"
+    still_energy:
+      name: "Still Energy"
+
+switch:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    engineering_mode:
+      name: "Engineering Mode"
+
+number:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    timeout:
+      id: ld2410_timeout
+      name: "Absence Timeout"
+    max_move_distance_gate:
+      id: ld2410_max_move_gate
+      name: "Max Move Distance Gate"
+    max_still_distance_gate:
+      id: ld2410_max_still_gate
+      name: "Max Still Distance Gate"
+    g0: # 0.00m - 0.75m (wall mount proximity; suggested: move=55, still=100)
+      move_threshold:
+        id: ld2410_g0_move_thr
+        name: "Gate 0 Move Threshold"
+      still_threshold:
+        id: ld2410_g0_still_thr
+        name: "Gate 0 Still Threshold"
+    g1: # 0.75m - 1.50m (near bed edge; suggested: move=40, still=30)
+      move_threshold:
+        id: ld2410_g1_move_thr
+        name: "Gate 1 Move Threshold"
+      still_threshold:
+        id: ld2410_g1_still_thr
+        name: "Gate 1 Still Threshold"
+    g2: # 1.50m - 2.25m (primary sleeping zone; suggested: move=35, still=20)
+      move_threshold:
+        id: ld2410_g2_move_thr
+        name: "Gate 2 Move Threshold"
+      still_threshold:
+        id: ld2410_g2_still_thr
+        name: "Gate 2 Still Threshold"
+    g3: # 2.25m - 3.00m (center/far bed; suggested: move=35, still=18)
+      move_threshold:
+        id: ld2410_g3_move_thr
+        name: "Gate 3 Move Threshold"
+      still_threshold:
+        id: ld2410_g3_still_thr
+        name: "Gate 3 Still Threshold"
+    g4: # 3.00m - 3.75m (far bed edge; suggested: move=40, still=22)
+      move_threshold:
+        id: ld2410_g4_move_thr
+        name: "Gate 4 Move Threshold"
+      still_threshold:
+        id: ld2410_g4_still_thr
+        name: "Gate 4 Still Threshold"
+    g5: # 3.75m - 4.50m (doorway buffer; suggested: move=65, still=70)
+      move_threshold:
+        id: ld2410_g5_move_thr
+        name: "Gate 5 Move Threshold"
+      still_threshold:
+        id: ld2410_g5_still_thr
+        name: "Gate 5 Still Threshold"
+    g6: # 4.50m - 5.25m (meant to ignore hallway; suggested: move=90, still=95)
+      move_threshold:
+        id: ld2410_g6_move_thr
+        name: "Gate 6 Move Threshold"
+      still_threshold:
+        id: ld2410_g6_still_thr
+        name: "Gate 6 Still Threshold"
+    g7: # 5.25m - 6.00m (meant to ignore hallway; suggested: move=95, still=100)
+      move_threshold:
+        id: ld2410_g7_move_thr
+        name: "Gate 7 Move Threshold"
+      still_threshold:
+        id: ld2410_g7_still_thr
+        name: "Gate 7 Still Threshold"
+    g8: # 6.00m - 6.75m (beyond room; suggested: move=100, still=100)
+      move_threshold:
+        id: ld2410_g8_move_thr
+        name: "Gate 8 Move Threshold"
+      still_threshold:
+        id: ld2410_g8_still_thr
+        name: "Gate 8 Still Threshold"
+
+button:
+  - platform: template
+    name: "Apply Suggested Bedroom Sleep Thresholds"
+    on_press:
+      - number.set: { id: ld2410_timeout, value: 25 }
+      - number.set: { id: ld2410_max_move_gate, value: 5 }
+      - number.set: { id: ld2410_max_still_gate, value: 5 }
+      - number.set: { id: ld2410_g0_move_thr, value: 55 }
+      - number.set: { id: ld2410_g0_still_thr, value: 100 }
+      - number.set: { id: ld2410_g1_move_thr, value: 40 }
+      - number.set: { id: ld2410_g1_still_thr, value: 30 }
+      - number.set: { id: ld2410_g2_move_thr, value: 35 }
+      - number.set: { id: ld2410_g2_still_thr, value: 20 }
+      - number.set: { id: ld2410_g3_move_thr, value: 35 }
+      - number.set: { id: ld2410_g3_still_thr, value: 18 }
+      - number.set: { id: ld2410_g4_move_thr, value: 40 }
+      - number.set: { id: ld2410_g4_still_thr, value: 22 }
+      - number.set: { id: ld2410_g5_move_thr, value: 65 }
+      - number.set: { id: ld2410_g5_still_thr, value: 70 }
+      - number.set: { id: ld2410_g6_move_thr, value: 90 }
+      - number.set: { id: ld2410_g6_still_thr, value: 95 }
+      - number.set: { id: ld2410_g7_move_thr, value: 95 }
+      - number.set: { id: ld2410_g7_still_thr, value: 100 }
+      - number.set: { id: ld2410_g8_move_thr, value: 100 }
+      - number.set: { id: ld2410_g8_still_thr, value: 100 }

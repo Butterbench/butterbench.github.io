@@ -1,0 +1,408 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "urban-micro-studio",
+    "version": 1,
+    "name": "Urban Micro-Studio",
+    "subtitle": "Pro blueprint · 4 zones · compact 37 m² city loft + balcony",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "studio",
+        "name": "Main Studio",
+        "kind": "studio",
+        "floor_z": 0.0,
+        "wall_h": 2.65,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            4.8,
+            0
+          ],
+          [
+            4.8,
+            4.8
+          ],
+          [
+            0,
+            4.8
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "bath",
+        "name": "Wetroom Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.65,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            4.8,
+            0
+          ],
+          [
+            6.6,
+            0
+          ],
+          [
+            6.6,
+            2.4
+          ],
+          [
+            4.8,
+            2.4
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "entry",
+        "name": "Entry Niche",
+        "kind": "hallway",
+        "floor_z": 0.0,
+        "wall_h": 2.65,
+        "color": "#818cf8",
+        "poly": [
+          [
+            4.8,
+            2.4
+          ],
+          [
+            6.6,
+            2.4
+          ],
+          [
+            6.6,
+            4.8
+          ],
+          [
+            4.8,
+            4.8
+          ]
+        ],
+        "entities": {
+          "light": "light.hallway",
+          "climate": "climate.hallway",
+          "temp": "sensor.hallway_temp"
+        }
+      },
+      {
+        "id": "balcony",
+        "name": "Glass Balcony",
+        "kind": "balcony",
+        "floor_z": -0.05,
+        "wall_h": 1.15,
+        "color": "#34d399",
+        "poly": [
+          [
+            0,
+            4.8
+          ],
+          [
+            4.8,
+            4.8
+          ],
+          [
+            4.8,
+            6.0
+          ],
+          [
+            0,
+            6.0
+          ]
+        ],
+        "entities": {
+          "light": "light.balcony",
+          "climate": "climate.balcony",
+          "temp": "sensor.balcony_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "ms_bed",
+        "kind": "furniture",
+        "label": "Fold-Down Sofa Bed",
+        "x": 0.35,
+        "y": 0.4,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 1.45,
+        "h": 0.56,
+        "color": "#6366f1"
+      },
+      {
+        "id": "ms_desk",
+        "kind": "furniture",
+        "label": "Compact Work Desk",
+        "x": 3.1,
+        "y": 0.35,
+        "z": 0.0,
+        "w": 1.4,
+        "d": 0.65,
+        "h": 0.75,
+        "color": "#b45309"
+      },
+      {
+        "id": "ms_chair",
+        "kind": "furniture",
+        "label": "Desk Chair",
+        "x": 3.55,
+        "y": 1.15,
+        "z": 0.0,
+        "w": 0.55,
+        "d": 0.55,
+        "h": 0.88,
+        "color": "#334155"
+      },
+      {
+        "id": "ms_galley",
+        "kind": "furniture",
+        "label": "Mini Galley Counter",
+        "x": 0.25,
+        "y": 3.85,
+        "z": 0.0,
+        "w": 2.8,
+        "d": 0.65,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "ms_fridge",
+        "kind": "furniture",
+        "label": "Slim Fridge Tower",
+        "x": 3.15,
+        "y": 3.85,
+        "z": 0.0,
+        "w": 0.65,
+        "d": 0.65,
+        "h": 1.95,
+        "color": "#64748b"
+      },
+      {
+        "id": "ms_table",
+        "kind": "furniture",
+        "label": "Bistro Table",
+        "x": 1.8,
+        "y": 2.35,
+        "z": 0.0,
+        "w": 0.9,
+        "d": 0.75,
+        "h": 0.74,
+        "color": "#b45309"
+      },
+      {
+        "id": "ms_shower",
+        "kind": "furniture",
+        "label": "Glass Shower",
+        "x": 4.95,
+        "y": 0.15,
+        "z": 0.0,
+        "w": 0.95,
+        "d": 0.95,
+        "h": 0.16,
+        "color": "#0284c7"
+      },
+      {
+        "id": "ms_vanity",
+        "kind": "furniture",
+        "label": "Compact Vanity",
+        "x": 5.05,
+        "y": 1.75,
+        "z": 0.0,
+        "w": 1.15,
+        "d": 0.45,
+        "h": 0.84,
+        "color": "#64748b"
+      },
+      {
+        "id": "ms_closet",
+        "kind": "furniture",
+        "label": "Entry Wardrobe",
+        "x": 5.95,
+        "y": 2.65,
+        "z": 0.0,
+        "w": 0.55,
+        "d": 1.8,
+        "h": 2.2,
+        "color": "#475569"
+      },
+      {
+        "id": "ms_door",
+        "kind": "door",
+        "label": "Apartment Door",
+        "x": 5.15,
+        "y": 4.66,
+        "z": 0.0,
+        "w": 0.92,
+        "d": 0.14,
+        "h": 2.1,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "ms_bal_door",
+        "kind": "door",
+        "label": "Balcony Slider",
+        "x": 1.4,
+        "y": 4.7,
+        "z": 0.0,
+        "w": 1.6,
+        "d": 0.12,
+        "h": 2.15,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "ms_win_w",
+        "kind": "window",
+        "label": "City View Window",
+        "x": 0.0,
+        "y": 1.2,
+        "z": 0.75,
+        "w": 0.12,
+        "d": 2.2,
+        "h": 1.5,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "ms_bal_tbl",
+        "kind": "furniture",
+        "label": "Balcony Café Set",
+        "x": 0.85,
+        "y": 5.1,
+        "z": -0.05,
+        "w": 1.1,
+        "d": 0.65,
+        "h": 0.72,
+        "color": "#d97706"
+      }
+    ],
+    "devices": [
+      {
+        "id": "ms_radar",
+        "kind": "radar",
+        "label": "Studio Corner LD2410",
+        "room": "studio",
+        "x": 4.55,
+        "y": 3.3,
+        "z": 1.45,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 205,
+        "range_m": 4.3,
+        "fov_deg": 80
+      },
+      {
+        "id": "ms_door_cnt",
+        "kind": "sensor",
+        "label": "Front Door Contact",
+        "room": "entry",
+        "x": 5.6,
+        "y": 4.62,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "ms_bal_cnt",
+        "kind": "sensor",
+        "label": "Balcony Slider Contact",
+        "room": "studio",
+        "x": 2.2,
+        "y": 4.68,
+        "z": 1.2,
+        "entity": "binary_sensor.balcony_door"
+      },
+      {
+        "id": "ms_spk",
+        "kind": "speaker",
+        "label": "Studio Smart Speaker",
+        "room": "studio",
+        "x": 3.6,
+        "y": 0.55,
+        "z": 0.85,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "ms_l_main",
+        "kind": "light",
+        "label": "Studio Ceiling Track",
+        "room": "studio",
+        "x": 2.4,
+        "y": 2.4,
+        "z": 2.5,
+        "entity": "light.living"
+      },
+      {
+        "id": "ms_l_entry",
+        "kind": "light",
+        "label": "Entry Recessed Spot",
+        "room": "entry",
+        "x": 5.7,
+        "y": 3.6,
+        "z": 2.5,
+        "entity": "light.hallway"
+      },
+      {
+        "id": "ms_l_bath",
+        "kind": "light",
+        "label": "Vanity Mirror LED",
+        "room": "bath",
+        "x": 5.7,
+        "y": 1.2,
+        "z": 2.4,
+        "entity": "light.bath"
+      },
+      {
+        "id": "ms_trv",
+        "kind": "thermostat",
+        "label": "Studio Radiator TRV",
+        "room": "studio",
+        "x": 0.25,
+        "y": 2.2,
+        "z": 0.55,
+        "entity": "climate.living"
+      },
+      {
+        "id": "ms_washer",
+        "kind": "washer",
+        "label": "Under-Counter Washer",
+        "room": "bath",
+        "x": 6.1,
+        "y": 0.45,
+        "z": 0.45,
+        "entity": "sensor.washer_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "studio",
+        "to": "entry",
+        "label": "Open entry sightline"
+      },
+      {
+        "from": "studio",
+        "to": "balcony",
+        "label": "Balcony sliding glass"
+      },
+      {
+        "from": "studio",
+        "to": "bath",
+        "label": "Wetroom pocket door"
+      }
+    ]
+  }
+}

@@ -1,0 +1,173 @@
+# mmWaveStudio Room Blueprint 04 — Home Office Desk Lock (HLK-LD2410)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Meant to keep office lights and monitor bias lighting on while you
+#   read or type motionless at your desk. Sensitive still gates g1-g3
+#   (0.75m-3.00m) + 30s timeout, while g5-g8 are meant to ignore office door/hallway traffic.
+#
+# Mounting Tip:
+#   Mount behind or above the center monitor (or under desk shelf) pointing
+#   directly at chest height (0.7-1.6m range) so that small breathing movements face the sensor.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: home_office_desk_radar
+  friendly_name: "Home Office Desk Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2410_uart
+  tx_pin: GPIO43
+  rx_pin: GPIO44
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  id: ld2410_radar
+  uart_id: ld2410_uart
+
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    has_target:
+      name: "Office Desk Presence"
+    has_moving_target:
+      name: "Office Moving Target"
+    has_still_target:
+      name: "Office Still Target"
+
+sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    moving_distance:
+      name: "Moving Distance"
+    still_distance:
+      name: "Still Distance"
+    detection_distance:
+      name: "Detection Distance"
+    moving_energy:
+      name: "Moving Energy"
+    still_energy:
+      name: "Still Energy"
+
+switch:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    engineering_mode:
+      name: "Engineering Mode"
+
+number:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    timeout:
+      id: ld2410_timeout
+      name: "Absence Timeout"
+    max_move_distance_gate:
+      id: ld2410_max_move_gate
+      name: "Max Move Distance Gate"
+    max_still_distance_gate:
+      id: ld2410_max_still_gate
+      name: "Max Still Distance Gate"
+    g0: # 0.00m - 0.75m (keyboard/arms close range; suggested: move=32, still=28)
+      move_threshold:
+        id: ld2410_g0_move_thr
+        name: "Gate 0 Move Threshold"
+      still_threshold:
+        id: ld2410_g0_still_thr
+        name: "Gate 0 Still Threshold"
+    g1: # 0.75m - 1.50m (seated torso at desk; suggested: move=28, still=20)
+      move_threshold:
+        id: ld2410_g1_move_thr
+        name: "Gate 1 Move Threshold"
+      still_threshold:
+        id: ld2410_g1_still_thr
+        name: "Gate 1 Still Threshold"
+    g2: # 1.50m - 2.25m (reclined office chair; suggested: move=32, still=22)
+      move_threshold:
+        id: ld2410_g2_move_thr
+        name: "Gate 2 Move Threshold"
+      still_threshold:
+        id: ld2410_g2_still_thr
+        name: "Gate 2 Still Threshold"
+    g3: # 2.25m - 3.00m (standing desk / behind chair; suggested: move=38, still=28)
+      move_threshold:
+        id: ld2410_g3_move_thr
+        name: "Gate 3 Move Threshold"
+      still_threshold:
+        id: ld2410_g3_still_thr
+        name: "Gate 3 Still Threshold"
+    g4: # 3.00m - 3.75m (back wall / bookshelf; suggested: move=55, still=55)
+      move_threshold:
+        id: ld2410_g4_move_thr
+        name: "Gate 4 Move Threshold"
+      still_threshold:
+        id: ld2410_g4_still_thr
+        name: "Gate 4 Still Threshold"
+    g5: # 3.75m - 4.50m (meant to ignore doorway; suggested: move=85, still=85)
+      move_threshold:
+        id: ld2410_g5_move_thr
+        name: "Gate 5 Move Threshold"
+      still_threshold:
+        id: ld2410_g5_still_thr
+        name: "Gate 5 Still Threshold"
+    g6: # 4.50m - 5.25m (masked; suggested: move=95, still=95)
+      move_threshold:
+        id: ld2410_g6_move_thr
+        name: "Gate 6 Move Threshold"
+      still_threshold:
+        id: ld2410_g6_still_thr
+        name: "Gate 6 Still Threshold"
+    g7: # 5.25m - 6.00m (masked; suggested: move=100, still=100)
+      move_threshold:
+        id: ld2410_g7_move_thr
+        name: "Gate 7 Move Threshold"
+      still_threshold:
+        id: ld2410_g7_still_thr
+        name: "Gate 7 Still Threshold"
+    g8: # 6.00m - 6.75m (masked; suggested: move=100, still=100)
+      move_threshold:
+        id: ld2410_g8_move_thr
+        name: "Gate 8 Move Threshold"
+      still_threshold:
+        id: ld2410_g8_still_thr
+        name: "Gate 8 Still Threshold"
+
+button:
+  - platform: template
+    name: "Apply Suggested Office Desk Thresholds"
+    on_press:
+      - number.set: { id: ld2410_timeout, value: 30 }
+      - number.set: { id: ld2410_max_move_gate, value: 4 }
+      - number.set: { id: ld2410_max_still_gate, value: 4 }
+      - number.set: { id: ld2410_g0_move_thr, value: 32 }
+      - number.set: { id: ld2410_g0_still_thr, value: 28 }
+      - number.set: { id: ld2410_g1_move_thr, value: 28 }
+      - number.set: { id: ld2410_g1_still_thr, value: 20 }
+      - number.set: { id: ld2410_g2_move_thr, value: 32 }
+      - number.set: { id: ld2410_g2_still_thr, value: 22 }
+      - number.set: { id: ld2410_g3_move_thr, value: 38 }
+      - number.set: { id: ld2410_g3_still_thr, value: 28 }
+      - number.set: { id: ld2410_g4_move_thr, value: 55 }
+      - number.set: { id: ld2410_g4_still_thr, value: 55 }
+      - number.set: { id: ld2410_g5_move_thr, value: 85 }
+      - number.set: { id: ld2410_g5_still_thr, value: 85 }
+      - number.set: { id: ld2410_g6_move_thr, value: 95 }
+      - number.set: { id: ld2410_g6_still_thr, value: 95 }
+      - number.set: { id: ld2410_g7_move_thr, value: 100 }
+      - number.set: { id: ld2410_g7_still_thr, value: 100 }
+      - number.set: { id: ld2410_g8_move_thr, value: 100 }
+      - number.set: { id: ld2410_g8_still_thr, value: 100 }

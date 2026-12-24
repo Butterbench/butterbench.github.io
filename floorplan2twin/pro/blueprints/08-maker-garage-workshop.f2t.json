@@ -1,0 +1,450 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "maker-garage-workshop",
+    "version": 1,
+    "name": "Maker Garage & Solar Workshop",
+    "subtitle": "Pro blueprint · 5 bays · 3D print lab, fabrication, solar inverter & EV bay",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "ev_solar_bay",
+        "name": "EV & Solar Inverter Bay",
+        "kind": "other",
+        "floor_z": 0.0,
+        "wall_h": 3.3,
+        "color": "#34d399",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            5.4,
+            0
+          ],
+          [
+            5.4,
+            6.4
+          ],
+          [
+            0,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.garage",
+          "climate": "climate.garage",
+          "temp": "sensor.garage_temp"
+        }
+      },
+      {
+        "id": "fab_bay",
+        "name": "CNC & Fabrication Bay",
+        "kind": "studio",
+        "floor_z": 0.0,
+        "wall_h": 3.3,
+        "color": "#f59e0b",
+        "poly": [
+          [
+            5.4,
+            0
+          ],
+          [
+            11.4,
+            0
+          ],
+          [
+            11.4,
+            4.2
+          ],
+          [
+            5.4,
+            4.2
+          ]
+        ],
+        "entities": {
+          "light": "light.workshop",
+          "climate": "climate.workshop",
+          "temp": "sensor.workshop_temp"
+        }
+      },
+      {
+        "id": "print_bay",
+        "name": "3D Print & Laser Enclosure",
+        "kind": "office",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#f43f5e",
+        "poly": [
+          [
+            5.4,
+            4.2
+          ],
+          [
+            8.8,
+            4.2
+          ],
+          [
+            8.8,
+            6.4
+          ],
+          [
+            5.4,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.print_bay",
+          "climate": "climate.print_bay",
+          "temp": "sensor.print_bay_temp"
+        }
+      },
+      {
+        "id": "elec_lab",
+        "name": "Electronics & Soldering Lab",
+        "kind": "office",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            8.8,
+            4.2
+          ],
+          [
+            11.4,
+            4.2
+          ],
+          [
+            11.4,
+            6.4
+          ],
+          [
+            8.8,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "utility_bath",
+        "name": "Shop Washroom",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.8,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            0,
+            6.4
+          ],
+          [
+            3.6,
+            6.4
+          ],
+          [
+            3.6,
+            8.4
+          ],
+          [
+            0,
+            8.4
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "mk_ev",
+        "kind": "furniture",
+        "label": "Electric Vehicle Bay",
+        "x": 0.65,
+        "y": 1.25,
+        "z": 0.0,
+        "w": 2.05,
+        "d": 4.35,
+        "h": 1.48,
+        "color": "#475569"
+      },
+      {
+        "id": "mk_battery",
+        "kind": "furniture",
+        "label": "20kWh LiFePO4 Wall Bank",
+        "x": 4.65,
+        "y": 1.2,
+        "z": 0.0,
+        "w": 0.55,
+        "d": 2.4,
+        "h": 1.85,
+        "color": "#10b981"
+      },
+      {
+        "id": "mk_inverter",
+        "kind": "furniture",
+        "label": "Hybrid Solar Inverter",
+        "x": 4.75,
+        "y": 4.0,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.2,
+        "h": 1.4,
+        "color": "#059669"
+      },
+      {
+        "id": "mk_gdoor",
+        "kind": "door",
+        "label": "Insulated Roll-Up Door",
+        "x": 0.6,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 3.4,
+        "d": 0.16,
+        "h": 2.5,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "mk_cnc",
+        "kind": "furniture",
+        "label": "CNC Router Table",
+        "x": 6.2,
+        "y": 0.55,
+        "z": 0.0,
+        "w": 2.2,
+        "d": 1.35,
+        "h": 0.92,
+        "color": "#64748b"
+      },
+      {
+        "id": "mk_bench",
+        "kind": "furniture",
+        "label": "Heavy Assembly Bench",
+        "x": 8.95,
+        "y": 0.55,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 1.1,
+        "h": 0.9,
+        "color": "#b45309"
+      },
+      {
+        "id": "mk_tools",
+        "kind": "furniture",
+        "label": "Rolling Tool Chest",
+        "x": 9.6,
+        "y": 2.85,
+        "z": 0.0,
+        "w": 1.45,
+        "d": 0.62,
+        "h": 1.05,
+        "color": "#dc2626"
+      },
+      {
+        "id": "mk_printers",
+        "kind": "furniture",
+        "label": "4x CoreXY 3D Print Rack",
+        "x": 5.65,
+        "y": 5.55,
+        "z": 0.0,
+        "w": 2.75,
+        "d": 0.7,
+        "h": 1.75,
+        "color": "#334155"
+      },
+      {
+        "id": "mk_laser",
+        "kind": "furniture",
+        "label": "Vented Laser Cutter",
+        "x": 5.85,
+        "y": 4.45,
+        "z": 0.0,
+        "w": 1.35,
+        "d": 0.8,
+        "h": 0.95,
+        "color": "#475569"
+      },
+      {
+        "id": "mk_solder",
+        "kind": "furniture",
+        "label": "ESD Electronics Bench",
+        "x": 9.1,
+        "y": 5.5,
+        "z": 0.0,
+        "w": 2.05,
+        "d": 0.72,
+        "h": 0.85,
+        "color": "#b45309"
+      },
+      {
+        "id": "mk_sink",
+        "kind": "furniture",
+        "label": "Deep Shop Sink",
+        "x": 0.35,
+        "y": 7.6,
+        "z": 0.0,
+        "w": 1.25,
+        "d": 0.6,
+        "h": 0.88,
+        "color": "#64748b"
+      },
+      {
+        "id": "mk_side_door",
+        "kind": "door",
+        "label": "Workshop Side Door",
+        "x": 3.9,
+        "y": 6.26,
+        "z": 0.0,
+        "w": 0.96,
+        "d": 0.14,
+        "h": 2.1,
+        "color": "#f59e0b"
+      }
+    ],
+    "devices": [
+      {
+        "id": "mk_radar_fab",
+        "kind": "radar",
+        "label": "Fab Bay LD2450",
+        "room": "fab_bay",
+        "x": 11.1,
+        "y": 2.1,
+        "z": 1.65,
+        "entity": "binary_sensor.workshop_radar",
+        "yaw_deg": 180,
+        "range_m": 5.2,
+        "fov_deg": 85
+      },
+      {
+        "id": "mk_radar_prt",
+        "kind": "radar",
+        "label": "Print Lab LD2410",
+        "room": "print_bay",
+        "x": 7.1,
+        "y": 4.4,
+        "z": 1.5,
+        "entity": "binary_sensor.print_bay_radar",
+        "yaw_deg": 90,
+        "range_m": 2.8,
+        "fov_deg": 70
+      },
+      {
+        "id": "mk_door_cnt",
+        "kind": "sensor",
+        "label": "Garage Roll-Up Contact",
+        "room": "ev_solar_bay",
+        "x": 2.3,
+        "y": 0.25,
+        "z": 2.2,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "mk_spk_fab",
+        "kind": "speaker",
+        "label": "Shop Rugged Speaker",
+        "room": "fab_bay",
+        "x": 8.4,
+        "y": 3.85,
+        "z": 1.4,
+        "entity": "media_player.workshop_speaker"
+      },
+      {
+        "id": "mk_l_ev",
+        "kind": "light",
+        "label": "EV Bay High-Bay LEDs",
+        "room": "ev_solar_bay",
+        "x": 2.7,
+        "y": 3.2,
+        "z": 3.1,
+        "entity": "light.garage"
+      },
+      {
+        "id": "mk_l_fab",
+        "kind": "light",
+        "label": "Fab Bay Linear LEDs",
+        "room": "fab_bay",
+        "x": 8.4,
+        "y": 2.1,
+        "z": 3.1,
+        "entity": "light.workshop"
+      },
+      {
+        "id": "mk_l_prt",
+        "kind": "light",
+        "label": "Print Enclosure Light",
+        "room": "print_bay",
+        "x": 7.1,
+        "y": 5.3,
+        "z": 2.75,
+        "entity": "light.print_bay"
+      },
+      {
+        "id": "mk_l_elec",
+        "kind": "light",
+        "label": "ESD Bench Task Bar",
+        "room": "elec_lab",
+        "x": 10.1,
+        "y": 5.3,
+        "z": 2.75,
+        "entity": "light.office"
+      },
+      {
+        "id": "mk_trv_fab",
+        "kind": "thermostat",
+        "label": "Shop Mini-Split HVAC",
+        "room": "fab_bay",
+        "x": 11.15,
+        "y": 3.6,
+        "z": 2.1,
+        "entity": "climate.workshop"
+      },
+      {
+        "id": "mk_trv_prt",
+        "kind": "thermostat",
+        "label": "Print Bay Exhaust Temp",
+        "room": "print_bay",
+        "x": 8.55,
+        "y": 5.8,
+        "z": 1.6,
+        "entity": "climate.print_bay"
+      },
+      {
+        "id": "mk_ev_pwr",
+        "kind": "washer",
+        "label": "EV Charger + Solar Load",
+        "room": "ev_solar_bay",
+        "x": 4.9,
+        "y": 4.6,
+        "z": 1.15,
+        "entity": "sensor.ev_charger_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "ev_solar_bay",
+        "to": "fab_bay",
+        "label": "Open bay partition"
+      },
+      {
+        "from": "fab_bay",
+        "to": "print_bay",
+        "label": "Vented acrylic window"
+      },
+      {
+        "from": "fab_bay",
+        "to": "elec_lab",
+        "label": "Lab doorway"
+      }
+    ]
+  }
+}

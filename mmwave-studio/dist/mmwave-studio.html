@@ -1,0 +1,4536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mmWaveStudio by Butterbench — ESPHome LD2410 / LD2450 Radar Zone Calibrator</title>
+  <style>
+/* mmWaveStudio V1 — Zero-CDN Dark Engineering Studio Stylesheet */
+:root {
+  --bg-app: #060a12;
+  --bg-panel: #0c1322;
+  --bg-elevated: #111b2e;
+  --bg-input: #0a101d;
+  --border: #1e2d47;
+  --border-bright: #2c4166;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent-blue: #38bdf8;
+  --accent-blue-strong: #0ea5e9;
+  --accent-emerald: #10b981;
+  --accent-orange: #fb923c;
+  --accent-cyan: #22d3ee;
+  --accent-rose: #f43f5e;
+  --accent-violet: #a78bfa;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Header */
+.topbar {
+  height: 54px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #0e1729 0%, #0a101d 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 75%, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.06));
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.brand-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent-blue);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.mode-switch {
+  display: inline-flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.mode-btn:hover {
+  color: var(--text-primary);
+}
+
+.mode-btn.active {
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.28), rgba(14, 165, 233, 0.16));
+  color: #e0f2fe;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.5);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: #17253e;
+  border-color: #3d5a8a;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #0284c7, #0369a1);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+}
+
+.btn-calibrate {
+  background: linear-gradient(180deg, #d97706, #b45309);
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
+.btn-calibrate:hover {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+}
+
+.btn-calibrate.running {
+  background: linear-gradient(180deg, #dc2626, #991b1b);
+  border-color: #fb7185;
+}
+
+.btn-sm {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 5px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 8px var(--accent-emerald);
+}
+
+.pill.sim .pill-dot {
+  background: var(--accent-blue);
+  box-shadow: 0 0 8px var(--accent-blue);
+}
+
+.pill.warn .pill-dot {
+  background: var(--accent-orange);
+  box-shadow: 0 0 8px var(--accent-orange);
+}
+
+.pill.danger {
+  border-color: rgba(244, 63, 94, 0.55);
+  background: rgba(244, 63, 94, 0.14);
+  color: #fda4af;
+}
+
+.pill.danger .pill-dot {
+  background: var(--accent-rose);
+  box-shadow: 0 0 8px var(--accent-rose);
+}
+
+/* Status / Calibration Banner */
+.notice-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 14px;
+  background: rgba(14, 165, 233, 0.08);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 11.5px;
+  color: #bae6fd;
+  flex-shrink: 0;
+}
+
+.notice-strip.calibrating {
+  background: rgba(245, 158, 11, 0.14);
+  border-bottom-color: rgba(251, 191, 36, 0.4);
+  color: #fde68a;
+}
+
+.calib-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 240px;
+}
+
+.calib-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.8);
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.calib-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  transition: width 0.08s linear;
+}
+
+/* Main Workspace Grid */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(380px, 1fr);
+  gap: 10px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.right-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(17, 27, 46, 0.65);
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.card-subtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Radar Card */
+.radar-card {
+  flex: 1.18;
+  min-height: 270px;
+}
+
+.radar-stage {
+  position: relative;
+  flex: 1;
+  min-height: 210px;
+  overflow: hidden;
+}
+
+#radar-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.radar-hud {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  gap: 8px;
+}
+
+.hud-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-pill {
+  background: rgba(6, 10, 18, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  backdrop-filter: blur(4px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #e2e8f0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hud-pill.state-moving {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #7dd3fc;
+}
+
+.hud-pill.state-still {
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #6ee7b7;
+}
+
+.hud-pill.state-false {
+  border-color: rgba(244, 63, 94, 0.75);
+  background: rgba(136, 19, 55, 0.55);
+  color: #fecdd3;
+}
+
+.hud-hint {
+  position: absolute;
+  bottom: 7px;
+  right: 10px;
+  pointer-events: none;
+  font-size: 10.5px;
+  color: rgba(148, 163, 184, 0.78);
+  background: rgba(6, 10, 18, 0.75);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* Simulator Control Strip */
+.sim-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 11px;
+  border-top: 1px solid var(--border);
+  background: #0a101d;
+  flex-shrink: 0;
+}
+
+.sim-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sim-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.seg-group {
+  display: inline-flex;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.seg-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.14s ease;
+}
+
+.toggle-chip.on-orange {
+  border-color: rgba(251, 146, 60, 0.7);
+  background: rgba(251, 146, 60, 0.16);
+  color: #fed7aa;
+}
+
+.toggle-chip.on-emerald {
+  border-color: rgba(16, 185, 129, 0.7);
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+
+.toggle-chip.on-blue {
+  border-color: rgba(56, 189, 248, 0.7);
+  background: rgba(56, 189, 248, 0.16);
+  color: #bae6fd;
+}
+
+.margin-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.margin-control input[type="range"] {
+  width: 66px;
+  accent-color: #f59e0b;
+}
+
+/* Equalizer Card (LD2410) */
+.eq-card {
+  flex: 1;
+  min-height: 240px;
+}
+
+.eq-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--text-secondary);
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.leg-swatch {
+  width: 10px;
+  height: 6px;
+  border-radius: 2px;
+}
+
+.leg-swatch.move-e { background: var(--accent-blue); }
+.leg-swatch.still-e { background: var(--accent-emerald); }
+.leg-swatch.move-t { border-top: 2px dashed var(--accent-orange); height: 0; width: 12px; }
+.leg-swatch.still-t { border-top: 2px dashed var(--accent-cyan); height: 0; width: 12px; }
+
+.eq-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 7px;
+  padding: 10px 12px 9px;
+}
+
+.gate-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+}
+
+.gate-status {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(100, 116, 139, 0.15);
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  width: 100%;
+  text-align: center;
+}
+
+.gate-status.trig {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.gate-status.still-trig {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.gate-status.false-trig {
+  background: rgba(244, 63, 94, 0.22);
+  color: #fda4af;
+  border-color: rgba(244, 63, 94, 0.65);
+}
+
+.gate-track {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 112px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 16, 29, 0.95) 100%);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: visible;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Horizontal gridlines at 25, 50, 75 */
+.gate-track::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0,
+    transparent calc(25% - 1px),
+    rgba(148, 163, 184, 0.11) calc(25% - 1px),
+    rgba(148, 163, 184, 0.11) 25%
+  );
+  pointer-events: none;
+  border-radius: 5px;
+}
+
+.gate-bars {
+  position: absolute;
+  inset: 2px 5px 2px 5px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.energy-bar {
+  flex: 1;
+  height: 0%;
+  border-radius: 2px 2px 0 0;
+  transition: height 0.07s linear;
+}
+
+.energy-bar.move {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+}
+
+.energy-bar.still {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.25);
+}
+
+.peak-line {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.peak-line.visible {
+  opacity: 0.85;
+}
+
+.peak-line.move-peak {
+  background: rgba(251, 191, 36, 0.85);
+}
+
+.thr-handle {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 12px;
+  transform: translateY(50%);
+  cursor: ns-resize;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+}
+
+.thr-handle::before {
+  content: "";
+  width: 100%;
+  height: 0;
+  border-top: 2px dashed var(--accent-orange);
+}
+
+.thr-handle.still-thr {
+  z-index: 3;
+}
+
+.thr-handle.still-thr::before {
+  border-top-color: var(--accent-cyan);
+}
+
+.thr-knob {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent-orange);
+  border: 1px solid #fff7ed;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  left: -3px;
+}
+
+.thr-handle.still-thr .thr-knob {
+  background: var(--accent-cyan);
+  border-color: #ecfeff;
+  left: auto;
+  right: -3px;
+}
+
+.gate-meta {
+  text-align: center;
+  line-height: 1.25;
+}
+
+.gate-name {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.gate-dist {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+}
+
+.gate-nums {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.gate-nums .m-num { color: var(--accent-orange); }
+.gate-nums .s-num { color: var(--accent-cyan); }
+
+/* LD2450 Zone Inspector Panel */
+.zones-panel {
+  flex: 1;
+  min-height: 240px;
+  display: none;
+}
+
+.zones-body {
+  padding: 10px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zone-row {
+  display: grid;
+  grid-template-columns: 20px 120px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.zone-row.excl {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.06);
+}
+
+.zone-name-input {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 5px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.zone-name-input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  background: var(--bg-elevated);
+}
+
+.zone-coords {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.target-toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Right Panel: YAML Exporter */
+.yaml-card {
+  flex: 1;
+}
+
+.yaml-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 8px 11px;
+  border-bottom: 1px solid var(--border);
+  background: #0a101d;
+  flex-shrink: 0;
+}
+
+.field-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.input-sm, .select-sm {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.input-sm {
+  width: 132px;
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--bg-app);
+  padding: 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border-bright);
+}
+
+.code-viewer {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: #070b14;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: pre;
+  tab-size: 2;
+}
+
+.code-line {
+  display: block;
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+.code-line.diff-add {
+  background: rgba(16, 185, 129, 0.16);
+  color: #a7f3d0;
+}
+
+.code-line.diff-del {
+  background: rgba(244, 63, 94, 0.16);
+  color: #fda4af;
+}
+
+.code-line.diff-same {
+  color: #64748b;
+}
+
+/* YAML Syntax Highlighting */
+.y-comment { color: #64748b; font-style: italic; }
+.y-key { color: #7dd3fc; }
+.y-punct { color: #94a3b8; }
+.y-dash { color: #fb923c; }
+.y-num { color: #fbbf24; }
+.y-str { color: #86efac; }
+.y-bool { color: #c4b5fd; }
+.y-val { color: #e2e8f0; }
+
+/* Protocol Footer Strip */
+.proto-footer {
+  border-top: 1px solid var(--border);
+  background: #090f1c;
+  padding: 6px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.proto-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.proto-hex {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #38bdf8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: #0f172a;
+  border: 1px solid #38bdf8;
+  color: #f8fafc;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 99;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1120px) {
+  body { overflow: auto; }
+  .workspace {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+  .radar-stage { min-height: 360px; }
+  .code-viewer { min-height: 360px; }
+}
+
+.untested-note {
+  flex: none;
+  color: #fbbf24;
+}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4.2 15.5A10 10 0 0 1 19.8 15.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7.3 17.5A6.2 6.2 0 0 1 16.7 17.5" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="19" r="2.2" fill="#38bdf8"/>
+          <line x1="12" y1="19" x2="17.2" y2="9.6" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <span>mmWaveStudio</span>
+          <span class="brand-badge">V1</span>
+        </div>
+        <div class="brand-sub">by Butterbench • ESPHome LD2410 / LD2450 Calibrator</div>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Sensor Mode">
+      <button id="btn-mode-ld2410" class="mode-btn active" role="tab" aria-selected="true">LD2410 • 9-Gate Energy</button>
+      <button id="btn-mode-ld2450" class="mode-btn" role="tab" aria-selected="false">LD2450 • 3-Target Zones</button>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="source-pill" class="pill sim">
+        <span class="pill-dot"></span>
+        <span id="source-pill-text">Interactive Simulator</span>
+      </span>
+      <button id="btn-webserial" class="btn" title="Connect real HLK-LD2410 or HLK-LD2450 over USB-UART (256000 bps)">
+        Connect WebSerial
+      </button>
+      <button id="btn-auto-calibrate" class="btn btn-calibrate" title="Record the empty-room peak per gate and set thresholds above it (real sensor: 15 s to leave, 30 s measuring)">
+        Auto-Calibrate Empty Room
+      </button>
+    </div>
+  </header>
+
+  <div id="notice-strip" class="notice-strip">
+    <span id="notice-text">
+      Interactive Simulator active — drag the glowing person on the polar radar or click <strong>Auto-Calibrate Empty Room</strong> to raise the thresholds above the simulated Ceiling Fan (g3–g4) &amp; Pet/Curtain (g5). A real sensor needs desktop Chrome or Edge over HTTPS or localhost.
+    </span>
+    <strong id="untested-note" class="untested-note">Not yet tried with a physical sensor</strong>
+    <div id="calib-progress-wrap" class="calib-progress-wrap" style="display:none;">
+      <span id="calib-timer-text">5.0s</span>
+      <div class="calib-progress-track">
+        <div id="calib-progress-fill" class="calib-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- Left Column: Polar Radar + Equalizer / Zones -->
+    <section class="left-col">
+      <div class="card radar-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span id="radar-title">Polar Radar &amp; Room Field (0–6.75m • ±60° FOV • 0.75m Gates)</span>
+          </div>
+          <div class="card-subtitle" id="radar-subtitle">Drag virtual person • Red rings = noise false-trigger</div>
+        </div>
+
+        <div class="radar-stage">
+          <canvas id="radar-canvas"></canvas>
+          <div class="radar-hud">
+            <div class="hud-group">
+              <span id="hud-state" class="hud-pill state-moving">STATE: MOVING + STILL</span>
+              <span id="hud-dist" class="hud-pill">DETECT: 2.15m (g2)</span>
+              <span id="hud-false" class="hud-pill state-false">FALSE TRIGGERS: 2 gates</span>
+            </div>
+            <div class="hud-group">
+              <span id="hud-fps" class="hud-pill">60 FPS</span>
+            </div>
+          </div>
+          <div class="hud-hint" id="hud-hint">Drag person inside/outside ±60° FOV</div>
+        </div>
+
+        <div class="sim-bar" id="sim-bar-ld2410">
+          <div class="sim-group">
+            <span class="sim-label">Person</span>
+            <div class="seg-group">
+              <button class="seg-btn active" data-posture="walking">Walking</button>
+              <button class="seg-btn" data-posture="still">Sitting Still</button>
+              <button class="seg-btn" data-posture="absent">Left Room</button>
+            </div>
+            <button id="toggle-autowalk" class="toggle-chip" type="button">Auto-Walk</button>
+          </div>
+          <div class="sim-group">
+            <span class="sim-label">Noise</span>
+            <button id="toggle-fan" class="toggle-chip on-orange" type="button">Ceiling Fan / AC (g3–g4)</button>
+            <button id="toggle-pet" class="toggle-chip on-emerald" type="button">Pet / Curtain (g5)</button>
+            <label class="margin-control" title="Safety margin added above empty-room noise peak">
+              Margin <strong id="margin-value">+15</strong>
+              <input id="margin-slider" type="range" min="10" max="20" step="1" value="15" />
+            </label>
+          </div>
+        </div>
+
+        <div class="sim-bar" id="sim-bar-ld2450" style="display:none;">
+          <div class="sim-group">
+            <span class="sim-label">Simulated Targets</span>
+            <button class="toggle-chip on-blue" data-tidx="0" type="button">Target 1</button>
+            <button class="toggle-chip on-blue" data-tidx="1" type="button">Target 2</button>
+            <button class="toggle-chip on-blue" data-tidx="2" type="button">Target 3 (In Fan Excl)</button>
+          </div>
+          <div class="sim-group">
+            <span class="card-subtitle">Drag zone bodies to move • Drag corner squares to resize • Snap 50mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LD2410 9-Gate Equalizer -->
+      <div class="card eq-card" id="panel-equalizer">
+        <div class="card-header">
+          <div class="card-title">
+            <span>9-Gate (g0–g8) Threshold Equalizer</span>
+          </div>
+          <div class="eq-legend">
+            <span class="leg-item"><span class="leg-swatch move-e"></span>Move</span>
+            <span class="leg-item"><span class="leg-swatch still-e"></span>Still</span>
+            <span class="leg-item"><span class="leg-swatch move-t"></span>Move Thr</span>
+            <span class="leg-item"><span class="leg-swatch still-t"></span>Still Thr</span>
+            <button id="btn-preset-factory" class="btn btn-sm" type="button">Factory Default</button>
+            <button id="btn-preset-bedroom" class="btn btn-sm" type="button">Quiet Bedroom</button>
+          </div>
+        </div>
+        <div class="eq-grid" id="eq-grid"></div>
+      </div>
+
+      <!-- LD2450 Multi-Zone Editor -->
+      <div class="card zones-panel" id="panel-zones">
+        <div class="card-header">
+          <div class="card-title">
+            <span>LD2450 Rectangular Detection Zones (3) + Exclusion Zone (1)</span>
+          </div>
+          <button id="btn-reset-zones" class="btn btn-sm" type="button">Reset Default Zones</button>
+        </div>
+        <div class="zones-body" id="zones-body"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Clean ESPHome YAML Exporter -->
+    <section class="right-col">
+      <div class="card yaml-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>ESPHome YAML Blueprint</span>
+            <span id="diff-badge" class="pill">0 changes vs default</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-copy-yaml" class="btn btn-primary btn-sm" type="button">Copy YAML</button>
+            <button id="btn-download-yaml" class="btn btn-sm" type="button">Download .yaml</button>
+          </div>
+        </div>
+
+        <div class="yaml-controls">
+          <label class="field-inline">
+            Device
+            <input id="device-name" class="input-sm" type="text" value="living_room_radar" spellcheck="false" />
+          </label>
+          <label class="field-inline">
+            Board
+            <select id="board-select" class="select-sm">
+              <option value="esp32" selected>ESP32 DevKit (17/16)</option>
+              <option value="esp32s3">ESP32-S3 (43/44)</option>
+              <option value="esp32c3">ESP32-C3 (21/20)</option>
+            </select>
+          </label>
+          <label class="field-inline" title="UART baud rate for WebSerial &amp; ESPHome YAML">
+            Baud
+            <select id="baud-select" class="select-sm">
+              <option value="256000" selected>256000</option>
+              <option value="115200">115200</option>
+              <option value="9600">9600</option>
+            </select>
+          </label>
+          <label class="field-inline" id="wrap-gate-sensors" style="cursor:pointer;">
+            <input id="chk-gate-sensors" type="checkbox" />
+            g0–g8 Energy Sensors
+          </label>
+          <div class="tabs" style="margin-left:auto;">
+            <button id="tab-yaml" class="tab-btn active" type="button">YAML</button>
+            <button id="tab-diff" class="tab-btn" type="button">Diff vs Default</button>
+            <button id="tab-frames" class="tab-btn" type="button">Binary Log</button>
+          </div>
+        </div>
+
+        <div id="code-viewer" class="code-viewer" aria-label="Generated ESPHome YAML"></div>
+
+        <div class="proto-footer">
+          <div class="proto-meta">
+            <span id="proto-stats">LD2410 Engineering Frame • Parsed: 0 • Dropped: 0</span>
+            <span id="proto-rate">256000 bps (8N1)</span>
+          </div>
+          <div id="proto-hex" class="proto-hex">F4 F3 F2 F1 ... F8 F7 F6 F5</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+/**
+ * ld2410_proto.js — Hi-Link HLK-LD2410 & HLK-LD2450 Binary UART Protocol Parser
+ * Pure zero-dependency UMD module (works in browser window.MMWaveProto and Node.js).
+ *
+ * Real LD2410 Data Frame Format (256000 bps, 8N1):
+ *   Header:  F4 F3 F2 F1 (4 bytes)
+ *   Length:  uint16 LE   (2 bytes) — byte length of intra-frame data
+ *   Payload:
+ *     [0]    Data Type:  0x01 = Engineering Mode, 0x02 = Normal Target Mode
+ *     [1]    Head Check: 0xAA
+ *     [2]    Target State: 0x00=None, 0x01=Moving, 0x02=Static, 0x03=Moving+Static
+ *     [3..4] Moving Target Distance (uint16 LE, cm)
+ *     [5]    Moving Target Energy (0..100)
+ *     [6..7] Static Target Distance (uint16 LE, cm)
+ *     [8]    Static Target Energy (0..100)
+ *     [9..10] Detection Distance (uint16 LE, cm)
+ *     --- Engineering Mode (0x01) extra fields ---
+ *     [11]   Max Moving Distance Gate N_m (typically 8 -> gates g0..g8)
+ *     [12]   Max Static Distance Gate N_s (typically 8 -> gates g0..g8)
+ *     [13 .. 13+N_m] Moving Gate Energies g0..gN_m (0..100)
+ *     [14+N_m .. 14+N_m+N_s] Static Gate Energies g0..gN_s (0..100)
+ *     [optional 2 bytes on LD2410B/C] Light sensor (0..255), OUT pin state (0/1)
+ *     --- Intra-frame tail ---
+ *     [-2]   0x55
+ *     [-1]   0x00
+ *   Footer:  F8 F7 F6 F5 (4 bytes)
+ *
+ * Real LD2450 Data Frame Format (256000 bps, 8N1, 30 bytes fixed):
+ *   Header:  AA FF 03 00 (4 bytes)
+ *   3 targets × 8 bytes (24 bytes):
+ *     X (int16 sign-mag mm), Y (int16 sign-mag mm), Speed (int16 sign-mag cm/s), Resolution (uint16 LE mm)
+ *   Footer:  55 CC (2 bytes)
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.MMWaveProto = factory();
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const LD2410_DATA_HEADER = [0xF4, 0xF3, 0xF2, 0xF1];
+  const LD2410_DATA_FOOTER = [0xF8, 0xF7, 0xF6, 0xF5];
+  const LD2410_CMD_HEADER  = [0xFD, 0xFC, 0xFB, 0xFA];
+  const LD2410_CMD_FOOTER  = [0x04, 0x03, 0x02, 0x01];
+
+  const LD2410_GATE_COUNT = 9; // g0..g8
+
+  const LD2450_HEADER = [0xAA, 0xFF, 0x03, 0x00];
+  const LD2450_FOOTER = [0x55, 0xCC];
+  const LD2450_FRAME_LEN = 30;
+
+  const TARGET_STATES = {
+    0x00: 'none',
+    0x01: 'moving',
+    0x02: 'still',
+    0x03: 'moving_and_still',
+    // Module's own background correction (firmware V2.44+); no target information
+    0x04: 'calibrating',
+    0x05: 'calibration_ok',
+    0x06: 'calibration_failed',
+  };
+
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  function bytesToHex(bytes, maxLen) {
+    const arr = Array.from(bytes);
+    const limit = typeof maxLen === 'number' ? Math.min(arr.length, maxLen) : arr.length;
+    let out = '';
+    for (let i = 0; i < limit; i++) {
+      if (i > 0) out += ' ';
+      out += arr[i].toString(16).toUpperCase().padStart(2, '0');
+    }
+    if (limit < arr.length) out += ' ...';
+    return out;
+  }
+
+  /**
+   * Build a valid LD2410 command frame: FD FC FB FA <len_lo> <len_hi> <cmd_lo> <cmd_hi> <value...> 04 03 02 01
+   */
+  function buildLD2410Command(cmdWord, payloadBytes) {
+    const payload = payloadBytes || [];
+    const intraLen = 2 + payload.length;
+    const frame = new Uint8Array(4 + 2 + intraLen + 4);
+    frame.set(LD2410_CMD_HEADER, 0);
+    frame[4] = intraLen & 0xFF;
+    frame[5] = (intraLen >> 8) & 0xFF;
+    frame[6] = cmdWord & 0xFF;
+    frame[7] = (cmdWord >> 8) & 0xFF;
+    for (let i = 0; i < payload.length; i++) {
+      frame[8 + i] = payload[i] & 0xFF;
+    }
+    frame.set(LD2410_CMD_FOOTER, 8 + payload.length);
+    return frame;
+  }
+
+  function buildLD2410EnableConfigCmd() {
+    return buildLD2410Command(0x00FF, [0x01, 0x00]);
+  }
+
+  function buildLD2410EndConfigCmd() {
+    return buildLD2410Command(0x00FE, []);
+  }
+
+  function buildLD2410EnableEngineeringCmd() {
+    return buildLD2410Command(0x0062, []);
+  }
+
+  function buildLD2410DisableEngineeringCmd() {
+    return buildLD2410Command(0x0063, []);
+  }
+
+  /**
+   * Build a valid LD2410 normal target data frame (dataType = 0x02).
+   */
+  function buildLD2410NormalFrame(opts) {
+    const state = (opts.targetState !== undefined ? opts.targetState : 0x00) & 0xFF;
+    const moveDist = clamp(Math.round(opts.movingDistanceCm || 0), 0, 65535);
+    const moveEnergy = clamp(Math.round(opts.movingEnergy || 0), 0, 100);
+    const stillDist = clamp(Math.round(opts.stillDistanceCm || 0), 0, 65535);
+    const stillEnergy = clamp(Math.round(opts.stillEnergy || 0), 0, 100);
+    const detectDist = clamp(Math.round(opts.detectionDistanceCm || 0), 0, 65535);
+
+    const payload = new Uint8Array(13);
+    payload[0] = 0x02; // Normal mode
+    payload[1] = 0xAA; // Head check
+    payload[2] = state;
+    payload[3] = moveDist & 0xFF;
+    payload[4] = (moveDist >> 8) & 0xFF;
+    payload[5] = moveEnergy;
+    payload[6] = stillDist & 0xFF;
+    payload[7] = (stillDist >> 8) & 0xFF;
+    payload[8] = stillEnergy;
+    payload[9] = detectDist & 0xFF;
+    payload[10] = (detectDist >> 8) & 0xFF;
+    payload[11] = 0x55;
+    payload[12] = 0x00;
+
+    const frame = new Uint8Array(4 + 2 + payload.length + 4);
+    frame.set(LD2410_DATA_HEADER, 0);
+    frame[4] = payload.length & 0xFF;
+    frame[5] = (payload.length >> 8) & 0xFF;
+    frame.set(payload, 6);
+    frame.set(LD2410_DATA_FOOTER, 6 + payload.length);
+    return frame;
+  }
+
+  /**
+   * Build a valid LD2410 engineering mode data frame (dataType = 0x01).
+   */
+  function buildLD2410EngineeringFrame(opts) {
+    const state = (opts.targetState !== undefined ? opts.targetState : 0x00) & 0xFF;
+    const moveDist = clamp(Math.round(opts.movingDistanceCm || 0), 0, 65535);
+    const moveEnergy = clamp(Math.round(opts.movingEnergy || 0), 0, 100);
+    const stillDist = clamp(Math.round(opts.stillDistanceCm || 0), 0, 65535);
+    const stillEnergy = clamp(Math.round(opts.stillEnergy || 0), 0, 100);
+    const detectDist = clamp(Math.round(opts.detectionDistanceCm || 0), 0, 65535);
+
+    const moveGates = opts.movingGateEnergies || [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const stillGates = opts.stillGateEnergies || [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const maxMoveGate = Math.max(0, moveGates.length - 1);
+    const maxStillGate = Math.max(0, stillGates.length - 1);
+    const includeAux = opts.lightSensor !== undefined || opts.outPinState !== undefined;
+    const auxLen = includeAux ? 2 : 0;
+
+    const payloadLen = 11 + 2 + moveGates.length + stillGates.length + auxLen + 2;
+    const payload = new Uint8Array(payloadLen);
+    let idx = 0;
+    payload[idx++] = 0x01; // Engineering mode
+    payload[idx++] = 0xAA;
+    payload[idx++] = state;
+    payload[idx++] = moveDist & 0xFF;
+    payload[idx++] = (moveDist >> 8) & 0xFF;
+    payload[idx++] = moveEnergy;
+    payload[idx++] = stillDist & 0xFF;
+    payload[idx++] = (stillDist >> 8) & 0xFF;
+    payload[idx++] = stillEnergy;
+    payload[idx++] = detectDist & 0xFF;
+    payload[idx++] = (detectDist >> 8) & 0xFF;
+    payload[idx++] = maxMoveGate;
+    payload[idx++] = maxStillGate;
+    for (let i = 0; i < moveGates.length; i++) {
+      payload[idx++] = clamp(Math.round(moveGates[i]), 0, 100);
+    }
+    for (let i = 0; i < stillGates.length; i++) {
+      payload[idx++] = clamp(Math.round(stillGates[i]), 0, 100);
+    }
+    if (includeAux) {
+      payload[idx++] = clamp(Math.round(opts.lightSensor || 0), 0, 255);
+      payload[idx++] = opts.outPinState ? 1 : 0;
+    }
+    payload[idx++] = 0x55;
+    payload[idx++] = 0x00;
+
+    const frame = new Uint8Array(4 + 2 + payload.length + 4);
+    frame.set(LD2410_DATA_HEADER, 0);
+    frame[4] = payload.length & 0xFF;
+    frame[5] = (payload.length >> 8) & 0xFF;
+    frame.set(payload, 6);
+    frame.set(LD2410_DATA_FOOTER, 6 + payload.length);
+    return frame;
+  }
+
+  /**
+   * Parse a single validated LD2410 intra-frame payload (bytes between length and footer).
+   * Returns parsed object or null if invalid.
+   */
+  function parseLD2410Payload(payload, rawFrame) {
+    if (!payload || payload.length < 13) return null;
+    const dataType = payload[0];
+    if (dataType !== 0x01 && dataType !== 0x02) return null;
+    if (payload[1] !== 0xAA) return null;
+    if (payload[payload.length - 2] !== 0x55 || payload[payload.length - 1] !== 0x00) {
+      return null;
+    }
+
+    const targetStateCode = payload[2];
+    if (targetStateCode > 0x06) return null;
+    const targetBits = targetStateCode <= 0x03 ? targetStateCode : 0;
+
+    const movingDistanceCm = payload[3] | (payload[4] << 8);
+    const movingEnergy = payload[5];
+    const stillDistanceCm = payload[6] | (payload[7] << 8);
+    const stillEnergy = payload[8];
+    const detectionDistanceCm = payload[9] | (payload[10] << 8);
+
+    const parsed = {
+      protocol: 'ld2410',
+      mode: dataType === 0x01 ? 'engineering' : 'normal',
+      dataType: dataType,
+      targetStateCode: targetStateCode,
+      targetState: TARGET_STATES[targetStateCode] || 'none',
+      hasTarget: targetBits !== 0,
+      hasMovingTarget: (targetBits & 0x01) !== 0,
+      hasStillTarget: (targetBits & 0x02) !== 0,
+      movingDistanceCm: movingDistanceCm,
+      movingDistanceM: movingDistanceCm / 100,
+      movingEnergy: movingEnergy,
+      stillDistanceCm: stillDistanceCm,
+      stillDistanceM: stillDistanceCm / 100,
+      stillEnergy: stillEnergy,
+      detectionDistanceCm: detectionDistanceCm,
+      detectionDistanceM: detectionDistanceCm / 100,
+      maxMoveGate: 8,
+      maxStillGate: 8,
+      movingGateEnergies: null,
+      stillGateEnergies: null,
+      lightSensor: null,
+      outPinState: null,
+      rawHex: rawFrame ? bytesToHex(rawFrame) : '',
+    };
+
+    if (dataType === 0x02) {
+      if (payload.length !== 13) return null;
+      return parsed;
+    }
+
+    // Engineering mode (0x01)
+    if (payload.length < 15) return null;
+    const maxMoveGate = payload[11];
+    const maxStillGate = payload[12];
+    if (maxMoveGate > 15 || maxStillGate > 15) return null;
+
+    // The energy block has a fixed 9 + 9 bytes, also when lower maximum gates are configured
+    // (ESPHome ld2410.cpp reads it at fixed offsets). Only a shorter frame is read as N + 1 bytes.
+    const fixedLayout = payload.length >= 13 + 2 * LD2410_GATE_COUNT + 2 && maxMoveGate <= 8 && maxStillGate <= 8;
+    const moveCount = fixedLayout ? LD2410_GATE_COUNT : maxMoveGate + 1;
+    const stillCount = fixedLayout ? LD2410_GATE_COUNT : maxStillGate + 1;
+    const minNeeded = 13 + moveCount + stillCount + 2;
+    if (payload.length < minNeeded) return null;
+
+    const movingGateEnergies = new Array(moveCount);
+    let offset = 13;
+    for (let i = 0; i < moveCount; i++) {
+      movingGateEnergies[i] = payload[offset++];
+    }
+    const stillGateEnergies = new Array(stillCount);
+    for (let i = 0; i < stillCount; i++) {
+      stillGateEnergies[i] = payload[offset++];
+    }
+
+    // Optional LD2410B/C light sensor + OUT pin bytes before 0x55 0x00
+    const remainingBeforeTail = (payload.length - 2) - offset;
+    if (remainingBeforeTail >= 2) {
+      parsed.lightSensor = payload[offset];
+      parsed.outPinState = payload[offset + 1] !== 0;
+    }
+
+    parsed.maxMoveGate = maxMoveGate;
+    parsed.maxStillGate = maxStillGate;
+    parsed.movingGateEnergies = movingGateEnergies;
+    parsed.stillGateEnergies = stillGateEnergies;
+    return parsed;
+  }
+
+  /**
+   * Stateful stream parser for LD2410 binary frames.
+   * Handles arbitrary chunk splits, leading garbage, corrupted payloads, and back-to-back frames.
+   */
+  class LD2410StreamParser {
+    constructor() {
+      this._buf = [];
+      this.stats = {
+        bytesReceived: 0,
+        framesParsed: 0,
+        framesDropped: 0,
+      };
+    }
+
+    reset() {
+      this._buf = [];
+    }
+
+    push(chunk) {
+      if (!chunk || chunk.length === 0) return [];
+      for (let i = 0; i < chunk.length; i++) {
+        this._buf.push(chunk[i] & 0xFF);
+      }
+      this.stats.bytesReceived += chunk.length;
+      const frames = [];
+
+      // Prevent unbounded growth on total noise
+      if (this._buf.length > 4096) {
+        this._buf.splice(0, this._buf.length - 1024);
+      }
+
+      while (this._buf.length >= 10) {
+        // Locate F4 F3 F2 F1 header
+        const headerIdx = this._findHeader();
+        if (headerIdx === -1) {
+          // Keep last 3 bytes in case header spans chunk boundary
+          if (this._buf.length > 3) {
+            this._buf.splice(0, this._buf.length - 3);
+          }
+          break;
+        }
+        if (headerIdx > 0) {
+          this._buf.splice(0, headerIdx);
+        }
+
+        if (this._buf.length < 6) break;
+
+        const payloadLen = this._buf[4] | (this._buf[5] << 8);
+        // Sanity check length (normal=13, engineering=33..45; reject absurd lengths > 128)
+        if (payloadLen < 13 || payloadLen > 128) {
+          this.stats.framesDropped++;
+          this._buf.splice(0, 1); // shift past false header
+          continue;
+        }
+
+        const totalFrameLen = 4 + 2 + payloadLen + 4;
+        if (this._buf.length < totalFrameLen) {
+          // Wait for more bytes
+          break;
+        }
+
+        // Verify footer F8 F7 F6 F5
+        const fOff = 6 + payloadLen;
+        const footerOk =
+          this._buf[fOff] === LD2410_DATA_FOOTER[0] &&
+          this._buf[fOff + 1] === LD2410_DATA_FOOTER[1] &&
+          this._buf[fOff + 2] === LD2410_DATA_FOOTER[2] &&
+          this._buf[fOff + 3] === LD2410_DATA_FOOTER[3];
+
+        if (!footerOk) {
+          this.stats.framesDropped++;
+          this._buf.splice(0, 1); // resync from next byte
+          continue;
+        }
+
+        const rawFrame = new Uint8Array(this._buf.slice(0, totalFrameLen));
+        const payload = rawFrame.subarray(6, 6 + payloadLen);
+        const parsed = parseLD2410Payload(payload, rawFrame);
+
+        if (parsed) {
+          this.stats.framesParsed++;
+          frames.push(parsed);
+          this._buf.splice(0, totalFrameLen);
+        } else {
+          this.stats.framesDropped++;
+          this._buf.splice(0, 1);
+        }
+      }
+
+      return frames;
+    }
+
+    _findHeader() {
+      const b = this._buf;
+      for (let i = 0; i <= b.length - 4; i++) {
+        if (
+          b[i] === LD2410_DATA_HEADER[0] &&
+          b[i + 1] === LD2410_DATA_HEADER[1] &&
+          b[i + 2] === LD2410_DATA_HEADER[2] &&
+          b[i + 3] === LD2410_DATA_HEADER[3]
+        ) {
+          return i;
+        }
+      }
+      return -1;
+    }
+  }
+
+  /**
+   * Stream parser for LD2410 command replies:
+   *   FD FC FB FA <len LE> <command> 01 <status LE, 0 = success> <data...> 04 03 02 01
+   * Everything else, such as data reports, is skipped.
+   */
+  class LD2410AckParser {
+    constructor() {
+      this._buf = [];
+    }
+
+    reset() {
+      this._buf = [];
+    }
+
+    push(chunk) {
+      for (let i = 0; i < chunk.length; i++) this._buf.push(chunk[i] & 0xFF);
+      const b = this._buf;
+      const matches = function (bytes, at) {
+        return bytes.every(function (v, i) { return b[at + i] === v; });
+      };
+      const acks = [];
+      let pos = 0;
+      while (b.length - pos >= 14) { // the shortest reply
+        const len = b[pos + 4] | (b[pos + 5] << 8);
+        if (!matches(LD2410_CMD_HEADER, pos) || len < 4 || len > 64) {
+          pos++;
+          continue;
+        }
+        if (b.length - pos < len + 10) break; // wait for more bytes
+        if (!matches(LD2410_CMD_FOOTER, pos + 6 + len) || b[pos + 7] !== 0x01) {
+          pos++;
+          continue;
+        }
+        acks.push({
+          command: b[pos + 6],
+          ok: b[pos + 8] === 0 && b[pos + 9] === 0,
+          data: b.slice(pos + 10, pos + 6 + len),
+        });
+        pos += len + 10;
+      }
+      b.splice(0, pos);
+      return acks;
+    }
+  }
+
+  // --- LD2450 Sign-Magnitude Codec & Stream Parser ---
+
+  function encodeLD2450Signed16(val) {
+    const clamped = clamp(Math.round(val), -32767, 32767);
+    if (clamped === 0) return 0;
+    if (clamped > 0) return 0x8000 | clamped;
+    return Math.abs(clamped) & 0x7FFF;
+  }
+
+  function decodeLD2450Signed16(raw) {
+    if (raw === 0) return 0;
+    if ((raw & 0x8000) !== 0) {
+      return raw & 0x7FFF;
+    }
+    return -(raw & 0x7FFF);
+  }
+
+  function buildLD2450Frame(targets) {
+    const frame = new Uint8Array(LD2450_FRAME_LEN);
+    frame.set(LD2450_HEADER, 0);
+    for (let i = 0; i < 3; i++) {
+      const t = targets && targets[i] ? targets[i] : null;
+      const off = 4 + i * 8;
+      if (t && t.active) {
+        const xRaw = encodeLD2450Signed16(t.xMm || 0);
+        const yRaw = encodeLD2450Signed16(Math.max(0, t.yMm || 0));
+        const sRaw = encodeLD2450Signed16(t.speedCms || 0);
+        const res = clamp(Math.round(t.resolutionMm || 360), 0, 65535);
+        frame[off] = xRaw & 0xFF;
+        frame[off + 1] = (xRaw >> 8) & 0xFF;
+        frame[off + 2] = yRaw & 0xFF;
+        frame[off + 3] = (yRaw >> 8) & 0xFF;
+        frame[off + 4] = sRaw & 0xFF;
+        frame[off + 5] = (sRaw >> 8) & 0xFF;
+        frame[off + 6] = res & 0xFF;
+        frame[off + 7] = (res >> 8) & 0xFF;
+      }
+    }
+    frame.set(LD2450_FOOTER, 28);
+    return frame;
+  }
+
+  class LD2450StreamParser {
+    constructor() {
+      this._buf = [];
+      this.stats = { bytesReceived: 0, framesParsed: 0, framesDropped: 0 };
+    }
+
+    reset() {
+      this._buf = [];
+    }
+
+    push(chunk) {
+      if (!chunk || chunk.length === 0) return [];
+      for (let i = 0; i < chunk.length; i++) {
+        this._buf.push(chunk[i] & 0xFF);
+      }
+      this.stats.bytesReceived += chunk.length;
+      const frames = [];
+
+      if (this._buf.length > 4096) {
+        this._buf.splice(0, this._buf.length - 1024);
+      }
+
+      while (this._buf.length >= LD2450_FRAME_LEN) {
+        let idx = -1;
+        for (let i = 0; i <= this._buf.length - 4; i++) {
+          if (
+            this._buf[i] === LD2450_HEADER[0] &&
+            this._buf[i + 1] === LD2450_HEADER[1] &&
+            this._buf[i + 2] === LD2450_HEADER[2] &&
+            this._buf[i + 3] === LD2450_HEADER[3]
+          ) {
+            idx = i;
+            break;
+          }
+        }
+        if (idx === -1) {
+          this._buf.splice(0, Math.max(0, this._buf.length - 3));
+          break;
+        }
+        if (idx > 0) this._buf.splice(0, idx);
+        if (this._buf.length < LD2450_FRAME_LEN) break;
+
+        if (this._buf[28] !== LD2450_FOOTER[0] || this._buf[29] !== LD2450_FOOTER[1]) {
+          this.stats.framesDropped++;
+          this._buf.splice(0, 1);
+          continue;
+        }
+
+        const rawFrame = new Uint8Array(this._buf.splice(0, LD2450_FRAME_LEN));
+        const targets = [];
+        for (let t = 0; t < 3; t++) {
+          const off = 4 + t * 8;
+          const xRaw = rawFrame[off] | (rawFrame[off + 1] << 8);
+          const yRaw = rawFrame[off + 2] | (rawFrame[off + 3] << 8);
+          const sRaw = rawFrame[off + 4] | (rawFrame[off + 5] << 8);
+          const res = rawFrame[off + 6] | (rawFrame[off + 7] << 8);
+          const active = !(xRaw === 0 && yRaw === 0 && sRaw === 0 && res === 0);
+          const xMm = decodeLD2450Signed16(xRaw);
+          const yMm = decodeLD2450Signed16(yRaw);
+          const speedCms = decodeLD2450Signed16(sRaw);
+          targets.push({
+            id: t + 1,
+            active: active,
+            xMm: xMm,
+            yMm: yMm,
+            xM: xMm / 1000,
+            yM: yMm / 1000,
+            speedCms: speedCms,
+            resolutionMm: res,
+            distanceM: Math.hypot(xMm, yMm) / 1000,
+          });
+        }
+        this.stats.framesParsed++;
+        frames.push({
+          protocol: 'ld2450',
+          targets: targets,
+          activeCount: targets.filter(function (x) { return x.active; }).length,
+          rawHex: bytesToHex(rawFrame),
+        });
+      }
+      return frames;
+    }
+  }
+
+  /**
+   * Browser WebSerial connection helper (graceful fallback when navigator.serial is absent).
+   */
+  class WebSerialConnector {
+    constructor(opts) {
+      this.onFrame = (opts && opts.onFrame) || function () {};
+      this.onStatus = (opts && opts.onStatus) || function () {};
+      this.mode = (opts && opts.mode) || 'ld2410';
+      this.port = null;
+      this.reader = null;
+      this.connected = false;
+      this._closing = false;
+      this._loopDone = null;
+      this.ld2410Parser = new LD2410StreamParser();
+      this.ld2450Parser = new LD2450StreamParser();
+      this.ackParser = new LD2410AckParser();
+      this.ackTimeoutMs = (opts && opts.ackTimeoutMs) || 500;
+      this.engineeringConfirmed = false; // true once the sensor acknowledged engineering mode
+      this._ackWaiter = null;
+      this._baudRate = 256000;
+    }
+
+    static isSupported() {
+      return typeof navigator !== 'undefined' && typeof navigator.serial !== 'undefined';
+    }
+
+    setMode(mode) {
+      const changed = this.mode !== mode;
+      this.mode = mode === 'ld2450' ? 'ld2450' : 'ld2410';
+      this.ld2410Parser.reset();
+      this.ld2450Parser.reset();
+      if (changed && this.connected && !this._ackWaiter) {
+        const self = this;
+        this._startSensor().catch(function (err) {
+          if (self.connected) self.onStatus('connected', 'Port open, but writing failed: ' + (err.message || err));
+        });
+      }
+    }
+
+    /** Switch an LD2410 to engineering mode and report whether the sensor confirmed it. */
+    async _startSensor() {
+      let msg = 'Port open @ ' + this._baudRate + ' bps';
+      if (this.mode === 'ld2410') {
+        await this.enableLD2410EngineeringMode();
+        msg += this.engineeringConfirmed
+          ? ' — LD2410 confirmed engineering mode.'
+          : ' — but the LD2410 did not answer. Check the baud rate, that TX and RX are crossed, 5 V supply and the sensor type.';
+      } else {
+        msg += ' — waiting for LD2450 frames.';
+      }
+      if (this.connected) this.onStatus('connected', msg);
+    }
+
+    async connect(baudRate) {
+      if (!WebSerialConnector.isSupported()) {
+        this.onStatus('unsupported', 'This browser has no Web Serial. Use desktop Chrome or Edge, over HTTPS or localhost.');
+        return false;
+      }
+      this._closing = false;
+      try {
+        this.onStatus('connecting', 'Select your LD2410 / LD2450 USB-UART adapter...');
+        this.port = await navigator.serial.requestPort();
+        this._baudRate = baudRate || 256000;
+        await this.port.open({ baudRate: this._baudRate });
+        this.connected = true;
+        this._loopDone = this._readLoop(); // runs during the handshake, to receive the replies
+        await this._startSensor();
+        return this.connected; // false when the sensor was unplugged meanwhile
+      } catch (err) {
+        if (this._closing) return false; // unplugged or disconnected meanwhile, already reported
+        await this._shutDown(); // otherwise the next attempt fails with "already open"
+        const msg = err && err.name === 'NotFoundError'
+          ? 'Port selection cancelled — staying in Simulator mode.'
+          : ('WebSerial error: ' + (err && err.message ? err.message : String(err)));
+        this.onStatus('disconnected', msg);
+        return false;
+      }
+    }
+
+    /** Returns true only if the sensor acknowledged both commands. */
+    async enableLD2410EngineeringMode() {
+      this.engineeringConfirmed = false;
+      const configOpen = await this._command(0xFF, buildLD2410EnableConfigCmd());
+      const enabled = await this._command(0x62, buildLD2410EnableEngineeringCmd());
+      await this._command(0xFE, buildLD2410EndConfigCmd()); // always: a sensor left in config mode sends no reports
+      this.engineeringConfirmed = configOpen && enabled;
+      return this.engineeringConfirmed;
+    }
+
+    /** Send one command and wait for its reply. Resolves to false on refusal or timeout. */
+    async _command(command, frame) {
+      if (!this.port || !this.port.writable) return false;
+      const self = this;
+      let timer;
+      const reply = new Promise(function (resolve) {
+        self._ackWaiter = { command: command, resolve: resolve };
+        timer = setTimeout(function () { resolve(false); }, self.ackTimeoutMs);
+      });
+      const writer = this.port.writable.getWriter();
+      try {
+        await writer.write(frame);
+      } catch (err) {
+        clearTimeout(timer);
+        this._ackWaiter = null;
+        throw err;
+      } finally {
+        writer.releaseLock();
+      }
+      const ok = await reply;
+      clearTimeout(timer);
+      this._ackWaiter = null;
+      return ok;
+    }
+
+    async _readLoop() {
+      let lost = null;
+      while (this.port && this.port.readable && !this._closing) {
+        const stream = this.port.readable;
+        this.reader = stream.getReader();
+        try {
+          while (true) {
+            const result = await this.reader.read();
+            if (result.done) break;
+            if (result.value && result.value.length > 0) this._onBytes(result.value);
+          }
+        } catch (err) {
+          // Framing, parity, break and overrun errors end only this stream: the port then
+          // offers a new readable. A lost device leaves port.readable null and ends the loop.
+          lost = err;
+          this.ld2410Parser.reset();
+          this.ld2450Parser.reset();
+          this.ackParser.reset();
+        } finally {
+          this.reader.releaseLock();
+          this.reader = null;
+        }
+        if (this.port && this.port.readable === stream) break; // no new stream: do not spin on this one
+      }
+      if (!this._closing) {
+        this._closing = true;
+        await this._closePort();
+        this.onStatus('disconnected', 'Serial connection lost' +
+          (lost ? ': ' + (lost.message || lost) : '') + ' — Simulator mode active.');
+      }
+    }
+
+    _onBytes(bytes) {
+      if (this.mode === 'ld2410') {
+        const waiter = this._ackWaiter;
+        this.ackParser.push(bytes).forEach(function (ack) {
+          if (waiter && ack.command === waiter.command) waiter.resolve(ack.ok);
+        });
+      }
+      const parser = this.mode === 'ld2450' ? this.ld2450Parser : this.ld2410Parser;
+      const frames = parser.push(bytes);
+      for (let i = 0; i < frames.length; i++) {
+        this.onFrame(frames[i]);
+      }
+    }
+
+    async _closePort() {
+      const port = this.port;
+      this.port = null;
+      this.connected = false;
+      try {
+        if (port) await port.close();
+      } catch (_) {} // already closed, or the device is gone
+    }
+
+    async disconnect() {
+      if (this._closing) return;
+      await this._shutDown();
+      this.onStatus('disconnected', 'Disconnected — Simulator mode active.');
+    }
+
+    async _shutDown() {
+      this._closing = true;
+      try {
+        if (this.reader) await this.reader.cancel();
+      } catch (_) {}
+      await this._loopDone; // the reader lock must be free before the port can close
+      await this._closePort();
+    }
+  }
+
+  return {
+    LD2410_DATA_HEADER: LD2410_DATA_HEADER,
+    LD2410_DATA_FOOTER: LD2410_DATA_FOOTER,
+    LD2410_CMD_HEADER: LD2410_CMD_HEADER,
+    LD2410_CMD_FOOTER: LD2410_CMD_FOOTER,
+    LD2450_HEADER: LD2450_HEADER,
+    LD2450_FOOTER: LD2450_FOOTER,
+    TARGET_STATES: TARGET_STATES,
+    bytesToHex: bytesToHex,
+    buildLD2410Command: buildLD2410Command,
+    buildLD2410EnableConfigCmd: buildLD2410EnableConfigCmd,
+    buildLD2410EndConfigCmd: buildLD2410EndConfigCmd,
+    buildLD2410EnableEngineeringCmd: buildLD2410EnableEngineeringCmd,
+    buildLD2410DisableEngineeringCmd: buildLD2410DisableEngineeringCmd,
+    buildLD2410NormalFrame: buildLD2410NormalFrame,
+    buildLD2410EngineeringFrame: buildLD2410EngineeringFrame,
+    parseLD2410Payload: parseLD2410Payload,
+    LD2410StreamParser: LD2410StreamParser,
+    LD2410AckParser: LD2410AckParser,
+    encodeLD2450Signed16: encodeLD2450Signed16,
+    decodeLD2450Signed16: decodeLD2450Signed16,
+    buildLD2450Frame: buildLD2450Frame,
+    LD2450StreamParser: LD2450StreamParser,
+    WebSerialConnector: WebSerialConnector,
+  };
+}));
+
+  </script>
+  <script>
+/**
+ * yaml_exporter.js — Clean ESPHome YAML Generator & Diff Engine for LD2410 & LD2450
+ * Pure zero-dependency UMD module (window.MMWaveExporter in browser, module.exports in Node.js).
+ * Generates 100% PII-free, copy-paste-ready ESPHome YAML configurations.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.MMWaveExporter = factory();
+  }
+}(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  const BOARD_PRESETS = {
+    esp32: {
+      label: 'ESP32 DevKit',
+      platform: 'esp32',
+      board: 'esp32dev',
+      txPin: 'GPIO17',
+      rxPin: 'GPIO16',
+    },
+    esp32s3: {
+      label: 'ESP32-S3',
+      platform: 'esp32',
+      board: 'esp32-s3-devkitc-1',
+      txPin: 'GPIO43',
+      rxPin: 'GPIO44',
+    },
+    esp32c3: {
+      label: 'ESP32-C3',
+      platform: 'esp32',
+      board: 'esp32-c3-devkitm-1',
+      txPin: 'GPIO21',
+      rxPin: 'GPIO20',
+    },
+  };
+
+  const SUPPORTED_BAUD_RATES = [256000, 115200, 9600];
+
+  const DEFAULT_LD2410_CONFIG = {
+    deviceName: 'living_room_radar',
+    boardKey: 'esp32',
+    baudRate: 256000,
+    timeoutSec: 5,
+    maxMoveGate: 8,
+    maxStillGate: 8,
+    includeGateSensors: false,
+    includeApplyButton: true,
+    moveThresholds: [50, 50, 40, 30, 20, 15, 15, 15, 15],
+    stillThresholds: [100, 100, 40, 40, 30, 30, 20, 20, 20],
+  };
+
+  const DEFAULT_LD2450_CONFIG = {
+    deviceName: 'living_room_radar',
+    boardKey: 'esp32',
+    baudRate: 256000,
+    zoneType: 'Detection',
+    timeoutSec: 5,
+    zones: [
+      { id: 1, name: 'Desk Zone', enabled: true, x1: -1200, y1: 600, x2: 400, y2: 2200 },
+      { id: 2, name: 'Sofa Zone', enabled: true, x1: -2200, y1: 2400, x2: 1400, y2: 4200 },
+      { id: 3, name: 'Doorway Zone', enabled: true, x1: 1200, y1: 1000, x2: 2800, y2: 2800 },
+    ],
+    exclusionZone: {
+      enabled: true,
+      name: 'Ceiling Fan Exclusion',
+      x1: -600,
+      y1: 2400,
+      x2: 800,
+      y2: 3400,
+    },
+  };
+
+  function sanitizeSlug(name) {
+    const cleaned = String(name || 'mmwave_radar')
+      .toLowerCase()
+      .replace(/[^a-z0-9_]+/g, '_')
+      .replace(/^_+/, '')
+      .slice(0, 31) // ESPHome: "Hostnames can only be 31 characters long"
+      .replace(/_+$/, '');
+    return cleaned || 'mmwave_radar';
+  }
+
+  /** Double-quoted YAML scalar; JSON string escapes are valid YAML. */
+  function yamlString(s) {
+    return JSON.stringify(String(s));
+  }
+
+  /** ESPHome rejects two entities with the same name, so repeated zone names get their number. */
+  function zoneLabel(zones, i) {
+    const label = function (z, n) { return String(z.name || '').trim() || 'Zone ' + (n + 1); };
+    const own = label(zones[i], i);
+    const repeated = zones.some(function (z, n) {
+      return n !== i && label(z, n).toLowerCase() === own.toLowerCase();
+    });
+    return repeated ? own + ' ' + (i + 1) : own;
+  }
+
+  function clampInt(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
+  }
+
+  function sanitizeBaudRate(v) {
+    const n = Number(v);
+    if (SUPPORTED_BAUD_RATES.indexOf(n) !== -1) return n;
+    return 256000;
+  }
+
+  function generateLD2410Yaml(cfg) {
+    const c = Object.assign({}, DEFAULT_LD2410_CONFIG, cfg || {});
+    const slug = sanitizeSlug(c.deviceName);
+    const board = BOARD_PRESETS[c.boardKey] || BOARD_PRESETS.esp32;
+    const baudRate = sanitizeBaudRate(c.baudRate);
+    const moveT = (c.moveThresholds || DEFAULT_LD2410_CONFIG.moveThresholds).slice(0, 9);
+    const stillT = (c.stillThresholds || DEFAULT_LD2410_CONFIG.stillThresholds).slice(0, 9);
+    const maxMove = clampInt(c.maxMoveGate, 2, 8);
+    const maxStill = clampInt(c.maxStillGate, 2, 8);
+    const timeout = clampInt(c.timeoutSec, 0, 65535);
+
+    const lines = [
+      '# Generated by mmWaveStudio by Butterbench — ESPHome HLK-LD2410 Configuration',
+      '# Paste into your ESPHome device YAML (zero secrets embedded).',
+      'substitutions:',
+      '  device_name: ' + slug,
+      '  friendly_name: "' + slug.replace(/_/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); }) + '"',
+      '',
+      'esphome:',
+      '  name: ${device_name}',
+      '  friendly_name: ${friendly_name}',
+      '',
+      'esp32:',
+      '  board: ' + board.board,
+      '  framework:',
+      '    type: esp-idf',
+      '',
+      'uart:',
+      '  id: ld2410_uart',
+      '  tx_pin: ' + board.txPin,
+      '  rx_pin: ' + board.rxPin,
+      '  baud_rate: ' + baudRate,
+      '  parity: NONE',
+      '  stop_bits: 1',
+      '',
+      'ld2410:',
+      '  id: ld2410_radar',
+      '  uart_id: ld2410_uart',
+      '',
+      'binary_sensor:',
+      '  - platform: ld2410',
+      '    ld2410_id: ld2410_radar',
+      '    has_target:',
+      '      name: "Presence"',
+      '    has_moving_target:',
+      '      name: "Moving Target"',
+      '    has_still_target:',
+      '      name: "Still Target"',
+      '',
+      'sensor:',
+      '  - platform: ld2410',
+      '    ld2410_id: ld2410_radar',
+      '    moving_distance:',
+      '      name: "Moving Distance"',
+      '    still_distance:',
+      '      name: "Still Distance"',
+      '    detection_distance:',
+      '      name: "Detection Distance"',
+      '    moving_energy:',
+      '      name: "Moving Energy"',
+      '    still_energy:',
+      '      name: "Still Energy"',
+    ];
+
+    if (c.includeGateSensors) {
+      for (let g = 0; g < 9; g++) {
+        lines.push('    g' + g + ':');
+        lines.push('      move_energy:');
+        lines.push('        name: "Gate ' + g + ' Move Energy"');
+        lines.push('      still_energy:');
+        lines.push('        name: "Gate ' + g + ' Still Energy"');
+      }
+    }
+
+    lines.push('');
+    lines.push('switch:');
+    lines.push('  - platform: ld2410');
+    lines.push('    ld2410_id: ld2410_radar');
+    lines.push('    engineering_mode:');
+    lines.push('      name: "Engineering Mode"');
+    lines.push('');
+    lines.push('number:');
+    lines.push('  - platform: ld2410');
+    lines.push('    ld2410_id: ld2410_radar');
+    lines.push('    timeout:');
+    lines.push('      id: ld2410_timeout');
+    lines.push('      name: "Absence Timeout"');
+    lines.push('    max_move_distance_gate:');
+    lines.push('      id: ld2410_max_move_gate');
+    lines.push('      name: "Max Move Distance Gate"');
+    lines.push('    max_still_distance_gate:');
+    lines.push('      id: ld2410_max_still_gate');
+    lines.push('      name: "Max Still Distance Gate"');
+
+    for (let g = 0; g < 9; g++) {
+      const mVal = clampInt(moveT[g], 0, 100);
+      const sVal = clampInt(stillT[g], 0, 100);
+      const distEnd = ((g + 1) * 0.75).toFixed(2);
+      lines.push('    g' + g + ': # ' + (g * 0.75).toFixed(2) + 'm - ' + distEnd + 'm (calibrated: move=' + mVal + ', still=' + sVal + ')');
+      lines.push('      move_threshold:');
+      lines.push('        id: ld2410_g' + g + '_move_thr');
+      lines.push('        name: "Gate ' + g + ' Move Threshold"');
+      lines.push('      still_threshold:');
+      lines.push('        id: ld2410_g' + g + '_still_thr');
+      lines.push('        name: "Gate ' + g + ' Still Threshold"');
+    }
+
+    if (c.includeApplyButton) {
+      lines.push('');
+      lines.push('button:');
+      lines.push('  - platform: template');
+      lines.push('    name: "Apply Calibrated Gate Thresholds"');
+      lines.push('    on_press:');
+      lines.push('      - number.set:');
+      lines.push('          id: ld2410_timeout');
+      lines.push('          value: ' + timeout);
+      lines.push('      - number.set:');
+      lines.push('          id: ld2410_max_move_gate');
+      lines.push('          value: ' + maxMove);
+      lines.push('      - number.set:');
+      lines.push('          id: ld2410_max_still_gate');
+      lines.push('          value: ' + maxStill);
+      for (let g = 0; g < 9; g++) {
+        lines.push('      - number.set:');
+        lines.push('          id: ld2410_g' + g + '_move_thr');
+        lines.push('          value: ' + clampInt(moveT[g], 0, 100));
+        lines.push('      - number.set:');
+        lines.push('          id: ld2410_g' + g + '_still_thr');
+        lines.push('          value: ' + clampInt(stillT[g], 0, 100));
+      }
+    }
+
+    return lines.join('\n') + '\n';
+  }
+
+  function generateLD2450Yaml(cfg) {
+    const c = Object.assign({}, DEFAULT_LD2450_CONFIG, cfg || {});
+    const slug = sanitizeSlug(c.deviceName);
+    const board = BOARD_PRESETS[c.boardKey] || BOARD_PRESETS.esp32;
+    const baudRate = sanitizeBaudRate(c.baudRate);
+    const timeout = clampInt(c.timeoutSec, 0, 3600);
+    const zones = (c.zones || DEFAULT_LD2450_CONFIG.zones).slice(0, 3);
+    const excl = c.exclusionZone || DEFAULT_LD2450_CONFIG.exclusionZone;
+
+    const lines = [
+      '# Generated by mmWaveStudio by Butterbench — ESPHome HLK-LD2450 Multi-Zone Configuration',
+      '# Supports up to 3 simultaneous X/Y targets + 3 hardware detection zones + exclusion filter.',
+      'substitutions:',
+      '  device_name: ' + slug,
+      '  friendly_name: "' + slug.replace(/_/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); }) + '"',
+      '',
+      'esphome:',
+      '  name: ${device_name}',
+      '  friendly_name: ${friendly_name}',
+      '',
+      'esp32:',
+      '  board: ' + board.board,
+      '  framework:',
+      '    type: esp-idf',
+      '',
+      'uart:',
+      '  id: ld2450_uart',
+      '  tx_pin: ' + board.txPin,
+      '  rx_pin: ' + board.rxPin,
+      '  baud_rate: ' + baudRate,
+      '  parity: NONE',
+      '  stop_bits: 1',
+      '',
+      'ld2450:',
+      '  id: ld2450_radar',
+      '  uart_id: ld2450_uart',
+      '',
+      'select:',
+      '  - platform: ld2450',
+      '    ld2450_id: ld2450_radar',
+      '    zone_type:',
+      '      id: ld2450_zone_type',
+      '      name: "Zone Mode"',
+      '',
+      'binary_sensor:',
+      '  - platform: ld2450',
+      '    ld2450_id: ld2450_radar',
+      '    has_target:',
+      '      name: "Presence"',
+      '    has_moving_target:',
+      '      name: "Moving Target"',
+      '    has_still_target:',
+      '      name: "Still Target"',
+    ];
+
+    if (excl && excl.enabled) {
+      const ex1 = clampInt(Math.min(excl.x1, excl.x2), -6000, 6000);
+      const ex2 = clampInt(Math.max(excl.x1, excl.x2), -6000, 6000);
+      const ey1 = clampInt(Math.min(excl.y1, excl.y2), 0, 6000);
+      const ey2 = clampInt(Math.max(excl.y1, excl.y2), 0, 6000);
+      lines.push('  - platform: template');
+      lines.push('    name: ' + yamlString('Presence (Excluding ' + (excl.name || 'Exclusion') + ')'));
+      lines.push('    filters:');
+      lines.push('      - delayed_off: ' + timeout + 's');
+      lines.push('    lambda: |-');
+      lines.push('      // Ignore targets inside exclusion box: X[' + ex1 + '..' + ex2 + ']mm, Y[' + ey1 + '..' + ey2 + ']mm');
+      lines.push('      auto in_excl = [](float x, float y) {');
+      lines.push('        return (x >= ' + ex1 + ' && x <= ' + ex2 + ' && y >= ' + ey1 + ' && y <= ' + ey2 + ');');
+      lines.push('      };');
+      lines.push('      bool t1 = !isnan(id(t1_x).state) && id(t1_y).state > 0 && !in_excl(id(t1_x).state, id(t1_y).state);');
+      lines.push('      bool t2 = !isnan(id(t2_x).state) && id(t2_y).state > 0 && !in_excl(id(t2_x).state, id(t2_y).state);');
+      lines.push('      bool t3 = !isnan(id(t3_x).state) && id(t3_y).state > 0 && !in_excl(id(t3_x).state, id(t3_y).state);');
+      lines.push('      return t1 || t2 || t3;');
+    }
+
+    lines.push('');
+    lines.push('sensor:');
+    lines.push('  - platform: ld2450');
+    lines.push('    ld2450_id: ld2450_radar');
+    lines.push('    target_count:');
+    lines.push('      name: "Target Count"');
+    for (let t = 1; t <= 3; t++) {
+      lines.push('    target_' + t + ':');
+      lines.push('      x:');
+      lines.push('        id: t' + t + '_x');
+      lines.push('        name: "Target ' + t + ' X"');
+      lines.push('      y:');
+      lines.push('        id: t' + t + '_y');
+      lines.push('        name: "Target ' + t + ' Y"');
+      lines.push('      speed:');
+      lines.push('        name: "Target ' + t + ' Speed"');
+    }
+    for (let i = 0; i < zones.length; i++) {
+      const z = zones[i];
+      const zNum = i + 1;
+      lines.push('    zone_' + zNum + ':');
+      lines.push('      target_count:');
+      lines.push('        name: ' + yamlString(zoneLabel(zones, i) + ' Targets'));
+    }
+
+    lines.push('');
+    lines.push('number:');
+    lines.push('  - platform: ld2450');
+    lines.push('    ld2450_id: ld2450_radar');
+    lines.push('    presence_timeout:');
+    lines.push('      id: ld2450_presence_timeout');
+    lines.push('      name: "Presence Timeout"');
+    for (let i = 0; i < zones.length; i++) {
+      const z = zones[i];
+      const zNum = i + 1;
+      const x1 = z.enabled ? clampInt(Math.min(z.x1, z.x2), -4860, 4860) : 0;
+      const x2 = z.enabled ? clampInt(Math.max(z.x1, z.x2), -4860, 4860) : 0;
+      const y1 = z.enabled ? clampInt(Math.min(z.y1, z.y2), 0, 6000) : 0;
+      const y2 = z.enabled ? clampInt(Math.max(z.y1, z.y2), 0, 6000) : 0;
+      lines.push('    zone_' + zNum + ': # ' + (z.enabled ? (z.name + ' (' + x1 + ',' + y1 + ') to (' + x2 + ',' + y2 + ') mm') : 'Disabled'));
+      lines.push('      x1:');
+      lines.push('        id: z' + zNum + '_x1');
+      lines.push('        name: "Zone ' + zNum + ' X1"');
+      lines.push('      y1:');
+      lines.push('        id: z' + zNum + '_y1');
+      lines.push('        name: "Zone ' + zNum + ' Y1"');
+      lines.push('      x2:');
+      lines.push('        id: z' + zNum + '_x2');
+      lines.push('        name: "Zone ' + zNum + ' X2"');
+      lines.push('      y2:');
+      lines.push('        id: z' + zNum + '_y2');
+      lines.push('        name: "Zone ' + zNum + ' Y2"');
+    }
+
+    lines.push('');
+    lines.push('button:');
+    lines.push('  - platform: template');
+    lines.push('    name: "Apply Calibrated Zones"');
+    lines.push('    on_press:');
+    lines.push('      - select.set:');
+    lines.push('          id: ld2450_zone_type');
+    lines.push('          option: "Detection"');
+    lines.push('      - number.set: { id: ld2450_presence_timeout, value: ' + timeout + ' }');
+    for (let i = 0; i < zones.length; i++) {
+      const z = zones[i];
+      const zNum = i + 1;
+      const x1 = z.enabled ? clampInt(Math.min(z.x1, z.x2), -4860, 4860) : 0;
+      const x2 = z.enabled ? clampInt(Math.max(z.x1, z.x2), -4860, 4860) : 0;
+      const y1 = z.enabled ? clampInt(Math.min(z.y1, z.y2), 0, 6000) : 0;
+      const y2 = z.enabled ? clampInt(Math.max(z.y1, z.y2), 0, 6000) : 0;
+      lines.push('      - number.set: { id: z' + zNum + '_x1, value: ' + x1 + ' }');
+      lines.push('      - number.set: { id: z' + zNum + '_y1, value: ' + y1 + ' }');
+      lines.push('      - number.set: { id: z' + zNum + '_x2, value: ' + x2 + ' }');
+      lines.push('      - number.set: { id: z' + zNum + '_y2, value: ' + y2 + ' }');
+    }
+
+    return lines.join('\n') + '\n';
+  }
+
+  /**
+   * Line-based diff between baseline YAML and current YAML (LCS-lite aligned diff).
+   * Returns array of { type: 'same'|'add'|'del', text: string, lineNo: number }.
+   */
+  function computeLineDiff(baseText, currText) {
+    const a = String(baseText || '').split('\n');
+    const b = String(currText || '').split('\n');
+    const n = a.length;
+    const m = b.length;
+
+    // Simple DP LCS (YAML files are ~130 lines, so O(nm) ~ 17k ops is < 1ms)
+    const dp = new Array(n + 1);
+    for (let i = 0; i <= n; i++) {
+      dp[i] = new Int32Array(m + 1);
+    }
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        if (a[i] === b[j]) {
+          dp[i][j] = dp[i + 1][j + 1] + 1;
+        } else {
+          dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
+        }
+      }
+    }
+
+    const diff = [];
+    let i = 0;
+    let j = 0;
+    let lineNo = 1;
+    while (i < n && j < m) {
+      if (a[i] === b[j]) {
+        diff.push({ type: 'same', text: b[j], lineNo: lineNo++ });
+        i++;
+        j++;
+      } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+        diff.push({ type: 'del', text: a[i], lineNo: null });
+        i++;
+      } else {
+        diff.push({ type: 'add', text: b[j], lineNo: lineNo++ });
+        j++;
+      }
+    }
+    while (i < n) {
+      diff.push({ type: 'del', text: a[i++], lineNo: null });
+    }
+    while (j < m) {
+      diff.push({ type: 'add', text: b[j++], lineNo: lineNo++ });
+    }
+    return diff;
+  }
+
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function highlightYamlLine(line) {
+    const esc = escapeHtml(line);
+    if (/^\s*#/.test(line)) {
+      return '<span class="y-comment">' + esc + '</span>';
+    }
+    // Split inline comment outside quotes
+    const m = /^(\s*)(- )?([a-zA-Z0-9_.-]+)(:)(.*)$/.exec(esc);
+    if (!m) return esc;
+    const indent = m[1];
+    const dash = m[2] ? '<span class="y-dash">- </span>' : '';
+    const key = '<span class="y-key">' + m[3] + '</span>';
+    const colon = '<span class="y-punct">:</span>';
+    let rest = m[5];
+
+    // Separate inline comment
+    let commentHtml = '';
+    const cIdx = rest.indexOf(' #');
+    if (cIdx !== -1) {
+      commentHtml = '<span class="y-comment">' + rest.slice(cIdx) + '</span>';
+      rest = rest.slice(0, cIdx);
+    }
+
+    if (/^\s*-?\d+(\.\d+)?\s*$/.test(rest)) {
+      rest = '<span class="y-num">' + rest + '</span>';
+    } else if (/^\s*&quot;.*&quot;\s*$/.test(rest) || /^\s*"[^"]*"\s*$/.test(rest)) {
+      rest = '<span class="y-str">' + rest + '</span>';
+    } else if (/^\s*(true|false|NONE|on|off)\s*$/i.test(rest)) {
+      rest = '<span class="y-bool">' + rest + '</span>';
+    } else if (rest.trim().length > 0) {
+      rest = '<span class="y-val">' + rest + '</span>';
+    }
+    return indent + dash + key + colon + rest + commentHtml;
+  }
+
+  return {
+    BOARD_PRESETS: BOARD_PRESETS,
+    SUPPORTED_BAUD_RATES: SUPPORTED_BAUD_RATES,
+    DEFAULT_LD2410_CONFIG: DEFAULT_LD2410_CONFIG,
+    DEFAULT_LD2450_CONFIG: DEFAULT_LD2450_CONFIG,
+    sanitizeSlug: sanitizeSlug,
+    sanitizeBaudRate: sanitizeBaudRate,
+    generateLD2410Yaml: generateLD2410Yaml,
+    generateLD2450Yaml: generateLD2450Yaml,
+    computeLineDiff: computeLineDiff,
+    highlightYamlLine: highlightYamlLine,
+  };
+}));
+
+  </script>
+  <script>
+/**
+ * radar_canvas.js — 60 FPS Interactive Dark-Mode Polar Radar & Room Canvas
+ * Supports:
+ *  - LD2410 Mode: 0..6.75m (9 concentric 0.75m gate rings g0..g8), ±60° FOV,
+ *    sweeping radar line, live glowing target + breadcrumb trail,
+ *    draggable virtual person, visual Ceiling Fan (g3-g4) & Pet/Curtain (g5) noise emitters,
+ *    triggered gate arc highlights.
+ *  - LD2450 Mode: 3 simultaneous draggable X/Y targets + 3 resizable/movable rectangular
+ *    detection zones + 1 exclusion zone with real-time occupancy highlights.
+ */
+(function (root) {
+  'use strict';
+
+  const MAX_RANGE_M = 6.75; // 9 LD2410 gates × 0.75m (0..6.0m core + g8 6.0..6.75m)
+  const GATE_STEP_M = 0.75;
+  const FOV_HALF_DEG = 60;
+  const FOV_HALF_RAD = (FOV_HALF_DEG * Math.PI) / 180;
+
+  const ZONE_COLORS = [
+    { stroke: '#38bdf8', fill: 'rgba(56, 189, 248, 0.14)', activeFill: 'rgba(56, 189, 248, 0.28)', label: '#7dd3fc' },
+    { stroke: '#34d399', fill: 'rgba(52, 211, 153, 0.14)', activeFill: 'rgba(52, 211, 153, 0.28)', label: '#6ee7b7' },
+    { stroke: '#a78bfa', fill: 'rgba(167, 139, 250, 0.14)', activeFill: 'rgba(167, 139, 250, 0.28)', label: '#c4b5fd' },
+  ];
+  const EXCL_COLOR = {
+    stroke: '#f43f5e',
+    fill: 'rgba(244, 63, 94, 0.14)',
+    label: '#fda4af',
+  };
+
+  class RadarCanvas {
+    constructor(canvas, state, callbacks) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+      this.state = state;
+      this.cb = callbacks || {};
+
+      this.width = 720;
+      this.height = 460;
+      this.dpr = 1;
+      this.originX = 360;
+      this.originY = 420;
+      this.pxPerM = 58;
+
+      this.sweepAngle = -FOV_HALF_RAD;
+      this.sweepDir = 1;
+      this.lastTime = performance.now();
+
+      this.drag = null; // { kind: 'person'|'ld2450_target'|'zone_move'|'zone_corner'|'excl_move'|'excl_corner', ... }
+      this.hoverCursor = 'default';
+
+      this._bindEvents();
+      this.resize();
+    }
+
+    resize() {
+      const rect = this.canvas.parentElement.getBoundingClientRect();
+      this.width = Math.max(320, Math.floor(rect.width));
+      this.height = Math.max(280, Math.floor(rect.height));
+      this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      this.canvas.width = Math.floor(this.width * this.dpr);
+      this.canvas.height = Math.floor(this.height * this.dpr);
+      this.canvas.style.width = this.width + 'px';
+      this.canvas.style.height = this.height + 'px';
+
+      this.originX = this.width * 0.5;
+      this.originY = this.height - 34;
+      const availH = this.height - 58;
+      const availW = (this.width - 64) * 0.5;
+      // At ±60°, max X extent at 6.75m is 6.75 * sin(60°) ≈ 5.85m
+      const maxXNeeded = MAX_RANGE_M * Math.sin(FOV_HALF_RAD) + 0.35;
+      this.pxPerM = Math.min(availH / MAX_RANGE_M, availW / maxXNeeded);
+    }
+
+    worldToScreen(xM, yM) {
+      return {
+        x: this.originX + xM * this.pxPerM,
+        y: this.originY - yM * this.pxPerM,
+      };
+    }
+
+    screenToWorld(sx, sy) {
+      return {
+        xM: (sx - this.originX) / this.pxPerM,
+        yM: (this.originY - sy) / this.pxPerM,
+      };
+    }
+
+    _getPointerPos(evt) {
+      const rect = this.canvas.getBoundingClientRect();
+      return {
+        x: evt.clientX - rect.left,
+        y: evt.clientY - rect.top,
+      };
+    }
+
+    _bindEvents() {
+      this.canvas.addEventListener('pointerdown', (e) => this._onPointerDown(e));
+      window.addEventListener('pointermove', (e) => this._onPointerMove(e));
+      window.addEventListener('pointerup', () => this._onPointerUp());
+    }
+
+    _hitTestZone(sx, sy, z, isExcl) {
+      if (!z.enabled) return null;
+      const minX = Math.min(z.x1, z.x2) / 1000;
+      const maxX = Math.max(z.x1, z.x2) / 1000;
+      const minY = Math.min(z.y1, z.y2) / 1000;
+      const maxY = Math.max(z.y1, z.y2) / 1000;
+
+      const tl = this.worldToScreen(minX, maxY);
+      const tr = this.worldToScreen(maxX, maxY);
+      const bl = this.worldToScreen(minX, minY);
+      const br = this.worldToScreen(maxX, minY);
+
+      const corners = [
+        { key: 'tl', p: tl },
+        { key: 'tr', p: tr },
+        { key: 'bl', p: bl },
+        { key: 'br', p: br },
+      ];
+      for (let i = 0; i < corners.length; i++) {
+        if (Math.hypot(sx - corners[i].p.x, sy - corners[i].p.y) <= 11) {
+          return { kind: isExcl ? 'excl_corner' : 'zone_corner', corner: corners[i].key, zone: z };
+        }
+      }
+      if (sx >= tl.x && sx <= br.x && sy >= tl.y && sy <= br.y) {
+        const w = this.screenToWorld(sx, sy);
+        return {
+          kind: isExcl ? 'excl_move' : 'zone_move',
+          zone: z,
+          offsetXMm: w.xM * 1000 - z.x1,
+          offsetYMm: w.yM * 1000 - z.y1,
+          widthMm: z.x2 - z.x1,
+          heightMm: z.y2 - z.y1,
+        };
+      }
+      return null;
+    }
+
+    _onPointerDown(evt) {
+      const pos = this._getPointerPos(evt);
+      const st = this.state;
+
+      if (st.mode === 'ld2410') {
+        if (st.source === 'simulator') {
+          const p = this.worldToScreen(st.sim.person.xM, st.sim.person.yM);
+          if (Math.hypot(pos.x - p.x, pos.y - p.y) <= 22) {
+            this.drag = { kind: 'person' };
+            st.sim.autoWalk = false;
+            this.canvas.setPointerCapture(evt.pointerId);
+            if (this.cb.onSimChanged) this.cb.onSimChanged();
+            return;
+          }
+          // Clicking anywhere inside radar teleports person smoothly if present
+          const w = this.screenToWorld(pos.x, pos.y);
+          if (w.yM >= 0.1 && w.yM <= MAX_RANGE_M + 0.5 && Math.abs(w.xM) <= 6.2) {
+            st.sim.person.xM = w.xM;
+            st.sim.person.yM = Math.max(0.15, w.yM);
+            st.sim.person.present = true;
+            st.sim.autoWalk = false;
+            this.drag = { kind: 'person' };
+            this.canvas.setPointerCapture(evt.pointerId);
+            if (this.cb.onSimChanged) this.cb.onSimChanged();
+          }
+        }
+      } else {
+        // LD2450 mode: first hit-test draggable targets (if simulator)
+        if (st.source === 'simulator') {
+          for (let i = 0; i < st.ld2450.targets.length; i++) {
+            const t = st.ld2450.targets[i];
+            if (!t.active) continue;
+            const tp = this.worldToScreen(t.xMm / 1000, t.yMm / 1000);
+            if (Math.hypot(pos.x - tp.x, pos.y - tp.y) <= 18) {
+              this.drag = { kind: 'ld2450_target', index: i };
+              this.canvas.setPointerCapture(evt.pointerId);
+              return;
+            }
+          }
+        }
+
+        // Next hit-test exclusion zone (corners + body)
+        const exclHit = this._hitTestZone(pos.x, pos.y, st.ld2450.exclusionZone, true);
+        if (exclHit) {
+          this.drag = exclHit;
+          this.canvas.setPointerCapture(evt.pointerId);
+          return;
+        }
+
+        // Next hit-test detection zones
+        for (let i = st.ld2450.zones.length - 1; i >= 0; i--) {
+          const hit = this._hitTestZone(pos.x, pos.y, st.ld2450.zones[i], false);
+          if (hit) {
+            this.drag = hit;
+            this.canvas.setPointerCapture(evt.pointerId);
+            return;
+          }
+        }
+      }
+    }
+
+    _onPointerMove(evt) {
+      const pos = this._getPointerPos(evt);
+      const w = this.screenToWorld(pos.x, pos.y);
+      const st = this.state;
+
+      if (!this.drag) {
+        // Hover cursor update
+        let cursor = 'crosshair';
+        if (st.mode === 'ld2410' && st.source === 'simulator') {
+          const p = this.worldToScreen(st.sim.person.xM, st.sim.person.yM);
+          if (Math.hypot(pos.x - p.x, pos.y - p.y) <= 22) cursor = 'grab';
+        } else if (st.mode === 'ld2450') {
+          for (let i = 0; i < st.ld2450.targets.length; i++) {
+            const t = st.ld2450.targets[i];
+            if (!t.active) continue;
+            const tp = this.worldToScreen(t.xMm / 1000, t.yMm / 1000);
+            if (Math.hypot(pos.x - tp.x, pos.y - tp.y) <= 18) cursor = 'grab';
+          }
+          if (cursor === 'crosshair') {
+            const eh = this._hitTestZone(pos.x, pos.y, st.ld2450.exclusionZone, true);
+            if (eh) cursor = eh.kind.indexOf('corner') !== -1 ? 'nwse-resize' : 'move';
+            else {
+              for (let i = 0; i < st.ld2450.zones.length; i++) {
+                const zh = this._hitTestZone(pos.x, pos.y, st.ld2450.zones[i], false);
+                if (zh) {
+                  cursor = zh.kind.indexOf('corner') !== -1 ? 'nwse-resize' : 'move';
+                  break;
+                }
+              }
+            }
+          }
+        }
+        this.canvas.style.cursor = cursor;
+        return;
+      }
+
+      this.canvas.style.cursor = 'grabbing';
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+      if (this.drag.kind === 'person') {
+        st.sim.person.xM = clamp(w.xM, -5.8, 5.8);
+        st.sim.person.yM = clamp(w.yM, 0.15, MAX_RANGE_M + 0.4);
+        st.sim.person.present = true;
+        if (this.cb.onSimChanged) this.cb.onSimChanged();
+      } else if (this.drag.kind === 'ld2450_target') {
+        const t = st.ld2450.targets[this.drag.index];
+        t.xMm = Math.round(clamp(w.xM * 1000, -5200, 5200));
+        t.yMm = Math.round(clamp(w.yM * 1000, 200, 6000));
+        if (this.cb.onZonesChanged) this.cb.onZonesChanged();
+      } else if (this.drag.kind === 'zone_move' || this.drag.kind === 'excl_move') {
+        const z = this.drag.zone;
+        const snap = (v) => Math.round(v / 50) * 50;
+        let nx1 = snap(w.xM * 1000 - this.drag.offsetXMm);
+        let ny1 = snap(w.yM * 1000 - this.drag.offsetYMm);
+        nx1 = clamp(nx1, -4850, 4850 - this.drag.widthMm);
+        ny1 = clamp(ny1, 100, 6000 - this.drag.heightMm);
+        z.x1 = nx1;
+        z.y1 = ny1;
+        z.x2 = nx1 + this.drag.widthMm;
+        z.y2 = ny1 + this.drag.heightMm;
+        if (this.cb.onZonesChanged) this.cb.onZonesChanged();
+      } else if (this.drag.kind === 'zone_corner' || this.drag.kind === 'excl_corner') {
+        const z = this.drag.zone;
+        const snap = (v) => Math.round(v / 50) * 50;
+        const wx = snap(clamp(w.xM * 1000, -4850, 4850));
+        const wy = snap(clamp(w.yM * 1000, 100, 6000));
+        const minSize = 350;
+        if (this.drag.corner === 'tl') {
+          z.x1 = Math.min(wx, z.x2 - minSize);
+          z.y2 = Math.max(wy, z.y1 + minSize);
+        } else if (this.drag.corner === 'tr') {
+          z.x2 = Math.max(wx, z.x1 + minSize);
+          z.y2 = Math.max(wy, z.y1 + minSize);
+        } else if (this.drag.corner === 'bl') {
+          z.x1 = Math.min(wx, z.x2 - minSize);
+          z.y1 = Math.min(wy, z.y2 - minSize);
+        } else if (this.drag.corner === 'br') {
+          z.x2 = Math.max(wx, z.x1 + minSize);
+          z.y1 = Math.min(wy, z.y2 - minSize);
+        }
+        if (this.cb.onZonesChanged) this.cb.onZonesChanged();
+      }
+    }
+
+    _onPointerUp() {
+      if (this.drag) {
+        this.drag = null;
+        this.canvas.style.cursor = 'crosshair';
+      }
+    }
+
+    render(now) {
+      const dt = Math.min(0.05, (now - this.lastTime) / 1000);
+      this.lastTime = now;
+
+      // Update radar sweep oscillation (-60° to +60°)
+      this.sweepAngle += this.sweepDir * dt * 1.15;
+      if (this.sweepAngle > FOV_HALF_RAD) {
+        this.sweepAngle = FOV_HALF_RAD;
+        this.sweepDir = -1;
+      } else if (this.sweepAngle < -FOV_HALF_RAD) {
+        this.sweepAngle = -FOV_HALF_RAD;
+        this.sweepDir = 1;
+      }
+
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.scale(this.dpr, this.dpr);
+
+      this._drawBackground(ctx);
+      this._drawPolarGrid(ctx);
+
+      if (this.state.mode === 'ld2410') {
+        this._drawLD2410GateHighlights(ctx);
+        this._drawSweepBeam(ctx);
+        this._drawNoiseSources(ctx, now);
+        this._drawLD2410Target(ctx, now);
+      } else {
+        this._drawSweepBeam(ctx);
+        this._drawLD2450Zones(ctx);
+        this._drawLD2450Targets(ctx, now);
+      }
+
+      this._drawSensorOrigin(ctx);
+      ctx.restore();
+    }
+
+    _drawBackground(ctx) {
+      const grad = ctx.createRadialGradient(
+        this.originX, this.originY, 10,
+        this.originX, this.originY, MAX_RANGE_M * this.pxPerM * 1.15
+      );
+      grad.addColorStop(0, '#0f1c2e');
+      grad.addColorStop(0.55, '#0a1220');
+      grad.addColorStop(1, '#060a12');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, this.width, this.height);
+
+      // Subtle cartesian room grid (1m spacing)
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.055)';
+      ctx.lineWidth = 1;
+      for (let xm = -6; xm <= 6; xm++) {
+        const sx = this.originX + xm * this.pxPerM;
+        ctx.beginPath();
+        ctx.moveTo(sx, 0);
+        ctx.lineTo(sx, this.height);
+        ctx.stroke();
+      }
+      for (let ym = 0; ym <= 7; ym++) {
+        const sy = this.originY - ym * this.pxPerM;
+        ctx.beginPath();
+        ctx.moveTo(0, sy);
+        ctx.lineTo(this.width, sy);
+        ctx.stroke();
+      }
+    }
+
+    _drawPolarGrid(ctx) {
+      const ox = this.originX;
+      const oy = this.originY;
+      const maxR = MAX_RANGE_M * this.pxPerM;
+      const startA = -Math.PI / 2 - FOV_HALF_RAD;
+      const endA = -Math.PI / 2 + FOV_HALF_RAD;
+
+      // FOV Wedge glow
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.arc(ox, oy, maxR, startA, endA);
+      ctx.closePath();
+      const fovGrad = ctx.createRadialGradient(ox, oy, 0, ox, oy, maxR);
+      fovGrad.addColorStop(0, 'rgba(56, 189, 248, 0.12)');
+      fovGrad.addColorStop(0.7, 'rgba(14, 165, 233, 0.045)');
+      fovGrad.addColorStop(1, 'rgba(14, 165, 233, 0.015)');
+      ctx.fillStyle = fovGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Concentric 0.75m gate rings (g0..g8 -> 9 rings: 0.75m .. 6.75m)
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      for (let g = 0; g < 9; g++) {
+        const distM = (g + 1) * GATE_STEP_M;
+        const r = distM * this.pxPerM;
+        const is6m = g === 7; // 6.00m
+
+        ctx.beginPath();
+        ctx.arc(ox, oy, r, startA, endA);
+        ctx.strokeStyle = is6m
+          ? 'rgba(56, 189, 248, 0.42)'
+          : 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = is6m ? 1.4 : 1;
+        ctx.stroke();
+
+        // Gate labels along left and right edges of the wedge
+        const lx = ox + Math.cos(startA) * (r - 2) - 4;
+        const ly = oy + Math.sin(startA) * (r - 2);
+        ctx.fillStyle = is6m ? 'rgba(125, 211, 252, 0.92)' : 'rgba(148, 163, 184, 0.65)';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('g' + g, lx, ly);
+
+        // Distance label on right edge every other ring (1.50m, 3.00m, 4.50m, 6.00m)
+        if (g % 2 === 1) {
+          const rx = ox + Math.cos(endA) * (r + 5) + 3;
+          const ry = oy + Math.sin(endA) * (r + 5);
+          ctx.textAlign = 'left';
+          ctx.fillText(distM.toFixed(2) + 'm', rx, ry);
+        }
+      }
+
+      // Radial angle spokes (-60°, -30°, 0°, +30°, +60°)
+      const angles = [-60, -30, 0, 30, 60];
+      for (let i = 0; i < angles.length; i++) {
+        const deg = angles[i];
+        const rad = -Math.PI / 2 + (deg * Math.PI) / 180;
+        const isBoundary = Math.abs(deg) === 60;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ox + Math.cos(rad) * maxR, oy + Math.sin(rad) * maxR);
+        ctx.strokeStyle = isBoundary
+          ? 'rgba(56, 189, 248, 0.45)'
+          : 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = isBoundary ? 1.5 : 1;
+        if (!isBoundary) ctx.setLineDash([4, 5]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Angle degree badge at outer rim
+        const pad = isBoundary ? 18 : 13;
+        const tx = ox + Math.cos(rad) * (maxR + pad);
+        const ty = oy + Math.sin(rad) * (maxR + pad) - (isBoundary ? 6 : 0);
+        ctx.fillStyle = isBoundary ? 'rgba(125, 211, 252, 0.88)' : 'rgba(148, 163, 184, 0.55)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((deg > 0 ? '+' : '') + deg + '°', tx, ty);
+      }
+    }
+
+    _drawLD2410GateHighlights(ctx) {
+      const ld = this.state.ld2410;
+      const ox = this.originX;
+      const oy = this.originY;
+      const startA = -Math.PI / 2 - FOV_HALF_RAD;
+      const endA = -Math.PI / 2 + FOV_HALF_RAD;
+
+      for (let g = 0; g < 9; g++) {
+        const moveTrig = ld.movingGateEnergies[g] >= ld.moveThresholds[g] && g <= ld.maxMoveGate;
+        const stillTrig = ld.stillGateEnergies[g] >= ld.stillThresholds[g] && g <= ld.maxStillGate;
+        if (!moveTrig && !stillTrig) continue;
+
+        const rInner = g * GATE_STEP_M * this.pxPerM;
+        const rOuter = (g + 1) * GATE_STEP_M * this.pxPerM;
+        const isFalseTrigger = this.state.source === 'simulator' && ld.gateFalseTrigger[g];
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(ox, oy, rOuter, startA, endA);
+        ctx.arc(ox, oy, Math.max(2, rInner), endA, startA, true);
+        ctx.closePath();
+
+        if (isFalseTrigger) {
+          ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+          ctx.strokeStyle = 'rgba(251, 113, 133, 0.55)';
+        } else if (moveTrig) {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.15)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        } else {
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.15)';
+          ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)';
+        }
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    _drawSweepBeam(ctx) {
+      const ox = this.originX;
+      const oy = this.originY;
+      const maxR = MAX_RANGE_M * this.pxPerM;
+      const beamRad = -Math.PI / 2 + this.sweepAngle;
+      const trailSpan = 0.22 * -this.sweepDir;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      if (trailSpan < 0) {
+        ctx.arc(ox, oy, maxR, beamRad + trailSpan, beamRad);
+      } else {
+        ctx.arc(ox, oy, maxR, beamRad, beamRad + trailSpan);
+      }
+      ctx.closePath();
+      const grad = ctx.createRadialGradient(ox, oy, 4, ox, oy, maxR);
+      grad.addColorStop(0, 'rgba(34, 211, 238, 0.24)');
+      grad.addColorStop(1, 'rgba(34, 211, 238, 0.02)');
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Leading edge crisp beam
+      ctx.beginPath();
+      ctx.moveTo(ox, oy);
+      ctx.lineTo(ox + Math.cos(beamRad) * maxR, oy + Math.sin(beamRad) * maxR);
+      ctx.strokeStyle = 'rgba(103, 232, 249, 0.72)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    _drawNoiseSources(ctx, now) {
+      if (this.state.source !== 'simulator') return;
+      const sim = this.state.sim;
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+
+      // Ceiling Fan / AC Draft Noise in g3-g4 (~3.05m, +31°)
+      if (sim.fanNoise) {
+        const p = this.worldToScreen(1.58, 2.60);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 146, 60, ' + (0.35 + 0.3 * pulse) + ')';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 14 + pulse * 8, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Spinning fan blades icon
+        ctx.translate(p.x, p.y);
+        ctx.rotate(now * 0.006);
+        ctx.fillStyle = '#fb923c';
+        for (let b = 0; b < 3; b++) {
+          ctx.rotate((Math.PI * 2) / 3);
+          ctx.beginPath();
+          ctx.ellipse(6, 0, 6, 2.3, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = '#fdba74';
+        ctx.font = '600 10px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Ceiling Fan / AC (g3–g4)', p.x + 10, p.y - 22);
+      }
+
+      // Sleeping Pet / Curtain Sway in g5 (~4.15m, -30°)
+      if (sim.petNoise) {
+        const p = this.worldToScreen(-2.05, 3.60);
+        ctx.save();
+        ctx.strokeStyle = 'rgba(52, 211, 153, ' + (0.32 + 0.25 * pulse) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([2, 3]);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 12 + pulse * 6, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '600 10px ui-sans-serif, system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Pet / Curtain (g5)', p.x, p.y + 21);
+      }
+    }
+
+    _drawLD2410Target(ctx, now) {
+      const st = this.state;
+
+      // Breadcrumb trail
+      const trail = st.ld2410.trail;
+      for (let i = 0; i < trail.length; i++) {
+        const pt = trail[i];
+        const alpha = ((i + 1) / trail.length) * 0.48;
+        const sp = this.worldToScreen(pt.xM, pt.yM);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 2.2 + (i / trail.length) * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, ' + alpha.toFixed(3) + ')';
+        ctx.fill();
+      }
+
+      // In simulator mode, draw draggable virtual person
+      if (st.source === 'simulator' && st.sim.person.present) {
+        const px = st.sim.person.xM;
+        const py = st.sim.person.yM;
+        const sp = this.worldToScreen(px, py);
+        const dist = Math.hypot(px, py);
+        const angRad = Math.atan2(px, py);
+        const angDeg = (angRad * 180) / Math.PI;
+        const inFov = Math.abs(angDeg) <= FOV_HALF_DEG && dist <= MAX_RANGE_M;
+        const gate = Math.min(8, Math.floor(dist / GATE_STEP_M));
+        const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
+
+        ctx.save();
+        // Outer glow ring
+        const glowColor = !inFov
+          ? 'rgba(148, 163, 184, 0.35)'
+          : st.sim.person.posture === 'still'
+            ? 'rgba(52, 211, 153, 0.45)'
+            : 'rgba(56, 189, 248, 0.5)';
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 13 + pulse * 6, 0, Math.PI * 2);
+        ctx.fillStyle = glowColor;
+        ctx.fill();
+
+        // Core target dot
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 7.5, 0, Math.PI * 2);
+        ctx.fillStyle = !inFov ? '#94a3b8' : (st.sim.person.posture === 'still' ? '#10b981' : '#38bdf8');
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // HUD callout tag
+        const label = inFov
+          ? (dist.toFixed(2) + 'm • ' + (angDeg >= 0 ? '+' : '') + Math.round(angDeg) + '° • g' + gate)
+          : 'Outside FOV';
+        ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+        const tw = ctx.measureText(label).width + 14;
+        const bx = sp.x - tw / 2;
+        const by = sp.y - 31;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+        ctx.strokeStyle = inFov ? 'rgba(56, 189, 248, 0.65)' : 'rgba(148, 163, 184, 0.5)';
+        ctx.lineWidth = 1;
+        this._roundRect(ctx, bx, by, tw, 20, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, sp.x, by + 10);
+        ctx.restore();
+      } else if (st.source === 'webserial' && st.ld2410.hasTarget) {
+        // Real LD2410 only reports 1D range (no azimuth), so draw glowing range arc + center marker!
+        const distM = st.ld2410.detectionDistanceM || st.ld2410.movingDistanceM || st.ld2410.stillDistanceM;
+        const r = Math.min(distM, MAX_RANGE_M) * this.pxPerM;
+        const startA = -Math.PI / 2 - FOV_HALF_RAD;
+        const endA = -Math.PI / 2 + FOV_HALF_RAD;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.originX, this.originY, r, startA, endA);
+        ctx.strokeStyle = st.ld2410.hasMovingTarget ? '#38bdf8' : '#10b981';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        const sp = this.worldToScreen(0, Math.min(distM, MAX_RANGE_M));
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    _drawLD2450Zones(ctx) {
+      const ld50 = this.state.ld2450;
+
+      // Draw detection zones 1..3
+      for (let i = 0; i < ld50.zones.length; i++) {
+        const z = ld50.zones[i];
+        if (!z.enabled) continue;
+        const palette = ZONE_COLORS[i % ZONE_COLORS.length];
+        const count = ld50.zoneCounts[i] || 0;
+        this._drawZoneRect(ctx, z, palette, count > 0, z.name + ' (' + count + ')');
+      }
+
+      // Draw exclusion zone on top
+      if (ld50.exclusionZone.enabled) {
+        this._drawZoneRect(ctx, ld50.exclusionZone, EXCL_COLOR, false, '✕ ' + ld50.exclusionZone.name, true);
+      }
+    }
+
+    _drawZoneRect(ctx, z, palette, occupied, label, isExcl) {
+      const minX = Math.min(z.x1, z.x2) / 1000;
+      const maxX = Math.max(z.x1, z.x2) / 1000;
+      const minY = Math.min(z.y1, z.y2) / 1000;
+      const maxY = Math.max(z.y1, z.y2) / 1000;
+
+      const tl = this.worldToScreen(minX, maxY);
+      const br = this.worldToScreen(maxX, minY);
+      const w = br.x - tl.x;
+      const h = br.y - tl.y;
+
+      ctx.save();
+      ctx.fillStyle = occupied && palette.activeFill ? palette.activeFill : palette.fill;
+      ctx.strokeStyle = palette.stroke;
+      ctx.lineWidth = occupied ? 2.2 : 1.5;
+      if (isExcl) ctx.setLineDash([6, 4]);
+      ctx.fillRect(tl.x, tl.y, w, h);
+      ctx.strokeRect(tl.x, tl.y, w, h);
+      ctx.setLineDash([]);
+
+      // Diagonal hatch for exclusion zone
+      if (isExcl) {
+        ctx.beginPath();
+        ctx.rect(tl.x, tl.y, w, h);
+        ctx.clip();
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.22)';
+        ctx.lineWidth = 1;
+        for (let d = -h; d < w + h; d += 12) {
+          ctx.moveTo(tl.x + d, tl.y);
+          ctx.lineTo(tl.x + d - h, tl.y + h);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Corner resize handles
+      const corners = [
+        [tl.x, tl.y],
+        [br.x, tl.y],
+        [tl.x, br.y],
+        [br.x, br.y],
+      ];
+      ctx.fillStyle = palette.stroke;
+      for (let c = 0; c < corners.length; c++) {
+        ctx.fillRect(corners[c][0] - 3.5, corners[c][1] - 3.5, 7, 7);
+      }
+
+      // Label
+      ctx.fillStyle = palette.label;
+      ctx.font = '600 11px ui-sans-serif, system-ui, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(label, tl.x + 6, tl.y + 5);
+    }
+
+    _drawLD2450Targets(ctx, now) {
+      const ld50 = this.state.ld2450;
+      const pulse = 0.5 + 0.5 * Math.sin(now * 0.008);
+      const colors = ['#38bdf8', '#fbbf24', '#c084fc'];
+
+      for (let i = 0; i < ld50.targets.length; i++) {
+        const t = ld50.targets[i];
+        if (!t.active) continue;
+        const sp = this.worldToScreen(t.xMm / 1000, t.yMm / 1000);
+        const excluded = ld50.targetExcluded[i];
+        const col = excluded ? '#fb7185' : colors[i % colors.length];
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 11 + pulse * 5, 0, Math.PI * 2);
+        ctx.fillStyle = excluded ? 'rgba(244, 63, 94, 0.25)' : 'rgba(56, 189, 248, 0.24)';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 7, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        const tag = 'T' + t.id + (excluded ? ' (EXCL)' : '') + ' (' + (t.xMm / 1000).toFixed(1) + ',' + (t.yMm / 1000).toFixed(1) + 'm)';
+        ctx.fillText(tag, sp.x, sp.y - 12);
+        ctx.restore();
+      }
+    }
+
+    _drawSensorOrigin(ctx) {
+      const ox = this.originX;
+      const oy = this.originY;
+      ctx.save();
+      ctx.fillStyle = '#0ea5e9';
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(ox, oy, 6, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillText(this.state.mode === 'ld2410' ? 'HLK-LD2410 (24GHz)' : 'HLK-LD2450 (24GHz)', ox, oy + 10);
+      ctx.restore();
+    }
+
+    _roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+  }
+
+  root.MMWaveRadarCanvas = RadarCanvas;
+}(typeof self !== 'undefined' ? self : this));
+
+  </script>
+  <script>
+/**
+ * app.js — mmWaveStudio V1 Main Application Controller
+ * Ties together:
+ *  - Real LD2410 / LD2450 binary frame synthesis (simulator) & WebSerial stream parsing
+ *  - 60 FPS Polar Radar Canvas (radar_canvas.js)
+ *  - Interactive 9-Gate Moving & Still Threshold Equalizer
+ *  - 1-Click "Auto-Calibrate Empty Room (5s)" Wizard
+ *  - LD2450 Multi-Zone Editor (3 detection + 1 exclusion zone)
+ *  - Live ESPHome YAML Exporter + Diff Viewer + Copy/Download
+ */
+(function () {
+  'use strict';
+
+  const Proto = window.MMWaveProto;
+  const Exporter = window.MMWaveExporter;
+  const RadarCanvas = window.MMWaveRadarCanvas;
+
+  const GATE_STEP_M = 0.75;
+  const FACTORY_MOVE_THR = Exporter.DEFAULT_LD2410_CONFIG.moveThresholds.slice();
+  const FACTORY_STILL_THR = Exporter.DEFAULT_LD2410_CONFIG.stillThresholds.slice();
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  const state = {
+    mode: 'ld2410', // 'ld2410' | 'ld2450'
+    source: 'simulator', // 'simulator' | 'webserial'
+    viewTab: 'yaml', // 'yaml' | 'diff' | 'frames'
+    deviceName: 'living_room_radar',
+    boardKey: 'esp32',
+    baudRate: 256000,
+    includeGateSensors: false,
+    calibMargin: 15,
+
+    sim: {
+      person: {
+        xM: -0.78,
+        yM: 1.56,
+        posture: 'walking', // 'walking' | 'still' | 'absent'
+        present: true,
+      },
+      autoWalk: false,
+      fanNoise: true,   // persistent moving spikes in g3-g4 -> immediately shows false triggers!
+      petNoise: true,   // static energy in g5 -> immediately shows static false trigger!
+      phase: 0,
+    },
+
+    calibration: {
+      active: false,
+      startedAt: 0,
+      durationMs: 5000,      // simulator
+      liveDurationMs: 30000, // real sensor: longer than one fan or curtain cycle
+      liveDelayMs: 15000,    // real sensor: time to leave the room
+      runMs: 5000,
+      samples: 0,
+      prevPresent: true,
+      peakMove: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      peakStill: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      hasPeaks: false,
+    },
+
+    ld2410: {
+      timeoutSec: 5,
+      maxMoveGate: 8,
+      maxStillGate: 8,
+      moveThresholds: FACTORY_MOVE_THR.slice(),
+      stillThresholds: FACTORY_STILL_THR.slice(),
+      movingGateEnergies: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      stillGateEnergies: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+      gateFalseTrigger: [false, false, false, false, false, false, false, false, false],
+      hasTarget: false,
+      hasMovingTarget: false,
+      hasStillTarget: false,
+      movingDistanceM: 0,
+      stillDistanceM: 0,
+      detectionDistanceM: 0,
+      movingEnergy: 0,
+      stillEnergy: 0,
+      trail: [],
+    },
+
+    ld2450: {
+      zones: deepClone(Exporter.DEFAULT_LD2450_CONFIG.zones),
+      exclusionZone: deepClone(Exporter.DEFAULT_LD2450_CONFIG.exclusionZone),
+      targets: [
+        { id: 1, active: true, xMm: -550, yMm: 1550, speedCms: 18, resolutionMm: 360 },
+        { id: 2, active: true, xMm: 600, yMm: 3450, speedCms: -6, resolutionMm: 360 },
+        { id: 3, active: true, xMm: 150, yMm: 2850, speedCms: 42, resolutionMm: 360 }, // inside fan exclusion box
+      ],
+      zoneCounts: [0, 0, 0],
+      targetExcluded: [false, false, false],
+    },
+
+    frameLog: [],
+    lastRawHex: '',
+    fps: 60,
+  };
+
+  // Real binary stream parsers (even simulator feeds real serialized bytes through these!)
+  const simLd2410Parser = new Proto.LD2410StreamParser();
+  const simLd2450Parser = new Proto.LD2450StreamParser();
+
+  // DOM References
+  const el = {
+    btnMode2410: document.getElementById('btn-mode-ld2410'),
+    btnMode2450: document.getElementById('btn-mode-ld2450'),
+    sourcePill: document.getElementById('source-pill'),
+    sourcePillText: document.getElementById('source-pill-text'),
+    btnWebSerial: document.getElementById('btn-webserial'),
+    btnAutoCalib: document.getElementById('btn-auto-calibrate'),
+    noticeStrip: document.getElementById('notice-strip'),
+    noticeText: document.getElementById('notice-text'),
+    calibWrap: document.getElementById('calib-progress-wrap'),
+    calibTimer: document.getElementById('calib-timer-text'),
+    calibFill: document.getElementById('calib-progress-fill'),
+    radarCanvas: document.getElementById('radar-canvas'),
+    radarTitle: document.getElementById('radar-title'),
+    radarSubtitle: document.getElementById('radar-subtitle'),
+    hudState: document.getElementById('hud-state'),
+    hudDist: document.getElementById('hud-dist'),
+    hudFalse: document.getElementById('hud-false'),
+    hudFps: document.getElementById('hud-fps'),
+    hudHint: document.getElementById('hud-hint'),
+    simBar2410: document.getElementById('sim-bar-ld2410'),
+    simBar2450: document.getElementById('sim-bar-ld2450'),
+    toggleFan: document.getElementById('toggle-fan'),
+    togglePet: document.getElementById('toggle-pet'),
+    toggleAutoWalk: document.getElementById('toggle-autowalk'),
+    marginSlider: document.getElementById('margin-slider'),
+    marginValue: document.getElementById('margin-value'),
+    panelEq: document.getElementById('panel-equalizer'),
+    eqGrid: document.getElementById('eq-grid'),
+    btnPresetFactory: document.getElementById('btn-preset-factory'),
+    btnPresetBedroom: document.getElementById('btn-preset-bedroom'),
+    panelZones: document.getElementById('panel-zones'),
+    zonesBody: document.getElementById('zones-body'),
+    btnResetZones: document.getElementById('btn-reset-zones'),
+    deviceName: document.getElementById('device-name'),
+    boardSelect: document.getElementById('board-select'),
+    baudSelect: document.getElementById('baud-select'),
+    chkGateSensors: document.getElementById('chk-gate-sensors'),
+    wrapGateSensors: document.getElementById('wrap-gate-sensors'),
+    tabYaml: document.getElementById('tab-yaml'),
+    tabDiff: document.getElementById('tab-diff'),
+    tabFrames: document.getElementById('tab-frames'),
+    btnCopyYaml: document.getElementById('btn-copy-yaml'),
+    btnDownloadYaml: document.getElementById('btn-download-yaml'),
+    diffBadge: document.getElementById('diff-badge'),
+    codeViewer: document.getElementById('code-viewer'),
+    protoStats: document.getElementById('proto-stats'),
+    protoRate: document.getElementById('proto-rate'),
+    protoHex: document.getElementById('proto-hex'),
+    toast: document.getElementById('toast'),
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.toast.classList.remove('show');
+    }, 2800);
+  }
+
+  // --- WebSerial Setup ---
+  const serial = new Proto.WebSerialConnector({
+    mode: state.mode,
+    onFrame: function (frame) {
+      handleParsedFrame(frame);
+    },
+    onStatus: function (status, msg) {
+      // The data source may change here: never finish a calibration on mixed or missing data.
+      if (state.calibration.active) cancelCalibration();
+      if (status === 'connected') {
+        state.source = 'webserial';
+        state.ld2410.movingGateEnergies.fill(0); // drop simulator values
+        state.ld2410.stillGateEnergies.fill(0);
+        el.sourcePill.className = 'pill';
+        el.sourcePillText.textContent = 'WebSerial Live';
+        el.btnWebSerial.textContent = 'Disconnect Serial';
+        el.noticeText.textContent = msg;
+      } else {
+        state.source = 'simulator';
+        el.sourcePill.className = 'pill sim';
+        el.sourcePillText.textContent = 'Interactive Simulator';
+        el.btnWebSerial.textContent = 'Connect WebSerial';
+        el.noticeText.textContent = msg;
+      }
+      if (status === 'unsupported') {
+        showToast('WebSerial unavailable in this browser — Simulator active.');
+      }
+    },
+  });
+
+  if (!Proto.WebSerialConnector.isSupported()) {
+    el.btnWebSerial.title = 'WebSerial requires Chrome/Edge over HTTPS or localhost (Simulator active)';
+  }
+
+  // --- Equalizer DOM Builder & Pointer Dragging ---
+  const eqDom = [];
+  function buildEqualizer() {
+    el.eqGrid.innerHTML = '';
+    for (let g = 0; g < 9; g++) {
+      const col = document.createElement('div');
+      col.className = 'gate-col';
+      col.dataset.gate = String(g);
+
+      const status = document.createElement('div');
+      status.className = 'gate-status';
+      status.textContent = 'QUIET';
+
+      const track = document.createElement('div');
+      track.className = 'gate-track';
+      track.title = 'Drag orange (moving) or cyan (still) threshold line for g' + g;
+
+      const bars = document.createElement('div');
+      bars.className = 'gate-bars';
+      const moveBar = document.createElement('div');
+      moveBar.className = 'energy-bar move';
+      const stillBar = document.createElement('div');
+      stillBar.className = 'energy-bar still';
+      bars.appendChild(moveBar);
+      bars.appendChild(stillBar);
+
+      const peakLine = document.createElement('div');
+      peakLine.className = 'peak-line move-peak';
+
+      const moveThr = document.createElement('div');
+      moveThr.className = 'thr-handle move-thr';
+      moveThr.innerHTML = '<span class="thr-knob"></span>';
+
+      const stillThr = document.createElement('div');
+      stillThr.className = 'thr-handle still-thr';
+      stillThr.innerHTML = '<span class="thr-knob"></span>';
+
+      track.appendChild(bars);
+      track.appendChild(peakLine);
+      track.appendChild(moveThr);
+      track.appendChild(stillThr);
+
+      const meta = document.createElement('div');
+      meta.className = 'gate-meta';
+      const distLabel = ((g + 1) * GATE_STEP_M).toFixed(2) + 'm';
+      meta.innerHTML =
+        '<div class="gate-name">g' + g + '</div>' +
+        '<div class="gate-dist">' + distLabel + '</div>' +
+        '<div class="gate-nums"><span class="m-num">M:0</span> <span class="s-num">S:0</span></div>';
+
+      col.appendChild(status);
+      col.appendChild(track);
+      col.appendChild(meta);
+      el.eqGrid.appendChild(col);
+
+      const mNumEl = meta.querySelector('.m-num');
+      const sNumEl = meta.querySelector('.s-num');
+
+      eqDom.push({
+        status: status,
+        track: track,
+        moveBar: moveBar,
+        stillBar: stillBar,
+        peakLine: peakLine,
+        moveThr: moveThr,
+        stillThr: stillThr,
+        mNum: mNumEl,
+        sNum: sNumEl,
+      });
+
+      attachGateDrag(g, track, moveThr, stillThr);
+    }
+    syncThresholdHandles();
+  }
+
+  function attachGateDrag(gateIndex, track, moveHandle, stillHandle) {
+    let activeType = null;
+
+    function updateFromClientY(clientY) {
+      const rect = track.getBoundingClientRect();
+      const ratio = 1 - (clientY - rect.top) / rect.height;
+      const val = Math.max(0, Math.min(100, Math.round(ratio * 100)));
+      if (activeType === 'move') {
+        state.ld2410.moveThresholds[gateIndex] = val;
+      } else if (activeType === 'still') {
+        state.ld2410.stillThresholds[gateIndex] = val;
+      }
+      syncThresholdHandles();
+      refreshYamlOutput();
+    }
+
+    function onDown(e, forcedType) {
+      e.preventDefault();
+      if (forcedType) {
+        activeType = forcedType;
+      } else {
+        // Click directly on track: pick whichever threshold handle is closer (or left=move, right=still)
+        const rect = track.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / rect.width;
+        activeType = relX < 0.5 ? 'move' : 'still';
+      }
+      updateFromClientY(e.clientY);
+
+      function onMove(ev) {
+        updateFromClientY(ev.clientY);
+      }
+      function onUp() {
+        activeType = null;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+      }
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    }
+
+    moveHandle.addEventListener('pointerdown', function (e) {
+      e.stopPropagation();
+      onDown(e, 'move');
+    });
+    stillHandle.addEventListener('pointerdown', function (e) {
+      e.stopPropagation();
+      onDown(e, 'still');
+    });
+    track.addEventListener('pointerdown', function (e) {
+      onDown(e, null);
+    });
+  }
+
+  function syncThresholdHandles() {
+    for (let g = 0; g < 9; g++) {
+      const d = eqDom[g];
+      if (!d) continue;
+      const mv = state.ld2410.moveThresholds[g];
+      const st = state.ld2410.stillThresholds[g];
+      d.moveThr.style.bottom = mv + '%';
+      d.stillThr.style.bottom = st + '%';
+      d.mNum.textContent = 'M:' + mv;
+      d.sNum.textContent = 'S:' + st;
+
+      if (state.calibration.hasPeaks || state.calibration.active) {
+        const pk = Math.max(state.calibration.peakMove[g], state.calibration.peakStill[g]);
+        d.peakLine.style.bottom = Math.min(100, pk) + '%';
+        d.peakLine.classList.add('visible');
+      } else {
+        d.peakLine.classList.remove('visible');
+      }
+    }
+  }
+
+  // --- LD2450 Zone Inspector DOM ---
+  function renderZonesPanel() {
+    const ld50 = state.ld2450;
+    const htmlParts = [];
+    const zoneColors = ['#38bdf8', '#34d399', '#a78bfa'];
+
+    for (let i = 0; i < ld50.zones.length; i++) {
+      const z = ld50.zones[i];
+      const count = ld50.zoneCounts[i] || 0;
+      const x1 = Math.min(z.x1, z.x2);
+      const x2 = Math.max(z.x1, z.x2);
+      const y1 = Math.min(z.y1, z.y2);
+      const y2 = Math.max(z.y1, z.y2);
+      htmlParts.push(
+        '<div class="zone-row">' +
+          '<input type="checkbox" data-zcheck="' + i + '" ' + (z.enabled ? 'checked' : '') + ' />' +
+          '<input class="zone-name-input" style="color:' + zoneColors[i] + '" data-zname="' + i + '" value="' + escapeAttr(z.name) + '" />' +
+          '<div class="zone-coords">X: [' + x1 + ', ' + x2 + '] mm &nbsp;|&nbsp; Y: [' + y1 + ', ' + y2 + '] mm</div>' +
+          '<span class="pill ' + (count > 0 ? '' : 'sim') + '">' + count + ' target' + (count === 1 ? '' : 's') + '</span>' +
+        '</div>'
+      );
+    }
+
+    const ex = ld50.exclusionZone;
+    const ex1 = Math.min(ex.x1, ex.x2);
+    const ex2 = Math.max(ex.x1, ex.x2);
+    const ey1 = Math.min(ex.y1, ex.y2);
+    const ey2 = Math.max(ex.y1, ex.y2);
+    const exclCount = ld50.targetExcluded.filter(Boolean).length;
+    htmlParts.push(
+      '<div class="zone-row excl">' +
+        '<input type="checkbox" data-exclcheck="1" ' + (ex.enabled ? 'checked' : '') + ' />' +
+        '<input class="zone-name-input" style="color:#fda4af" data-exclname="1" value="' + escapeAttr(ex.name) + '" />' +
+        '<div class="zone-coords">X: [' + ex1 + ', ' + ex2 + '] mm &nbsp;|&nbsp; Y: [' + ey1 + ', ' + ey2 + '] mm</div>' +
+        '<span class="pill danger">' + exclCount + ' masked</span>' +
+      '</div>'
+    );
+
+    el.zonesBody.innerHTML = htmlParts.join('');
+
+    el.zonesBody.querySelectorAll('[data-zcheck]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        const idx = Number(inp.dataset.zcheck);
+        state.ld2450.zones[idx].enabled = inp.checked;
+        refreshYamlOutput();
+      });
+    });
+    el.zonesBody.querySelectorAll('[data-zname]').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        const idx = Number(inp.dataset.zname);
+        state.ld2450.zones[idx].name = inp.value;
+        refreshYamlOutput();
+      });
+    });
+    const exChk = el.zonesBody.querySelector('[data-exclcheck]');
+    if (exChk) {
+      exChk.addEventListener('change', function () {
+        state.ld2450.exclusionZone.enabled = exChk.checked;
+        refreshYamlOutput();
+      });
+    }
+    const exName = el.zonesBody.querySelector('[data-exclname]');
+    if (exName) {
+      exName.addEventListener('input', function () {
+        state.ld2450.exclusionZone.name = exName.value;
+        refreshYamlOutput();
+      });
+    }
+  }
+
+  function escapeAttr(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+
+  // --- Simulator Physics + Real Binary Frame Synthesis ---
+  function stepSimulator(now) {
+    state.sim.phase = now * 0.001;
+
+    if (state.mode === 'ld2410') {
+      if (state.sim.autoWalk && state.sim.person.present && !state.calibration.active) {
+        const t = state.sim.phase * 0.55;
+        state.sim.person.xM = Math.sin(t) * 1.9;
+        state.sim.person.yM = 2.6 + Math.cos(t * 0.7) * 1.3;
+      }
+
+      // Compute realistic per-gate moving & still energy (0..100)
+      const moveG = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      const stillG = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      const personGateMask = [false, false, false, false, false, false, false, false, false];
+
+      // Ambient thermal RF floor (~3..9)
+      for (let g = 0; g < 9; g++) {
+        const jitterM = Math.sin(state.sim.phase * (4.1 + g * 0.7)) * 2.5 + Math.random() * 2.2;
+        const jitterS = Math.cos(state.sim.phase * (3.3 + g * 0.5)) * 2.0 + Math.random() * 2.0;
+        moveG[g] = Math.max(2, Math.round(5 + jitterM));
+        stillG[g] = Math.max(2, Math.round(4 + jitterS));
+      }
+
+      // Noise source 1: Ceiling Fan / AC Draft -> persistent moving spikes in g3 and g4!
+      if (state.sim.fanNoise) {
+        const fanOsc = 0.5 + 0.5 * Math.sin(state.sim.phase * 7.2);
+        moveG[3] = Math.max(moveG[3], Math.round(42 + fanOsc * 16 + Math.random() * 4));
+        moveG[4] = Math.max(moveG[4], Math.round(32 + (1 - fanOsc) * 14 + Math.random() * 4));
+        stillG[3] = Math.max(stillG[3], Math.round(18 + fanOsc * 6));
+      }
+
+      // Noise source 2: Sleeping Pet / Curtain Sway -> static energy in g5 (and mild g4/g6 bleed)
+      if (state.sim.petNoise) {
+        const sway = 0.5 + 0.5 * Math.sin(state.sim.phase * 2.3);
+        stillG[5] = Math.max(stillG[5], Math.round(38 + sway * 11 + Math.random() * 3));
+        moveG[5] = Math.max(moveG[5], Math.round(12 + sway * 5));
+        stillG[4] = Math.max(stillG[4], Math.round(16 + sway * 4));
+      }
+
+      // Virtual Person contribution (if present & inside ±60° FOV)
+      const p = state.sim.person;
+      let personDistM = 0;
+      let personInFov = false;
+      if (p.present && p.posture !== 'absent') {
+        personDistM = Math.hypot(p.xM, p.yM);
+        const angDeg = Math.abs((Math.atan2(p.xM, p.yM) * 180) / Math.PI);
+        personInFov = angDeg <= 60 && personDistM <= 6.75;
+        if (personInFov) {
+          const pGate = Math.min(8, Math.floor(personDistM / GATE_STEP_M));
+          personGateMask[pGate] = true;
+          const rangeAtten = Math.max(0.55, 1 - personDistM / 12);
+          const breathe = Math.sin(state.sim.phase * 3.1) * 5;
+          if (p.posture === 'walking') {
+            moveG[pGate] = Math.min(100, Math.round(88 * rangeAtten + breathe));
+            stillG[pGate] = Math.min(100, Math.round(78 * rangeAtten + breathe * 0.7));
+            if (pGate > 0) {
+              moveG[pGate - 1] = Math.max(moveG[pGate - 1], Math.round(30 * rangeAtten));
+            }
+            if (pGate < 8) {
+              moveG[pGate + 1] = Math.max(moveG[pGate + 1], Math.round(24 * rangeAtten));
+            }
+          } else {
+            // Sitting still: strong micro-motion still energy, low moving energy
+            moveG[pGate] = Math.max(moveG[pGate], Math.round(18 * rangeAtten + Math.abs(breathe)));
+            stillG[pGate] = Math.min(100, Math.round(84 * rangeAtten + breathe));
+          }
+        }
+      }
+
+      // Evaluate threshold triggers per gate
+      let hasMove = false;
+      let hasStill = false;
+      let moveDistCm = 0;
+      let moveEnergyMax = 0;
+      let stillDistCm = 0;
+      let stillEnergyMax = 0;
+
+      for (let g = 0; g < 9; g++) {
+        const mTrig = g <= state.ld2410.maxMoveGate && moveG[g] >= state.ld2410.moveThresholds[g];
+        const sTrig = g <= state.ld2410.maxStillGate && stillG[g] >= state.ld2410.stillThresholds[g];
+        state.ld2410.gateFalseTrigger[g] = (mTrig || sTrig) && !personGateMask[g];
+
+        if (mTrig) {
+          hasMove = true;
+          if (moveG[g] > moveEnergyMax) {
+            moveEnergyMax = moveG[g];
+            moveDistCm = personGateMask[g] && personInFov
+              ? Math.round(personDistM * 100)
+              : Math.round((g + 0.5) * GATE_STEP_M * 100);
+          }
+        }
+        if (sTrig) {
+          hasStill = true;
+          if (stillG[g] > stillEnergyMax) {
+            stillEnergyMax = stillG[g];
+            stillDistCm = personGateMask[g] && personInFov
+              ? Math.round(personDistM * 100)
+              : Math.round((g + 0.5) * GATE_STEP_M * 100);
+          }
+        }
+      }
+
+      const targetState = (hasMove ? 1 : 0) | (hasStill ? 2 : 0);
+      const detectDistCm = hasMove && hasStill
+        ? Math.min(moveDistCm, stillDistCm)
+        : (hasMove ? moveDistCm : stillDistCm);
+
+      // Build REAL LD2410 binary engineering frame & parse it back through LD2410StreamParser!
+      const rawBytes = Proto.buildLD2410EngineeringFrame({
+        targetState: targetState,
+        movingDistanceCm: moveDistCm,
+        movingEnergy: moveEnergyMax,
+        stillDistanceCm: stillDistCm,
+        stillEnergy: stillEnergyMax,
+        detectionDistanceCm: detectDistCm,
+        movingGateEnergies: moveG,
+        stillGateEnergies: stillG,
+        lightSensor: 142,
+        outPinState: targetState !== 0,
+      });
+
+      const parsedFrames = simLd2410Parser.push(rawBytes);
+      if (parsedFrames.length > 0) {
+        handleParsedFrame(parsedFrames[0]);
+      }
+
+      // Trail breadcrumb
+      if (p.present && p.posture !== 'absent') {
+        const tr = state.ld2410.trail;
+        const last = tr[tr.length - 1];
+        if (!last || Math.hypot(last.xM - p.xM, last.yM - p.yM) > 0.05) {
+          tr.push({ xM: p.xM, yM: p.yM });
+          if (tr.length > 26) tr.shift();
+        }
+      }
+    } else {
+      // LD2450 simulator: slight organic jitter on active targets & round-trip through LD2450StreamParser
+      const raw50 = Proto.buildLD2450Frame(state.ld2450.targets);
+      const parsed50 = simLd2450Parser.push(raw50);
+      if (parsed50.length > 0) {
+        handleParsedFrame(parsed50[0]);
+      }
+    }
+  }
+
+  function handleParsedFrame(frame) {
+    state.lastRawHex = frame.rawHex || '';
+
+    // Append to compact rolling binary log (max 40 entries)
+    state.frameLog.unshift(
+      '[' + new Date().toLocaleTimeString('en-GB', { hour12: false }) + '] ' +
+      frame.protocol.toUpperCase() + ' ' +
+      (frame.mode ? '(' + frame.mode + ') ' : '') +
+      frame.rawHex
+    );
+    if (state.frameLog.length > 40) state.frameLog.pop();
+
+    if (frame.protocol === 'ld2410') {
+      const ld = state.ld2410;
+      ld.hasTarget = frame.hasTarget;
+      ld.hasMovingTarget = frame.hasMovingTarget;
+      ld.hasStillTarget = frame.hasStillTarget;
+      ld.movingDistanceM = frame.movingDistanceM;
+      ld.stillDistanceM = frame.stillDistanceM;
+      ld.detectionDistanceM = frame.detectionDistanceM;
+      ld.movingEnergy = frame.movingEnergy;
+      ld.stillEnergy = frame.stillEnergy;
+
+      if (frame.movingGateEnergies) {
+        for (let g = 0; g < 9 && g < frame.movingGateEnergies.length; g++) {
+          ld.movingGateEnergies[g] = frame.movingGateEnergies[g];
+        }
+      }
+      if (frame.stillGateEnergies) {
+        for (let g = 0; g < 9 && g < frame.stillGateEnergies.length; g++) {
+          ld.stillGateEnergies[g] = frame.stillGateEnergies[g];
+        }
+      }
+
+      // Calibration peak recording (works for BOTH Simulator & Live WebSerial!)
+      if (state.calibration.active && frame.movingGateEnergies && performance.now() >= state.calibration.startedAt) {
+        state.calibration.samples++;
+        for (let g = 0; g < 9; g++) {
+          if (ld.movingGateEnergies[g] > state.calibration.peakMove[g]) {
+            state.calibration.peakMove[g] = ld.movingGateEnergies[g];
+          }
+          if (ld.stillGateEnergies[g] > state.calibration.peakStill[g]) {
+            state.calibration.peakStill[g] = ld.stillGateEnergies[g];
+          }
+        }
+      }
+    } else if (frame.protocol === 'ld2450') {
+      if (state.source === 'webserial') {
+        state.ld2450.targets = frame.targets;
+      }
+      evaluateLD2450Zones();
+    }
+  }
+
+  function evaluateLD2450Zones() {
+    const ld50 = state.ld2450;
+    const ex = ld50.exclusionZone;
+    const exMinX = Math.min(ex.x1, ex.x2);
+    const exMaxX = Math.max(ex.x1, ex.x2);
+    const exMinY = Math.min(ex.y1, ex.y2);
+    const exMaxY = Math.max(ex.y1, ex.y2);
+
+    const counts = [0, 0, 0];
+    const excluded = [false, false, false];
+
+    for (let i = 0; i < ld50.targets.length; i++) {
+      const t = ld50.targets[i];
+      if (!t.active) continue;
+      if (ex.enabled && t.xMm >= exMinX && t.xMm <= exMaxX && t.yMm >= exMinY && t.yMm <= exMaxY) {
+        excluded[i] = true;
+        continue;
+      }
+      for (let z = 0; z < ld50.zones.length; z++) {
+        const zone = ld50.zones[z];
+        if (!zone.enabled) continue;
+        const zx1 = Math.min(zone.x1, zone.x2);
+        const zx2 = Math.max(zone.x1, zone.x2);
+        const zy1 = Math.min(zone.y1, zone.y2);
+        const zy2 = Math.max(zone.y1, zone.y2);
+        if (t.xMm >= zx1 && t.xMm <= zx2 && t.yMm >= zy1 && t.yMm <= zy2) {
+          counts[z]++;
+        }
+      }
+    }
+
+    const changed =
+      counts.join(',') !== ld50.zoneCounts.join(',') ||
+      excluded.join(',') !== ld50.targetExcluded.join(',');
+    ld50.zoneCounts = counts;
+    ld50.targetExcluded = excluded;
+    if (changed && state.mode === 'ld2450') {
+      renderZonesPanel();
+    }
+  }
+
+  // --- Auto-Calibrate Empty Room (5s) Wizard ---
+  function startCalibration() {
+    if (state.mode !== 'ld2410') {
+      setMode('ld2410');
+    }
+    if (state.calibration.active) {
+      cancelCalibration();
+      return;
+    }
+
+    const cal = state.calibration;
+    cal.active = true;
+    const live = state.source === 'webserial';
+    cal.runMs = live ? cal.liveDurationMs : cal.durationMs;
+    cal.startedAt = performance.now() + (live ? cal.liveDelayMs : 0);
+    cal.samples = 0;
+    cal.prevPresent = state.sim.person.present;
+    cal.peakMove = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    cal.peakStill = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    cal.hasPeaks = true;
+
+    // Step simulated person out of the room so we sample pure ambient/fan/pet noise floor
+    if (state.source === 'simulator') {
+      state.sim.person.present = false;
+      updatePostureButtons();
+    }
+
+    el.btnAutoCalib.classList.add('running');
+    el.btnAutoCalib.textContent = 'Cancel Calibration...';
+    el.noticeStrip.classList.add('calibrating');
+    el.calibWrap.style.display = 'flex';
+    el.noticeText.innerHTML =
+      (live
+        ? '<strong>Leave the room now.</strong> Measuring starts in ' + cal.liveDelayMs / 1000 + ' s and takes ' + cal.runMs / 1000 + ' s. '
+        : '<strong>Auto-Calibrating Empty Room (5s)...</strong> ') + 'Recording peak noise floor across g0–g8 (safety margin +' + state.calibMargin + ').';
+  }
+
+  function cancelCalibration() {
+    const cal = state.calibration;
+    cal.active = false;
+    if (state.source === 'simulator') {
+      state.sim.person.present = cal.prevPresent;
+      updatePostureButtons();
+    }
+    el.btnAutoCalib.classList.remove('running');
+    el.btnAutoCalib.textContent = 'Auto-Calibrate Empty Room';
+    el.noticeStrip.classList.remove('calibrating');
+    el.calibWrap.style.display = 'none';
+    el.noticeText.textContent = 'Calibration cancelled.';
+  }
+
+  function stepCalibration(now) {
+    const cal = state.calibration;
+    if (!cal.active) return;
+
+    const elapsed = now - cal.startedAt;
+    if (elapsed < 0) {
+      el.calibFill.style.width = '0%';
+      el.calibTimer.textContent = 'starts in ' + Math.ceil(-elapsed / 1000) + 's';
+      return;
+    }
+    const pct = Math.min(100, (elapsed / cal.runMs) * 100);
+    const remSec = Math.max(0, (cal.runMs - elapsed) / 1000);
+    el.calibFill.style.width = pct.toFixed(1) + '%';
+    el.calibTimer.textContent = remSec.toFixed(1) + 's';
+    syncThresholdHandles();
+
+    if (elapsed >= cal.runMs) {
+      finishCalibration();
+    }
+  }
+
+  function finishCalibration() {
+    const cal = state.calibration;
+    // The LD2410 reports about 10 times a second; require half of that from a real sensor.
+    const minSamples = state.source === 'webserial' ? (cal.runMs / 1000) * 5 : 1;
+    if (cal.samples < minSamples) {
+      cancelCalibration();
+      el.noticeText.textContent = 'Calibration failed: only ' + cal.samples +
+        ' engineering frames arrived. Thresholds were not changed. Check wiring, baud rate and engineering mode.';
+      return;
+    }
+    cal.active = false;
+    const margin = state.calibMargin;
+
+    for (let g = 0; g < 9; g++) {
+      const mThr = Math.max(15, Math.min(100, Math.round(cal.peakMove[g] + margin)));
+      let sThr = Math.max(15, Math.min(100, Math.round(cal.peakStill[g] + margin)));
+      // The LD2410 protocol lists still sensitivity of g0/g1 as "cannot be set"; keep the exported 100
+      if (g <= 1) sThr = Math.max(sThr, 100);
+      state.ld2410.moveThresholds[g] = mThr;
+      state.ld2410.stillThresholds[g] = sThr;
+    }
+
+    // A raised gate no longer sees weak signals: say so instead of promising silence.
+    const loud = [];
+    for (let g = 0; g < 9; g++) {
+      if (state.ld2410.moveThresholds[g] >= 60 || (g > 1 && state.ld2410.stillThresholds[g] >= 60)) loud.push('g' + g);
+    }
+
+    if (state.source === 'simulator') {
+      state.sim.person.present = cal.prevPresent;
+      if (state.sim.person.posture === 'absent') {
+        state.sim.person.posture = 'walking';
+      }
+      updatePostureButtons();
+    }
+
+    el.btnAutoCalib.classList.remove('running');
+    el.btnAutoCalib.textContent = 'Auto-Calibrate Empty Room';
+    el.noticeStrip.classList.remove('calibrating');
+    el.calibWrap.style.display = 'none';
+    el.noticeText.innerHTML =
+      '<strong>Calibration complete!</strong> All 9 gates snapped +' + margin + ' above the highest value measured in ' + cal.runMs / 1000 + ' s.' +
+      (loud.length
+        ? ' <strong>' + loud.join(', ') + ' measured high:</strong> a fan, or somebody moved. People are harder to detect there; repeat the measurement to compare.'
+        : ' Ready to copy ESPHome YAML.');
+
+    syncThresholdHandles();
+    refreshYamlOutput();
+    showToast('Calibrated 9/9 gates (+' + margin + ' margin above noise floor)');
+  }
+
+  // --- UI Refreshers ---
+  function updateEqualizerBars() {
+    if (state.mode !== 'ld2410') return;
+    const ld = state.ld2410;
+    let falseCount = 0;
+
+    for (let g = 0; g < 9; g++) {
+      const d = eqDom[g];
+      const mE = ld.movingGateEnergies[g];
+      const sE = ld.stillGateEnergies[g];
+      const mTrig = mE >= ld.moveThresholds[g] && g <= ld.maxMoveGate;
+      const sTrig = sE >= ld.stillThresholds[g] && g <= ld.maxStillGate;
+      const isFalse = state.source === 'simulator' && ld.gateFalseTrigger[g];
+      if (isFalse) falseCount++;
+
+      d.moveBar.style.height = mE + '%';
+      d.stillBar.style.height = sE + '%';
+
+      if (isFalse) {
+        d.status.className = 'gate-status false-trig';
+        d.status.textContent = 'FALSE';
+      } else if (mTrig) {
+        d.status.className = 'gate-status trig';
+        d.status.textContent = 'MOVE';
+      } else if (sTrig) {
+        d.status.className = 'gate-status still-trig';
+        d.status.textContent = 'STILL';
+      } else {
+        d.status.className = 'gate-status';
+        d.status.textContent = 'QUIET';
+      }
+    }
+
+    // Update Radar HUD
+    if (ld.hasMovingTarget && ld.hasStillTarget) {
+      el.hudState.textContent = 'STATE: MOVING + STILL';
+      el.hudState.className = 'hud-pill state-moving';
+    } else if (ld.hasMovingTarget) {
+      el.hudState.textContent = 'STATE: MOVING';
+      el.hudState.className = 'hud-pill state-moving';
+    } else if (ld.hasStillTarget) {
+      el.hudState.textContent = 'STATE: STILL';
+      el.hudState.className = 'hud-pill state-still';
+    } else {
+      el.hudState.textContent = 'STATE: CLEAR (NO TARGET)';
+      el.hudState.className = 'hud-pill';
+    }
+
+    const detGate = Math.min(8, Math.floor(ld.detectionDistanceM / GATE_STEP_M));
+    el.hudDist.textContent = ld.hasTarget
+      ? ('DETECT: ' + ld.detectionDistanceM.toFixed(2) + 'm (g' + detGate + ')')
+      : 'DETECT: —';
+
+    if (falseCount > 0) {
+      el.hudFalse.style.display = 'inline-flex';
+      el.hudFalse.className = 'hud-pill state-false';
+      el.hudFalse.textContent = 'FALSE TRIGGERS: ' + falseCount + ' gate' + (falseCount > 1 ? 's' : '');
+    } else {
+      el.hudFalse.style.display = 'inline-flex';
+      el.hudFalse.className = 'hud-pill state-still';
+      el.hudFalse.textContent = state.source === 'webserial' ? 'LIVE SENSOR' : 'NOISE FLOOR: CLEAN';
+    }
+  }
+
+  function updateLD2450Hud() {
+    if (state.mode !== 'ld2450') return;
+    const active = state.ld2450.targets.filter(function (t, idx) {
+      return t.active && !state.ld2450.targetExcluded[idx];
+    }).length;
+    const masked = state.ld2450.targetExcluded.filter(Boolean).length;
+    const totalZoneHits = state.ld2450.zoneCounts.reduce(function (a, b) { return a + b; }, 0);
+
+    el.hudState.textContent = 'ACTIVE TARGETS: ' + active + ' / 3';
+    el.hudState.className = active > 0 ? 'hud-pill state-moving' : 'hud-pill';
+    el.hudDist.textContent = 'IN ZONES: ' + totalZoneHits;
+    el.hudFalse.style.display = 'inline-flex';
+    el.hudFalse.className = masked > 0 ? 'hud-pill state-still' : 'hud-pill';
+    el.hudFalse.textContent = 'EXCLUDED: ' + masked;
+  }
+
+  function updateProtoFooter() {
+    const parser = state.source === 'webserial'
+      ? (state.mode === 'ld2450' ? serial.ld2450Parser : serial.ld2410Parser)
+      : (state.mode === 'ld2450' ? simLd2450Parser : simLd2410Parser);
+    const label = state.mode === 'ld2410' ? 'LD2410 Engineering Frame' : 'LD2450 3-Target Frame';
+    el.protoStats.textContent =
+      label + ' • Parsed: ' + parser.stats.framesParsed + ' • Dropped: ' + parser.stats.framesDropped;
+    if (el.protoRate) {
+      el.protoRate.textContent = state.baudRate + ' bps (8N1)';
+    }
+    el.protoHex.textContent = state.lastRawHex || 'Waiting for frames...';
+
+    if (state.viewTab === 'frames') {
+      el.codeViewer.textContent = state.frameLog.join('\n') || 'Waiting for binary frames...';
+    }
+  }
+
+  // --- YAML Generation & Diff ---
+  function getCurrentYaml() {
+    if (state.mode === 'ld2410') {
+      return Exporter.generateLD2410Yaml({
+        deviceName: state.deviceName,
+        boardKey: state.boardKey,
+        baudRate: state.baudRate,
+        timeoutSec: state.ld2410.timeoutSec,
+        maxMoveGate: state.ld2410.maxMoveGate,
+        maxStillGate: state.ld2410.maxStillGate,
+        includeGateSensors: state.includeGateSensors,
+        moveThresholds: state.ld2410.moveThresholds,
+        stillThresholds: state.ld2410.stillThresholds,
+      });
+    }
+    return Exporter.generateLD2450Yaml({
+      deviceName: state.deviceName,
+      boardKey: state.boardKey,
+      baudRate: state.baudRate,
+      zones: state.ld2450.zones,
+      exclusionZone: state.ld2450.exclusionZone,
+    });
+  }
+
+  function getBaselineYaml() {
+    if (state.mode === 'ld2410') {
+      return Exporter.generateLD2410Yaml({
+        deviceName: state.deviceName,
+        boardKey: state.boardKey,
+        includeGateSensors: state.includeGateSensors,
+      });
+    }
+    return Exporter.generateLD2450Yaml({
+      deviceName: state.deviceName,
+      boardKey: state.boardKey,
+    });
+  }
+
+  function refreshYamlOutput() {
+    const curr = getCurrentYaml();
+    const base = getBaselineYaml();
+    const diff = Exporter.computeLineDiff(base, curr);
+    let added = 0;
+    let removed = 0;
+    for (let i = 0; i < diff.length; i++) {
+      if (diff[i].type === 'add') added++;
+      else if (diff[i].type === 'del') removed++;
+    }
+    el.diffBadge.textContent = added === 0 && removed === 0
+      ? 'Matches default'
+      : ('+' + added + ' / -' + removed + ' vs default');
+
+    if (state.viewTab === 'frames') {
+      el.codeViewer.textContent = state.frameLog.join('\n');
+      return;
+    }
+
+    if (state.viewTab === 'diff') {
+      const out = diff.map(function (d) {
+        const prefix = d.type === 'add' ? '+ ' : (d.type === 'del' ? '- ' : '  ');
+        const cls = d.type === 'add' ? 'diff-add' : (d.type === 'del' ? 'diff-del' : 'diff-same');
+        return '<span class="code-line ' + cls + '">' +
+          prefix + d.text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+          '</span>';
+      }).join('');
+      el.codeViewer.innerHTML = out;
+      return;
+    }
+
+    const lines = curr.split('\n');
+    el.codeViewer.innerHTML = lines.map(function (ln) {
+      return '<span class="code-line">' + Exporter.highlightYamlLine(ln) + '</span>';
+    }).join('');
+  }
+
+  // --- Mode Switching & Event Wiring ---
+  function setMode(mode) {
+    state.mode = mode === 'ld2450' ? 'ld2450' : 'ld2410';
+    serial.setMode(state.mode);
+
+    const is2410 = state.mode === 'ld2410';
+    el.btnMode2410.classList.toggle('active', is2410);
+    el.btnMode2450.classList.toggle('active', !is2410);
+    el.btnMode2410.setAttribute('aria-selected', String(is2410));
+    el.btnMode2450.setAttribute('aria-selected', String(!is2410));
+
+    el.panelEq.style.display = is2410 ? 'flex' : 'none';
+    el.panelZones.style.display = is2410 ? 'none' : 'flex';
+    el.simBar2410.style.display = is2410 ? 'flex' : 'none';
+    el.simBar2450.style.display = is2410 ? 'none' : 'flex';
+    el.wrapGateSensors.style.display = is2410 ? 'inline-flex' : 'none';
+    el.btnAutoCalib.style.display = is2410 ? 'inline-flex' : 'none';
+
+    if (is2410) {
+      el.radarTitle.textContent = 'Polar Radar & Room Field (0–6.75m • ±60° FOV • 0.75m Gates)';
+      el.radarSubtitle.textContent = 'Drag virtual person • Red rings = noise false-trigger';
+      el.hudHint.textContent = 'Drag person inside/outside ±60° FOV';
+    } else {
+      el.radarTitle.textContent = 'LD2450 Multi-Zone Polar Grid (3 Simultaneous Targets + Exclusion Zone)';
+      el.radarSubtitle.textContent = 'Drag zones, corner handles, or T1–T3 targets';
+      el.hudHint.textContent = 'Blue/Green/Violet = Detection Zones • Red hatched = Exclusion Zone (masks fan/doorway)';
+      evaluateLD2450Zones();
+      renderZonesPanel();
+    }
+
+    setTimeout(function () { radar.resize(); }, 20);
+    refreshYamlOutput();
+  }
+
+  function updatePostureButtons() {
+    const activePosture = !state.sim.person.present ? 'absent' : state.sim.person.posture;
+    el.simBar2410.querySelectorAll('[data-posture]').forEach(function (btn) {
+      btn.classList.toggle('active', btn.dataset.posture === activePosture);
+    });
+  }
+
+  function bindControls() {
+    el.btnMode2410.addEventListener('click', function () { setMode('ld2410'); });
+    el.btnMode2450.addEventListener('click', function () { setMode('ld2450'); });
+
+    el.btnWebSerial.addEventListener('click', function () {
+      if (serial.connected) {
+        serial.disconnect();
+      } else {
+        serial.connect(state.baudRate);
+      }
+    });
+
+    el.btnAutoCalib.addEventListener('click', startCalibration);
+
+    el.simBar2410.querySelectorAll('[data-posture]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const posture = btn.dataset.posture;
+        if (posture === 'absent') {
+          state.sim.person.present = false;
+          state.sim.person.posture = 'absent';
+        } else {
+          state.sim.person.present = true;
+          state.sim.person.posture = posture;
+        }
+        updatePostureButtons();
+      });
+    });
+
+    el.toggleFan.addEventListener('click', function () {
+      state.sim.fanNoise = !state.sim.fanNoise;
+      el.toggleFan.classList.toggle('on-orange', state.sim.fanNoise);
+    });
+
+    el.togglePet.addEventListener('click', function () {
+      state.sim.petNoise = !state.sim.petNoise;
+      el.togglePet.classList.toggle('on-emerald', state.sim.petNoise);
+    });
+
+    el.toggleAutoWalk.addEventListener('click', function () {
+      state.sim.autoWalk = !state.sim.autoWalk;
+      if (state.sim.autoWalk) {
+        state.sim.person.present = true;
+        state.sim.person.posture = 'walking';
+        updatePostureButtons();
+      }
+      el.toggleAutoWalk.classList.toggle('on-blue', state.sim.autoWalk);
+    });
+
+    el.marginSlider.addEventListener('input', function () {
+      state.calibMargin = Number(el.marginSlider.value);
+      el.marginValue.textContent = '+' + state.calibMargin;
+    });
+
+    el.simBar2450.querySelectorAll('[data-tidx]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const idx = Number(btn.dataset.tidx);
+        state.ld2450.targets[idx].active = !state.ld2450.targets[idx].active;
+        btn.classList.toggle('on-blue', state.ld2450.targets[idx].active);
+        evaluateLD2450Zones();
+      });
+    });
+
+    el.btnPresetFactory.addEventListener('click', function () {
+      state.ld2410.moveThresholds = FACTORY_MOVE_THR.slice();
+      state.ld2410.stillThresholds = FACTORY_STILL_THR.slice();
+      state.calibration.hasPeaks = false;
+      syncThresholdHandles();
+      refreshYamlOutput();
+      showToast('Restored LD2410 factory default thresholds');
+    });
+
+    el.btnPresetBedroom.addEventListener('click', function () {
+      state.ld2410.moveThresholds = [50, 45, 35, 35, 30, 30, 35, 45, 60];
+      state.ld2410.stillThresholds = [100, 100, 35, 35, 30, 30, 35, 45, 60];
+      syncThresholdHandles();
+      refreshYamlOutput();
+      showToast('Applied Quiet Bedroom preset');
+    });
+
+    el.btnResetZones.addEventListener('click', function () {
+      state.ld2450.zones = deepClone(Exporter.DEFAULT_LD2450_CONFIG.zones);
+      state.ld2450.exclusionZone = deepClone(Exporter.DEFAULT_LD2450_CONFIG.exclusionZone);
+      evaluateLD2450Zones();
+      renderZonesPanel();
+      refreshYamlOutput();
+      showToast('Reset LD2450 zones to default');
+    });
+
+    el.deviceName.addEventListener('input', function () {
+      state.deviceName = el.deviceName.value;
+      refreshYamlOutput();
+    });
+
+    el.boardSelect.addEventListener('change', function () {
+      state.boardKey = el.boardSelect.value;
+      refreshYamlOutput();
+    });
+
+    if (el.baudSelect) {
+      el.baudSelect.addEventListener('change', function () {
+        state.baudRate = Exporter.sanitizeBaudRate(el.baudSelect.value);
+        if (el.protoRate) {
+          el.protoRate.textContent = state.baudRate + ' bps (8N1)';
+        }
+        if (Proto.WebSerialConnector.isSupported()) {
+          el.btnWebSerial.title =
+            'Connect real HLK-LD2410 or HLK-LD2450 over USB-UART (' + state.baudRate + ' bps)';
+        }
+        refreshYamlOutput();
+      });
+    }
+
+    el.chkGateSensors.addEventListener('change', function () {
+      state.includeGateSensors = el.chkGateSensors.checked;
+      refreshYamlOutput();
+    });
+
+    function setTab(tab) {
+      state.viewTab = tab;
+      el.tabYaml.classList.toggle('active', tab === 'yaml');
+      el.tabDiff.classList.toggle('active', tab === 'diff');
+      el.tabFrames.classList.toggle('active', tab === 'frames');
+      refreshYamlOutput();
+    }
+    el.tabYaml.addEventListener('click', function () { setTab('yaml'); });
+    el.tabDiff.addEventListener('click', function () { setTab('diff'); });
+    el.tabFrames.addEventListener('click', function () { setTab('frames'); });
+
+    el.btnCopyYaml.addEventListener('click', async function () {
+      const yaml = getCurrentYaml();
+      try {
+        await navigator.clipboard.writeText(yaml);
+        showToast('ESPHome YAML copied to clipboard!');
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = yaml;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('ESPHome YAML copied to clipboard!');
+      }
+    });
+
+    el.btnDownloadYaml.addEventListener('click', function () {
+      const yaml = getCurrentYaml();
+      const slug = Exporter.sanitizeSlug(state.deviceName);
+      const fname = slug + '_' + state.mode + '.yaml';
+      const blob = new Blob([yaml], { type: 'text/yaml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded ' + fname);
+    });
+  }
+
+  // --- Init & 60 FPS Main Loop ---
+  buildEqualizer();
+  bindControls();
+
+  const radar = new RadarCanvas(el.radarCanvas, state, {
+    onSimChanged: function () {
+      updatePostureButtons();
+      el.toggleAutoWalk.classList.toggle('on-blue', state.sim.autoWalk);
+    },
+    onZonesChanged: function () {
+      evaluateLD2450Zones();
+      renderZonesPanel();
+      refreshYamlOutput();
+    },
+  });
+
+  window.addEventListener('resize', function () {
+    radar.resize();
+  });
+
+  // Expose state handle for inspection/testing without polluting user UI
+  window.__MMWAVE_STUDIO__ = {
+    state: state,
+    setMode: setMode,
+    startCalibration: startCalibration,
+    getCurrentYaml: getCurrentYaml,
+  };
+
+  refreshYamlOutput();
+
+  let lastSimTick = 0;
+  let fpsFrames = 0;
+  let fpsLastCheck = performance.now();
+
+  function tick(now) {
+    // Emit simulated binary frames at ~12 Hz (realistic LD2410 UART cadence is 10 Hz)
+    if (state.source === 'simulator' && now - lastSimTick >= 80) {
+      lastSimTick = now;
+      stepSimulator(now);
+      updateEqualizerBars();
+      updateLD2450Hud();
+      updateProtoFooter();
+    } else if (state.source === 'webserial') {
+      updateEqualizerBars();
+      updateLD2450Hud();
+      updateProtoFooter();
+    }
+
+    stepCalibration(now);
+    radar.render(now);
+
+    fpsFrames++;
+    if (now - fpsLastCheck >= 600) {
+      state.fps = Math.round((fpsFrames * 1000) / (now - fpsLastCheck));
+      el.hudFps.textContent = state.fps + ' FPS';
+      fpsFrames = 0;
+      fpsLastCheck = now;
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Run one initial simulator step immediately so first frame already has real parsed data
+  stepSimulator(performance.now());
+  updateEqualizerBars();
+  updateProtoFooter();
+  requestAnimationFrame(tick);
+})();
+
+  </script>
+</body>
+</html>

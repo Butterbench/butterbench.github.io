@@ -1,0 +1,611 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "modern-duplex",
+    "version": 1,
+    "name": "Modern Double-Height Duplex",
+    "subtitle": "Pro blueprint · 7 rooms · 5.4 m double-height atrium & mezzanine office",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "atrium",
+        "name": "Double-Height Atrium",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 5.4,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            4.8,
+            0
+          ],
+          [
+            4.8,
+            4.6
+          ],
+          [
+            0,
+            4.6
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "kitchen",
+        "name": "Ground Chef Kitchen",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            4.8,
+            0
+          ],
+          [
+            10.0,
+            0
+          ],
+          [
+            10.0,
+            4.6
+          ],
+          [
+            4.8,
+            4.6
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "entry",
+        "name": "Stair Foyer",
+        "kind": "hallway",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#818cf8",
+        "poly": [
+          [
+            0,
+            4.6
+          ],
+          [
+            6.4,
+            4.6
+          ],
+          [
+            6.4,
+            7.6
+          ],
+          [
+            0,
+            7.6
+          ]
+        ],
+        "entities": {
+          "light": "light.hallway",
+          "climate": "climate.hallway",
+          "temp": "sensor.hallway_temp"
+        }
+      },
+      {
+        "id": "gf_bath",
+        "name": "Guest Powder & Laundry",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            6.4,
+            4.6
+          ],
+          [
+            10.0,
+            4.6
+          ],
+          [
+            10.0,
+            7.6
+          ],
+          [
+            6.4,
+            7.6
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "mezz_office",
+        "name": "Mezzanine Office",
+        "kind": "office",
+        "floor_z": 2.9,
+        "wall_h": 2.5,
+        "color": "#60a5fa",
+        "poly": [
+          [
+            4.8,
+            0
+          ],
+          [
+            10.0,
+            0
+          ],
+          [
+            10.0,
+            4.6
+          ],
+          [
+            4.8,
+            4.6
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "upper_suite",
+        "name": "Upper Primary Suite",
+        "kind": "bedroom",
+        "floor_z": 2.9,
+        "wall_h": 2.5,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            0,
+            4.6
+          ],
+          [
+            6.4,
+            4.6
+          ],
+          [
+            6.4,
+            7.6
+          ],
+          [
+            0,
+            7.6
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      },
+      {
+        "id": "upper_bath",
+        "name": "Upper En-Suite Spa",
+        "kind": "bath",
+        "floor_z": 2.9,
+        "wall_h": 2.5,
+        "color": "#34d399",
+        "poly": [
+          [
+            6.4,
+            4.6
+          ],
+          [
+            10.0,
+            4.6
+          ],
+          [
+            10.0,
+            7.6
+          ],
+          [
+            6.4,
+            7.6
+          ]
+        ],
+        "entities": {
+          "light": "light.upper_bath",
+          "climate": "climate.upper_bath",
+          "temp": "sensor.upper_bath_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "md_sofa",
+        "kind": "furniture",
+        "label": "Atrium Sectional",
+        "x": 0.55,
+        "y": 0.7,
+        "z": 0.0,
+        "w": 2.8,
+        "d": 1.0,
+        "h": 0.8,
+        "color": "#475569"
+      },
+      {
+        "id": "md_coffee",
+        "kind": "furniture",
+        "label": "Glass Coffee Table",
+        "x": 1.25,
+        "y": 2.05,
+        "z": 0.0,
+        "w": 1.35,
+        "d": 0.75,
+        "h": 0.4,
+        "color": "#b45309"
+      },
+      {
+        "id": "md_win_atr",
+        "kind": "window",
+        "label": "Double-Height Curtain Wall",
+        "x": 0.65,
+        "y": 0.0,
+        "z": 0.4,
+        "w": 3.4,
+        "d": 0.14,
+        "h": 4.6,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "md_k_run",
+        "kind": "furniture",
+        "label": "Kitchen Wall Counter",
+        "x": 5.2,
+        "y": 0.25,
+        "z": 0.0,
+        "w": 4.4,
+        "d": 0.68,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "md_k_isl",
+        "kind": "furniture",
+        "label": "Marble Island",
+        "x": 5.7,
+        "y": 2.0,
+        "z": 0.0,
+        "w": 2.7,
+        "d": 0.95,
+        "h": 0.92,
+        "color": "#475569"
+      },
+      {
+        "id": "md_fdoor",
+        "kind": "door",
+        "label": "Duplex Pivot Door",
+        "x": 1.2,
+        "y": 7.46,
+        "z": 0.0,
+        "w": 1.1,
+        "d": 0.14,
+        "h": 2.3,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "md_st1",
+        "kind": "stair",
+        "label": "Step 1",
+        "x": 2.6,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 0.36,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st2",
+        "kind": "stair",
+        "label": "Step 2",
+        "x": 3.02,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 0.72,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st3",
+        "kind": "stair",
+        "label": "Step 3",
+        "x": 3.44,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 1.08,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st4",
+        "kind": "stair",
+        "label": "Step 4",
+        "x": 3.86,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 1.45,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st5",
+        "kind": "stair",
+        "label": "Step 5",
+        "x": 4.28,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 1.81,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st6",
+        "kind": "stair",
+        "label": "Step 6",
+        "x": 4.7,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 2.17,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st7",
+        "kind": "stair",
+        "label": "Step 7",
+        "x": 5.12,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 2.53,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_st8",
+        "kind": "stair",
+        "label": "Step 8",
+        "x": 5.54,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 0.42,
+        "d": 1.15,
+        "h": 2.9,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "md_desk",
+        "kind": "furniture",
+        "label": "Mezzanine Executive Desk",
+        "x": 6.2,
+        "y": 1.4,
+        "z": 2.9,
+        "w": 2.2,
+        "d": 0.85,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "md_books",
+        "kind": "furniture",
+        "label": "Library Credenza",
+        "x": 9.25,
+        "y": 0.6,
+        "z": 2.9,
+        "w": 0.55,
+        "d": 3.2,
+        "h": 2.0,
+        "color": "#64748b"
+      },
+      {
+        "id": "md_bed",
+        "kind": "furniture",
+        "label": "Primary King Bed",
+        "x": 1.2,
+        "y": 5.15,
+        "z": 2.9,
+        "w": 2.15,
+        "d": 1.85,
+        "h": 0.58,
+        "color": "#6366f1"
+      },
+      {
+        "id": "md_closet",
+        "kind": "furniture",
+        "label": "Suite Wardrobe",
+        "x": 4.3,
+        "y": 6.9,
+        "z": 2.9,
+        "w": 1.85,
+        "d": 0.55,
+        "h": 2.1,
+        "color": "#475569"
+      },
+      {
+        "id": "md_tub",
+        "kind": "furniture",
+        "label": "Freestanding Tub",
+        "x": 7.1,
+        "y": 5.3,
+        "z": 2.9,
+        "w": 1.8,
+        "d": 0.85,
+        "h": 0.6,
+        "color": "#0284c7"
+      }
+    ],
+    "devices": [
+      {
+        "id": "md_radar_atr",
+        "kind": "radar",
+        "label": "Atrium LD2450 Radar",
+        "room": "atrium",
+        "x": 4.55,
+        "y": 2.3,
+        "z": 1.55,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 180,
+        "range_m": 4.4,
+        "fov_deg": 85
+      },
+      {
+        "id": "md_radar_mez",
+        "kind": "radar",
+        "label": "Mezzanine Desk LD2410",
+        "room": "mezz_office",
+        "x": 9.65,
+        "y": 2.0,
+        "z": 4.35,
+        "entity": "binary_sensor.office_radar",
+        "yaw_deg": 180,
+        "range_m": 4.0,
+        "fov_deg": 70
+      },
+      {
+        "id": "md_door_cnt",
+        "kind": "sensor",
+        "label": "Pivot Door Contact",
+        "room": "entry",
+        "x": 1.75,
+        "y": 7.4,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "md_spk_atr",
+        "kind": "speaker",
+        "label": "Atrium Architectural Speaker",
+        "room": "atrium",
+        "x": 2.4,
+        "y": 4.3,
+        "z": 1.1,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "md_spk_mez",
+        "kind": "speaker",
+        "label": "Mezzanine Studio Monitor",
+        "room": "mezz_office",
+        "x": 7.3,
+        "y": 1.55,
+        "z": 3.7,
+        "entity": "media_player.office_speaker"
+      },
+      {
+        "id": "md_l_atr",
+        "kind": "light",
+        "label": "Atrium Suspended Ring",
+        "room": "atrium",
+        "x": 2.4,
+        "y": 2.3,
+        "z": 4.6,
+        "entity": "light.living"
+      },
+      {
+        "id": "md_l_kit",
+        "kind": "light",
+        "label": "Kitchen Linear Pendant",
+        "room": "kitchen",
+        "x": 7.4,
+        "y": 2.3,
+        "z": 2.45,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "md_l_mez",
+        "kind": "light",
+        "label": "Mezzanine Track LED",
+        "room": "mezz_office",
+        "x": 7.4,
+        "y": 2.3,
+        "z": 5.25,
+        "entity": "light.office"
+      },
+      {
+        "id": "md_l_bed",
+        "kind": "light",
+        "label": "Upper Suite Halo",
+        "room": "upper_suite",
+        "x": 3.1,
+        "y": 6.1,
+        "z": 5.25,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "md_trv_atr",
+        "kind": "thermostat",
+        "label": "Atrium Radiant Zone",
+        "room": "atrium",
+        "x": 0.25,
+        "y": 2.3,
+        "z": 0.6,
+        "entity": "climate.living"
+      },
+      {
+        "id": "md_trv_mez",
+        "kind": "thermostat",
+        "label": "Mezzanine Climate",
+        "room": "mezz_office",
+        "x": 9.75,
+        "y": 3.8,
+        "z": 4.1,
+        "entity": "climate.office"
+      },
+      {
+        "id": "md_washer",
+        "kind": "washer",
+        "label": "Laundry Tower",
+        "room": "gf_bath",
+        "x": 9.1,
+        "y": 5.2,
+        "z": 0.6,
+        "entity": "sensor.washer_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "atrium",
+        "to": "kitchen",
+        "label": "Open double-height bay"
+      },
+      {
+        "from": "atrium",
+        "to": "mezz_office",
+        "label": "Open mezzanine glass rail"
+      },
+      {
+        "from": "atrium",
+        "to": "entry",
+        "label": "Stairwell gallery"
+      },
+      {
+        "from": "entry",
+        "to": "upper_suite",
+        "label": "Floating stair landing"
+      }
+    ]
+  }
+}

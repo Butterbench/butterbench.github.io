@@ -1,0 +1,617 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "courtyard-villa",
+    "version": 1,
+    "name": "U-Shaped Courtyard Villa",
+    "subtitle": "Pro blueprint · 8 rooms · U-wing villa around sunlit courtyard + radiant zones",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "living_wing",
+        "name": "West Living Pavilion",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 3.1,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            4.4,
+            0
+          ],
+          [
+            4.4,
+            6.4
+          ],
+          [
+            0,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "entry_foyer",
+        "name": "Gallery Foyer",
+        "kind": "hallway",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#818cf8",
+        "poly": [
+          [
+            0,
+            6.4
+          ],
+          [
+            4.4,
+            6.4
+          ],
+          [
+            4.4,
+            11.4
+          ],
+          [
+            0,
+            11.4
+          ]
+        ],
+        "entities": {
+          "light": "light.hallway",
+          "climate": "climate.hallway",
+          "temp": "sensor.hallway_temp"
+        }
+      },
+      {
+        "id": "dining_kitchen",
+        "name": "North Dining & Kitchen",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 3.0,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            4.4,
+            7.2
+          ],
+          [
+            10.6,
+            7.2
+          ],
+          [
+            10.6,
+            11.4
+          ],
+          [
+            4.4,
+            11.4
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "courtyard",
+        "name": "Inner Courtyard Garden",
+        "kind": "balcony",
+        "floor_z": -0.1,
+        "wall_h": 0.6,
+        "color": "#34d399",
+        "poly": [
+          [
+            4.4,
+            0.6
+          ],
+          [
+            10.6,
+            0.6
+          ],
+          [
+            10.6,
+            7.2
+          ],
+          [
+            4.4,
+            7.2
+          ]
+        ],
+        "entities": {
+          "light": "light.patio",
+          "climate": "climate.patio",
+          "temp": "sensor.patio_temp"
+        }
+      },
+      {
+        "id": "primary_suite",
+        "name": "East Primary Suite",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            10.6,
+            0
+          ],
+          [
+            15.0,
+            0
+          ],
+          [
+            15.0,
+            4.8
+          ],
+          [
+            10.6,
+            4.8
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      },
+      {
+        "id": "spa_bath",
+        "name": "Courtyard Spa Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.8,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            10.6,
+            4.8
+          ],
+          [
+            15.0,
+            4.8
+          ],
+          [
+            15.0,
+            7.2
+          ],
+          [
+            10.6,
+            7.2
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "guest_suite",
+        "name": "East Guest Suite",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#60a5fa",
+        "poly": [
+          [
+            10.6,
+            7.2
+          ],
+          [
+            15.0,
+            7.2
+          ],
+          [
+            15.0,
+            9.8
+          ],
+          [
+            10.6,
+            9.8
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "utility_mech",
+        "name": "Heat-Pump & Manifold Room",
+        "kind": "other",
+        "floor_z": 0.0,
+        "wall_h": 2.8,
+        "color": "#f59e0b",
+        "poly": [
+          [
+            10.6,
+            9.8
+          ],
+          [
+            15.0,
+            9.8
+          ],
+          [
+            15.0,
+            11.4
+          ],
+          [
+            10.6,
+            11.4
+          ]
+        ],
+        "entities": {
+          "light": "light.utility",
+          "climate": "climate.utility",
+          "temp": "sensor.utility_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "cv_sofa",
+        "kind": "furniture",
+        "label": "Pavilion Sofa",
+        "x": 0.6,
+        "y": 1.3,
+        "z": 0.0,
+        "w": 1.05,
+        "d": 3.2,
+        "h": 0.78,
+        "color": "#475569"
+      },
+      {
+        "id": "cv_coffee",
+        "kind": "furniture",
+        "label": "Stone Coffee Table",
+        "x": 2.05,
+        "y": 2.15,
+        "z": 0.0,
+        "w": 0.9,
+        "d": 1.65,
+        "h": 0.4,
+        "color": "#b45309"
+      },
+      {
+        "id": "cv_console",
+        "kind": "furniture",
+        "label": "Entry Art Bench",
+        "x": 0.6,
+        "y": 8.2,
+        "z": 0.0,
+        "w": 0.6,
+        "d": 2.2,
+        "h": 0.5,
+        "color": "#b45309"
+      },
+      {
+        "id": "cv_fdoor",
+        "kind": "door",
+        "label": "Villa Pivot Entry",
+        "x": 1.4,
+        "y": 11.26,
+        "z": 0.0,
+        "w": 1.25,
+        "d": 0.14,
+        "h": 2.35,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "cv_k_run",
+        "kind": "furniture",
+        "label": "North Chef Counter",
+        "x": 4.9,
+        "y": 10.55,
+        "z": 0.0,
+        "w": 5.1,
+        "d": 0.68,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "cv_dining",
+        "kind": "furniture",
+        "label": "8-Seat Courtyard Table",
+        "x": 5.6,
+        "y": 8.05,
+        "z": 0.0,
+        "w": 3.2,
+        "d": 1.1,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "cv_pool",
+        "kind": "furniture",
+        "label": "Reflecting Plunge Basin",
+        "x": 5.65,
+        "y": 2.2,
+        "z": -0.1,
+        "w": 3.6,
+        "d": 2.6,
+        "h": 0.22,
+        "color": "#0284c7"
+      },
+      {
+        "id": "cv_pbed",
+        "kind": "furniture",
+        "label": "Primary King Bed",
+        "x": 12.1,
+        "y": 1.2,
+        "z": 0.0,
+        "w": 2.2,
+        "d": 2.0,
+        "h": 0.58,
+        "color": "#6366f1"
+      },
+      {
+        "id": "cv_tub",
+        "kind": "furniture",
+        "label": "Sunken Stone Bath",
+        "x": 11.9,
+        "y": 5.3,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.55,
+        "color": "#0284c7"
+      },
+      {
+        "id": "cv_gbed",
+        "kind": "furniture",
+        "label": "Guest Queen Bed",
+        "x": 12.0,
+        "y": 7.6,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 1.65,
+        "h": 0.56,
+        "color": "#8b5cf6"
+      },
+      {
+        "id": "cv_hvac",
+        "kind": "furniture",
+        "label": "Hydronic Heat Pump",
+        "x": 11.2,
+        "y": 10.15,
+        "z": 0.0,
+        "w": 1.45,
+        "d": 0.95,
+        "h": 1.75,
+        "color": "#475569"
+      },
+      {
+        "id": "cv_win_w",
+        "kind": "window",
+        "label": "West Courtyard Glass",
+        "x": 4.28,
+        "y": 1.2,
+        "z": 0.3,
+        "w": 0.12,
+        "d": 4.4,
+        "h": 2.4,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "cv_win_n",
+        "kind": "window",
+        "label": "North Courtyard Glass",
+        "x": 5.2,
+        "y": 7.2,
+        "z": 0.3,
+        "w": 4.6,
+        "d": 0.12,
+        "h": 2.35,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "cv_win_e",
+        "kind": "window",
+        "label": "East Suite Glass",
+        "x": 10.6,
+        "y": 1.0,
+        "z": 0.3,
+        "w": 0.12,
+        "d": 3.2,
+        "h": 2.3,
+        "color": "#38bdf8"
+      }
+    ],
+    "devices": [
+      {
+        "id": "cv_radar_liv",
+        "kind": "radar",
+        "label": "Living Pavilion LD2450",
+        "room": "living_wing",
+        "x": 4.1,
+        "y": 3.2,
+        "z": 1.55,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 180,
+        "range_m": 4.2,
+        "fov_deg": 85
+      },
+      {
+        "id": "cv_radar_kit",
+        "kind": "radar",
+        "label": "Dining Gallery LD2410",
+        "room": "dining_kitchen",
+        "x": 7.5,
+        "y": 11.1,
+        "z": 1.55,
+        "entity": "binary_sensor.kitchen_radar",
+        "yaw_deg": 270,
+        "range_m": 4.0,
+        "fov_deg": 80
+      },
+      {
+        "id": "cv_door_cnt",
+        "kind": "sensor",
+        "label": "Villa Pivot Contact",
+        "room": "entry_foyer",
+        "x": 2.0,
+        "y": 11.18,
+        "z": 1.2,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "cv_spk_liv",
+        "kind": "speaker",
+        "label": "Living Architectural Audio",
+        "room": "living_wing",
+        "x": 2.2,
+        "y": 0.45,
+        "z": 0.95,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "cv_spk_kit",
+        "kind": "speaker",
+        "label": "Gallery Ceiling Speaker",
+        "room": "dining_kitchen",
+        "x": 7.5,
+        "y": 9.3,
+        "z": 2.85,
+        "entity": "media_player.kitchen_speaker"
+      },
+      {
+        "id": "cv_spk_bed",
+        "kind": "speaker",
+        "label": "Primary Suite Speaker",
+        "room": "primary_suite",
+        "x": 14.4,
+        "y": 0.7,
+        "z": 0.7,
+        "entity": "media_player.bedroom_speaker"
+      },
+      {
+        "id": "cv_l_liv",
+        "kind": "light",
+        "label": "Pavilion Cove LEDs",
+        "room": "living_wing",
+        "x": 2.2,
+        "y": 3.2,
+        "z": 2.95,
+        "entity": "light.living"
+      },
+      {
+        "id": "cv_l_foy",
+        "kind": "light",
+        "label": "Foyer Gallery Wash",
+        "room": "entry_foyer",
+        "x": 2.2,
+        "y": 8.9,
+        "z": 2.75,
+        "entity": "light.hallway"
+      },
+      {
+        "id": "cv_l_kit",
+        "kind": "light",
+        "label": "Dining Linear Pendant",
+        "room": "dining_kitchen",
+        "x": 7.5,
+        "y": 8.8,
+        "z": 2.7,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "cv_l_bed",
+        "kind": "light",
+        "label": "Primary Halo",
+        "room": "primary_suite",
+        "x": 12.8,
+        "y": 2.4,
+        "z": 2.75,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "cv_trv_liv",
+        "kind": "thermostat",
+        "label": "West Radiant Manifold",
+        "room": "living_wing",
+        "x": 0.25,
+        "y": 3.2,
+        "z": 1.25,
+        "entity": "climate.living"
+      },
+      {
+        "id": "cv_trv_kit",
+        "kind": "thermostat",
+        "label": "North Radiant Zone",
+        "room": "dining_kitchen",
+        "x": 10.3,
+        "y": 9.2,
+        "z": 1.25,
+        "entity": "climate.kitchen"
+      },
+      {
+        "id": "cv_trv_bed",
+        "kind": "thermostat",
+        "label": "East Suite Radiant",
+        "room": "primary_suite",
+        "x": 14.75,
+        "y": 2.4,
+        "z": 1.25,
+        "entity": "climate.bedroom"
+      },
+      {
+        "id": "cv_trv_gst",
+        "kind": "thermostat",
+        "label": "Guest Wing Radiant",
+        "room": "guest_suite",
+        "x": 14.75,
+        "y": 8.4,
+        "z": 1.25,
+        "entity": "climate.office"
+      },
+      {
+        "id": "cv_hp_pwr",
+        "kind": "washer",
+        "label": "Heat Pump Power Meter",
+        "room": "utility_mech",
+        "x": 13.4,
+        "y": 10.6,
+        "z": 1.0,
+        "entity": "sensor.washer_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "living_wing",
+        "to": "entry_foyer",
+        "label": "Wide gallery opening"
+      },
+      {
+        "from": "entry_foyer",
+        "to": "dining_kitchen",
+        "label": "North wing arch"
+      },
+      {
+        "from": "living_wing",
+        "to": "courtyard",
+        "label": "Courtyard glass sliders"
+      },
+      {
+        "from": "dining_kitchen",
+        "to": "courtyard",
+        "label": "Alfresco glass doors"
+      },
+      {
+        "from": "primary_suite",
+        "to": "courtyard",
+        "label": "Quiet courtyard view"
+      }
+    ]
+  }
+}

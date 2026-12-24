@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floorplan2Twin V1 — 2D Floorplan to 3D Smart Home Twin Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5e9'/%3E%3Cpath d='M16 5L27 11.2V20.8L16 27L5 20.8V11.2L16 5Z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 16.2L27 11.2M16 16.2L5 11.2M16 16.2V27' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Architectural Studio Bar -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <div class="brand-badge">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+              <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z"/>
+              <path d="M12 12L21 7M12 12L3 7M12 12V22"/>
+            </svg>
+          </div>
+          <span class="brand-title">Floorplan2Twin</span>
+          <span class="brand-ver">V1</span>
+        </div>
+
+        <select id="presetSelect" class="preset-select" title="Select Starter Home Preset" aria-label="Starter Home Preset"></select>
+      </div>
+
+      <div class="topbar-group">
+        <div class="segmented" role="group" aria-label="View Switcher">
+          <button class="seg-btn active" data-view="split">Split 2D + 3D</button>
+          <button class="seg-btn" data-view="3d">3D Full</button>
+          <button class="seg-btn" data-view="2d">2D Studio</button>
+        </div>
+
+        <div class="segmented xray-group" role="group" aria-label="X-Ray Mode">
+          <button class="seg-btn active" data-xray="architecture" title="Architecture View (1)">Architecture</button>
+          <button class="seg-btn" data-xray="thermal" title="Thermal X-Ray (2)">Thermal</button>
+          <button class="seg-btn" data-xray="acoustic" title="Acoustic Spill X-Ray (3)">Acoustic</button>
+          <button class="seg-btn" data-xray="fleet" title="Device & Radar Fleet (4)">Fleet</button>
+        </div>
+      </div>
+
+      <div class="topbar-group">
+        <button id="themeToggle" class="btn" title="Switch Dark / Blueprint Theme">
+          <span id="themeIcon" aria-hidden="true">◐</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <button id="drawerToggle" class="btn" title="Toggle Inspector & HA Drawer">Inspector</button>
+        <button id="openExportBtn" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Export
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <div id="stage" class="stage view-split">
+        <!-- 2D Floorplan Studio Pane -->
+        <section class="pane pane-2d" aria-label="2D Floorplan Studio">
+          <canvas id="canvas2d"></canvas>
+
+          <div class="toolbar-2d glass-bar" role="toolbar" aria-label="2D Editing Tools">
+            <button class="tool-btn active" data-tool="select" title="Select items or drag virtual person (V)">
+              <span>◎</span> Select / Person
+            </button>
+            <button class="tool-btn" data-tool="room" title="Click polygon vertices, double-click to finish (R)">
+              <span>⬠</span> Draw Room
+            </button>
+            <span class="tool-sep"></span>
+            <button class="tool-btn" data-tool="radar" title="Place & aim mmWave Radar (M)">
+              <span>📡</span> Radar
+            </button>
+            <button class="tool-btn" data-tool="speaker" title="Place Smart Speaker (S)">
+              <span>♪</span> Speaker
+            </button>
+            <button class="tool-btn" data-tool="furniture" title="Place Furniture Prop (F)">
+              <span>▭</span> Furniture
+            </button>
+            <span class="tool-sep"></span>
+            <button class="tool-btn" data-tool="calibrate" title="2-click metric scale calibration">
+              <span>↔</span> Calibrate
+            </button>
+            <button id="uploadImgBtn" class="tool-btn" title="Load local floorplan image underlay">
+              <span>🖼</span> Floorplan Img
+            </button>
+            <span class="tool-sep"></span>
+            <button id="undoBtn" class="tool-btn" disabled title="Undo last edit (Ctrl+Z)">
+              <span>↶</span> Undo
+            </button>
+          </div>
+
+          <div id="underlayBar" class="underlay-bar glass-bar">
+            <span>Underlay</span>
+            <input id="underlayOpacity" type="range" min="0.1" max="0.95" step="0.05" value="0.45" aria-label="Underlay opacity">
+            <button id="clearUnderlayBtn" class="btn btn-sm">Clear</button>
+          </div>
+
+          <div id="statusPill2d" class="status-pill-2d glass-bar">
+            <strong>Select / Person:</strong> <span>Drag green dot to test 3D radar</span>
+          </div>
+
+          <div class="zoom-controls-2d glass-bar">
+            <button id="zoomOutBtn" class="btn btn-sm" title="Zoom Out">−</button>
+            <button id="fit2dBtn" class="btn btn-sm" title="Fit Floorplan">Fit</button>
+            <button id="zoomInBtn" class="btn btn-sm" title="Zoom In">+</button>
+          </div>
+        </section>
+
+        <!-- 3D Isometric Twin Pane -->
+        <section class="pane pane-3d" aria-label="3D Isometric Twin">
+          <canvas id="canvas3d"></canvas>
+
+          <div class="hud-3d">
+            <div class="hud-chip glass-bar">
+              <span id="hudModeDot" class="hud-dot"></span>
+              <span id="hudModeText">Demo</span>
+            </div>
+            <div class="hud-chip glass-bar">
+              <strong id="hudRooms">0</strong> rooms
+            </div>
+            <div class="hud-chip glass-bar">
+              <strong id="hudArea">0</strong> m²
+            </div>
+            <div class="hud-chip glass-bar">
+              <strong id="hudLights">0</strong> lights on
+            </div>
+            <div id="hudRadarChip" class="hud-chip glass-bar">
+              <strong id="hudRadars">0</strong> active radar
+            </div>
+          </div>
+
+          <div class="hud-hint-3d glass-bar">
+            Click any 3D room to toggle its light! • Drag to orbit
+          </div>
+
+          <div class="dock-3d glass-bar">
+            <div class="dock-group" role="group" aria-label="Camera Presets">
+              <button class="dock-pill active" data-cam="iso">Iso</button>
+              <button class="dock-pill" data-cam="top">Top</button>
+              <button class="dock-pill" data-cam="cutaway">Cutaway</button>
+              <button id="autoOrbitBtn" class="dock-pill">Auto-Orbit</button>
+            </div>
+            <span id="floorFilterSep" class="tool-sep" hidden></span>
+            <div id="floorFilterGroup" class="dock-group" role="group" aria-label="Multi-Story Floor Filter" hidden>
+              <button class="dock-pill active" data-floor="all">All</button>
+              <button class="dock-pill" data-floor="ground">Ground</button>
+              <button class="dock-pill" data-floor="upper">Upper</button>
+            </div>
+            <span class="tool-sep"></span>
+            <div class="dock-group">
+              <label class="dock-slider-wrap" title="Cold Snap / Warmth ambient temperature offset">
+                <span>Temp</span>
+                <input id="tempOffsetSlider" type="range" min="-6" max="6" step="0.5" value="0">
+                <span id="tempOffsetVal" class="dock-slider-val">+0.0°C</span>
+              </label>
+              <button id="doorToggleBtn" class="dock-pill">Front Door</button>
+              <button id="musicToggleBtn" class="dock-pill">Studio Music</button>
+              <button id="snapshotPngBtn" class="dock-pill dock-pill-snap" title="Export 2x Retina PNG snapshot of the 3D twin">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                Snapshot PNG
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Collapsible Inspector & Home Assistant Drawer -->
+      <aside id="drawer" class="drawer" aria-label="Inspector and Home Assistant">
+        <div class="drawer-tabs">
+          <button class="drawer-tab active" data-dtab="inspector">Room / Device</button>
+          <button class="drawer-tab" data-dtab="ha">
+            <span id="haTabDot" class="hud-dot" style="width:6px;height:6px;"></span>
+            Home Assistant
+          </button>
+          <button id="drawerCloseBtn" class="drawer-close-btn" type="button" title="Close Inspector" aria-label="Close Inspector">&times;</button>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Tab 1: Room / Device / Prop Inspector -->
+          <div id="paneInspector" class="drawer-pane active">
+            <div id="inspectorEditor"></div>
+
+            <div class="section-card">
+              <div class="section-title">
+                <span>Rooms</span>
+                <span id="roomListCount" class="badge badge-info">0</span>
+              </div>
+              <div id="roomQuickList" class="item-list"></div>
+            </div>
+
+            <div class="section-card">
+              <div class="section-title">
+                <span>Devices &amp; Props</span>
+                <span id="deviceListCount" class="badge badge-info">0</span>
+              </div>
+              <div id="deviceQuickList" class="item-list"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Home Assistant Live WebSocket Connector -->
+          <div id="paneHa" class="drawer-pane">
+            <div class="section-card">
+              <div class="section-title">
+                <span>Data Source</span>
+                <span class="badge badge-safe">READ-ONLY DEFAULT</span>
+              </div>
+              <div class="segmented" style="width:100%;display:grid;grid-template-columns:1fr 1fr;">
+                <button id="modeDemoBtn" class="seg-btn active">Interactive Demo</button>
+                <button id="modeLiveBtn" class="seg-btn">Live HA WebSocket</button>
+              </div>
+
+              <div id="haStatusCard" class="status-card">
+                <span id="haStatusDot" class="hud-dot" style="margin-top:4px;flex-shrink:0;"></span>
+                <div>
+                  <div id="haStatusTitle" style="font-weight:600;">Interactive Demo Active</div>
+                  <div id="haStatusSub" style="font-size:11.5px;color:var(--text-secondary);">Simulated lights, thermal drift, acoustics &amp; live mmWave radar.</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="haLiveForm" class="section-card">
+              <div class="section-title">
+                <span>Home Assistant Connection</span>
+                <span id="haEntityBadge" class="badge badge-info">0 entities</span>
+              </div>
+
+              <div class="field">
+                <label for="haUrlInput">Home Assistant URL</label>
+                <input id="haUrlInput" class="input" type="text" placeholder="ws://homeassistant.local:8123" autocomplete="off">
+              </div>
+
+              <div class="field">
+                <label for="haTokenInput">
+                  <span>Long-Lived Access Token</span>
+                  <button id="clearHaTokenBtn" class="btn btn-sm" style="height:20px;padding:0 6px;font-size:10px;">Clear</button>
+                </label>
+                <input id="haTokenInput" class="input" type="password" placeholder="Stored only in browser localStorage" autocomplete="off">
+              </div>
+
+              <label class="checkbox-row">
+                <input id="haAllowControl" type="checkbox">
+                <span>
+                  <strong style="color:var(--text-primary);display:block;">Allow control commands</strong>
+                  Opt-in to toggle HA lights on 3D room click. Unchecked = strictly Read-Only.
+                </span>
+              </label>
+
+              <div class="btn-row">
+                <button id="haConnectBtn" class="btn btn-primary" style="flex:1;">Connect Live HA</button>
+                <button id="haDisconnectBtn" class="btn" disabled>Disconnect</button>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <strong>100% Local &amp; Private:</strong> Zero cloud servers, zero CDN requests. Your HA token stays strictly in this browser's <code>localStorage</code> and connects directly to your LAN Home Assistant instance.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Export Modal -->
+  <div id="exportModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div id="exportModalTitle" class="modal-title">
+          <span>Export Smart Home Twin</span>
+        </div>
+        <button id="closeExportBtn" class="btn btn-sm">Close</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-etab="html">Single-File 3D HA Dashboard (.html)</button>
+        <button class="modal-tab" data-etab="yaml">HA Lovelace Panel YAML</button>
+        <button class="modal-tab" data-etab="json">Project Blueprint (.f2t.json)</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab A: Standalone Single-File HTML -->
+        <div id="etabHtml" class="modal-pane active">
+          <div class="export-stat-grid">
+            <div class="stat-box">
+              <div class="stat-label">Output Size</div>
+              <div id="exportKbVal" class="stat-val">~115 KB</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Dependencies</div>
+              <div class="stat-val" style="color:var(--emerald);">0 CDN</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Baked Geometry</div>
+              <div id="exportGeomVal" class="stat-val">0 rooms</div>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="exportFilename">Dashboard Filename</label>
+              <input id="exportFilename" class="input" type="text" value="my-twin.html">
+            </div>
+            <div class="field">
+              <label for="exportDefaultTheme">Default Theme</label>
+              <select id="exportDefaultTheme" class="select">
+                <option value="dark">Dark Architectural</option>
+                <option value="blueprint">Blueprint Light</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="note-box">
+            Generates a single self-contained <code>.html</code> dashboard with your floorplan, live 3D isometric engine, all 4 X-Ray lenses, and Home Assistant WebSocket support baked in — zero editor bloat, zero internet required.
+          </div>
+
+          <div class="btn-row">
+            <button id="downloadHtmlBtn" class="btn btn-primary">Download my-twin.html</button>
+            <button id="copyHtmlBtn" class="btn">Copy HTML</button>
+          </div>
+        </div>
+
+        <!-- Tab B: HA Lovelace YAML -->
+        <div id="etabYaml" class="modal-pane">
+          <div class="field">
+            <label for="yamlFilename">Hosted Filename in <code>/config/www/</code></label>
+            <input id="yamlFilename" class="input" type="text" value="my-twin.html">
+          </div>
+
+          <div class="field">
+            <label>
+              <span>Lovelace Dashboard Card YAML (8 lines)</span>
+              <button id="copyCardYamlBtn" class="btn btn-sm btn-primary">Copy Card YAML</button>
+            </label>
+            <pre id="yamlCardPreview" class="code-block"></pre>
+          </div>
+
+          <div class="field">
+            <label>
+              <span>Optional Full-Screen Dashboard in the Sidebar</span>
+              <button id="copyPanelYamlBtn" class="btn btn-sm">Copy Panel YAML</button>
+            </label>
+            <pre id="yamlPanelPreview" class="code-block"></pre>
+          </div>
+        </div>
+
+        <!-- Tab C: Project Blueprint JSON -->
+        <div id="etabJson" class="modal-pane">
+          <div class="btn-row">
+            <button id="downloadJsonBtn" class="btn btn-primary">Download .f2t.json Blueprint</button>
+            <button id="copyJsonBtn" class="btn">Copy JSON</button>
+          </div>
+
+          <div id="jsonDropzone" class="dropzone" tabindex="0">
+            <div style="font-weight:600;margin-bottom:4px;">Import Project Blueprint (.f2t.json)</div>
+            <div style="font-size:11.5px;color:var(--text-secondary);">Click to choose a file or drag &amp; drop a saved blueprint here</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calibration Distance Modal -->
+  <div id="calibModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calibTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div id="calibTitle" class="modal-title">Calibrate Floorplan Scale</div>
+        <button id="calibCancelBtn" class="btn btn-sm">Cancel</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:12.5px;color:var(--text-secondary);">
+          Enter the real-world distance in meters between the two points you just clicked (e.g., a wall length or standard 0.9 m doorway):
+        </div>
+        <div class="field">
+          <label for="calibMetersInput">Real-World Distance (meters)</label>
+          <input id="calibMetersInput" class="input" type="number" step="0.1" min="0.2" max="100" value="4.0">
+        </div>
+        <div class="btn-row" style="justify-content:flex-end;">
+          <button id="calibApplyBtn" class="btn btn-primary">Apply Scale</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file inputs & entity datalist -->
+  <input id="floorplanFileInput" type="file" accept="image/*" hidden>
+  <input id="blueprintFileInput" type="file" accept=".json,.f2t.json,application/json" hidden>
+  <datalist id="haEntitiesList"></datalist>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Zero-CDN Local Scripts -->
+  <script src="presets.js"></script>
+  <script src="renderer3d.js"></script>
+  <script src="ha_connector.js"></script>
+  <script src="editor2d.js"></script>
+  <script src="exporter.js"></script>
+
+  <script id="f2t-studio-app">
+  (function () {
+    'use strict';
+
+    var F2T = (window.F2T = window.F2T || {});
+
+    var SWATCHES = ['#38bdf8', '#818cf8', '#34d399', '#fbbf24', '#fb7185', '#22d3ee', '#a78bfa', '#f97316', '#64748b'];
+
+    var TOOL_HINTS = {
+      select: '<strong>Select / Person:</strong> <span>Drag green dot to test 3D radar • Drag corners</span>',
+      room: '<strong>Draw Room:</strong> Click vertices on grid • Click first dot, double-click, or press Enter to finish',
+      radar: '<strong>Add Radar:</strong> Click to place mmWave sensor, drag to aim direction cone',
+      speaker: '<strong>Add Speaker:</strong> Click inside a room to place an acoustic zone speaker',
+      furniture: '<strong>Add Furniture:</strong> Click to place a 3D furniture prop',
+      calibrate: '<strong>Calibrate Scale:</strong> Click two points of known distance on your floorplan'
+    };
+
+    var state = {
+      project: null,
+      liveState: null,
+      selected: null,
+      view: 'split',
+      xray: 'architecture',
+      theme: 'dark',
+      floorFilter: 'all',
+      autoOrbit: false,
+      haMode: 'demo',
+      haConnected: false,
+      pendingCalibApply: null,
+      pendingCalibCancel: null,
+      lastExportHtml: ''
+    };
+
+    var el = {
+      presetSelect: document.getElementById('presetSelect'),
+      stage: document.getElementById('stage'),
+      canvas2d: document.getElementById('canvas2d'),
+      canvas3d: document.getElementById('canvas3d'),
+      drawer: document.getElementById('drawer'),
+      drawerToggle: document.getElementById('drawerToggle'),
+      themeToggle: document.getElementById('themeToggle'),
+      themeLabel: document.getElementById('themeLabel'),
+      undoBtn: document.getElementById('undoBtn'),
+      uploadImgBtn: document.getElementById('uploadImgBtn'),
+      floorplanFileInput: document.getElementById('floorplanFileInput'),
+      underlayBar: document.getElementById('underlayBar'),
+      underlayOpacity: document.getElementById('underlayOpacity'),
+      clearUnderlayBtn: document.getElementById('clearUnderlayBtn'),
+      statusPill2d: document.getElementById('statusPill2d'),
+      zoomInBtn: document.getElementById('zoomInBtn'),
+      zoomOutBtn: document.getElementById('zoomOutBtn'),
+      fit2dBtn: document.getElementById('fit2dBtn'),
+      hudModeDot: document.getElementById('hudModeDot'),
+      hudModeText: document.getElementById('hudModeText'),
+      hudRooms: document.getElementById('hudRooms'),
+      hudArea: document.getElementById('hudArea'),
+      hudLights: document.getElementById('hudLights'),
+      hudRadars: document.getElementById('hudRadars'),
+      hudRadarChip: document.getElementById('hudRadarChip'),
+      autoOrbitBtn: document.getElementById('autoOrbitBtn'),
+      floorFilterGroup: document.getElementById('floorFilterGroup'),
+      floorFilterSep: document.getElementById('floorFilterSep'),
+      tempOffsetSlider: document.getElementById('tempOffsetSlider'),
+      tempOffsetVal: document.getElementById('tempOffsetVal'),
+      doorToggleBtn: document.getElementById('doorToggleBtn'),
+      musicToggleBtn: document.getElementById('musicToggleBtn'),
+      snapshotPngBtn: document.getElementById('snapshotPngBtn'),
+      inspectorEditor: document.getElementById('inspectorEditor'),
+      roomQuickList: document.getElementById('roomQuickList'),
+      deviceQuickList: document.getElementById('deviceQuickList'),
+      roomListCount: document.getElementById('roomListCount'),
+      deviceListCount: document.getElementById('deviceListCount'),
+      modeDemoBtn: document.getElementById('modeDemoBtn'),
+      modeLiveBtn: document.getElementById('modeLiveBtn'),
+      haStatusCard: document.getElementById('haStatusCard'),
+      haStatusDot: document.getElementById('haStatusDot'),
+      haTabDot: document.getElementById('haTabDot'),
+      haStatusTitle: document.getElementById('haStatusTitle'),
+      haStatusSub: document.getElementById('haStatusSub'),
+      haEntityBadge: document.getElementById('haEntityBadge'),
+      haUrlInput: document.getElementById('haUrlInput'),
+      haTokenInput: document.getElementById('haTokenInput'),
+      haAllowControl: document.getElementById('haAllowControl'),
+      haConnectBtn: document.getElementById('haConnectBtn'),
+      haDisconnectBtn: document.getElementById('haDisconnectBtn'),
+      clearHaTokenBtn: document.getElementById('clearHaTokenBtn'),
+      haEntitiesList: document.getElementById('haEntitiesList'),
+      openExportBtn: document.getElementById('openExportBtn'),
+      closeExportBtn: document.getElementById('closeExportBtn'),
+      exportModal: document.getElementById('exportModal'),
+      exportKbVal: document.getElementById('exportKbVal'),
+      exportGeomVal: document.getElementById('exportGeomVal'),
+      exportFilename: document.getElementById('exportFilename'),
+      exportDefaultTheme: document.getElementById('exportDefaultTheme'),
+      downloadHtmlBtn: document.getElementById('downloadHtmlBtn'),
+      copyHtmlBtn: document.getElementById('copyHtmlBtn'),
+      yamlFilename: document.getElementById('yamlFilename'),
+      yamlCardPreview: document.getElementById('yamlCardPreview'),
+      yamlPanelPreview: document.getElementById('yamlPanelPreview'),
+      copyCardYamlBtn: document.getElementById('copyCardYamlBtn'),
+      copyPanelYamlBtn: document.getElementById('copyPanelYamlBtn'),
+      downloadJsonBtn: document.getElementById('downloadJsonBtn'),
+      copyJsonBtn: document.getElementById('copyJsonBtn'),
+      jsonDropzone: document.getElementById('jsonDropzone'),
+      blueprintFileInput: document.getElementById('blueprintFileInput'),
+      calibModal: document.getElementById('calibModal'),
+      calibMetersInput: document.getElementById('calibMetersInput'),
+      calibApplyBtn: document.getElementById('calibApplyBtn'),
+      calibCancelBtn: document.getElementById('calibCancelBtn'),
+      toast: document.getElementById('toast')
+    };
+
+    var toastTimer = null;
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.toast.classList.remove('show');
+      }, 2500);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast('Copied ' + label);
+        }).catch(function () {
+          fallbackCopy(text, label);
+        });
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied ' + label);
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function computeArea(poly) {
+      if (typeof F2T.computeArea === 'function') return F2T.computeArea(poly);
+      if (!poly || poly.length < 3) return 0;
+      var s = 0;
+      for (var i = 0; i < poly.length; i++) {
+        var a = poly[i], b = poly[(i + 1) % poly.length];
+        s += a[0] * b[1] - b[0] * a[1];
+      }
+      return Math.abs(s) * 0.5;
+    }
+
+    function cloneProject(proj) {
+      if (typeof F2T.cloneProject === 'function') return F2T.cloneProject(proj);
+      return JSON.parse(JSON.stringify(proj));
+    }
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function computeActiveRadars(proj, st, person) {
+      if (!proj || !proj.devices) return 0;
+      var px = person ? person.x : null;
+      var py = person ? person.y : null;
+      if (st && st.person && typeof st.person.x === 'number') {
+        px = st.person.x;
+        py = st.person.y;
+      }
+      if (px === null || py === null) return 0;
+      var count = 0;
+      proj.devices.forEach(function (d) {
+        if (d.kind !== 'radar') return;
+        var dx = px - d.x;
+        var dy = py - d.y;
+        var dist = Math.hypot(dx, dy);
+        if (dist > (Number(d.range_m) || 4.5)) return;
+        var fov = Number(d.fov_deg) || 110;
+        if (fov >= 359) { count++; return; }
+        var ang = (Math.atan2(dy, dx) * 180) / Math.PI;
+        var yaw = Number(d.yaw_deg) || 0;
+        var diff = ((ang - yaw + 540) % 360) - 180;
+        if (Math.abs(diff) <= fov * 0.5) count++;
+      });
+      return count;
+    }
+
+    function countLightsOn(proj, st, metrics) {
+      if (metrics && typeof metrics.lightsOn === 'number') return metrics.lightsOn;
+      if (!proj || !st) return 0;
+      var c = 0;
+      (proj.rooms || []).forEach(function (r) {
+        if (st.rooms && st.rooms[r.id]) {
+          var rs = st.rooms[r.id];
+          if (rs.lightOn === true || rs.light === true || (rs.light && rs.light.on === true)) c++;
+        } else if (st.lights && st.lights[r.id] === true) {
+          c++;
+        } else if (r.entities && r.entities.light && st.entities && st.entities[r.entities.light] && st.entities[r.entities.light].state === 'on') {
+          c++;
+        }
+      });
+      return c;
+    }
+
+    function getFallbackPreset() {
+      return {
+        id: 'starter_studio',
+        name: 'Architectural Loft',
+        subtitle: 'Starter Demo Home',
+        rooms: [
+          { id: 'living', name: 'Living Studio', kind: 'living', floor_z: 0, wall_h: 2.8, color: '#38bdf8', poly: [[0,0],[5.6,0],[5.6,4.2],[0,4.2]], entities: { light: 'light.living', climate: 'climate.living', temp: 'sensor.living_temp' } },
+          { id: 'hall', name: 'Entry Hall', kind: 'hall', floor_z: 0, wall_h: 2.7, color: '#818cf8', poly: [[5.6,0],[8.2,0],[8.2,4.2],[5.6,4.2]], entities: { light: 'light.hall', climate: '', temp: 'sensor.hall_temp' } },
+          { id: 'loft', name: 'Split-Level Office', kind: 'office', floor_z: 0.75, wall_h: 2.6, color: '#34d399', poly: [[0,4.2],[8.2,4.2],[8.2,7.4],[0,7.4]], entities: { light: 'light.office', climate: 'climate.office', temp: 'sensor.office_temp' } }
+        ],
+        props: [
+          { id: 'sofa1', kind: 'furniture', label: 'Sofa', x: 2.2, y: 1.8, z: 0, w: 2.2, d: 0.95, h: 0.8, color: '#475569' },
+          { id: 'stair1', kind: 'stair', label: 'Steps', x: 6.9, y: 4.2, z: 0, w: 1.4, d: 1.1, h: 0.75, color: '#64748b' }
+        ],
+        devices: [
+          { id: 'rad1', kind: 'radar', label: 'Hall mmWave', room: 'hall', x: 7.8, y: 2.1, z: 2.1, yaw_deg: 180, range_m: 4.8, fov_deg: 110, entity: 'binary_sensor.hall_mmwave' },
+          { id: 'spk1', kind: 'speaker', label: 'Studio Monitor', room: 'living', x: 1.2, y: 3.4, z: 1.1, yaw_deg: 0, range_m: 0, fov_deg: 0, entity: 'media_player.studio' }
+        ],
+        acoustics: [
+          { from: 'living', to: 'loft', label: 'Open Mezzanine Spill' }
+        ]
+      };
+    }
+
+    // Initialize Presets Dropdown
+    var presets = (Array.isArray(F2T.PRESETS) && F2T.PRESETS.length) ? F2T.PRESETS : [getFallbackPreset()];
+    presets = presets.concat({
+      id: 'blank-plan', version: 1, name: 'Blank Plan', subtitle: 'start here to trace your own home', units: 'm',
+      rooms: [], devices: [], props: [], acoustics: []
+    });
+    presets.forEach(function (p, idx) {
+      var opt = document.createElement('option');
+      opt.value = String(idx);
+      opt.textContent = p.name + (p.subtitle ? ' — ' + p.subtitle : '');
+      el.presetSelect.appendChild(opt);
+    });
+
+    // Instantiate Core Engines
+    var renderer = new F2T.Renderer3D(el.canvas3d, { theme: state.theme });
+    var ha = new F2T.HAConnector({
+      onStateChange: function (newState) {
+        state.liveState = newState;
+        renderer.setState(newState);
+        editor.setState(newState);
+        updateHud();
+        updateSimButtons(newState);
+      },
+      onStatus: function (statusObj) {
+        updateHaStatusUi(statusObj);
+        refreshEntityDatalist();
+      }
+    });
+
+    var editor = new F2T.Editor2D(el.canvas2d, {
+      onChange: function (proj) {
+        state.dirty = true;
+        state.project = proj;
+        renderer.setProject(proj);
+        ha.setProject(proj);
+        updateHud();
+        renderQuickLists();
+        renderInspector();
+      },
+      onSelect: function (sel) {
+        state.selected = sel;
+        renderer.setSelectedRoom(sel && sel.type === 'room' ? sel.id : null);
+        renderInspector();
+        renderQuickLists();
+      },
+      onPersonDrag: function (x, y) {
+        if (typeof ha.setPersonPosition === 'function') {
+          ha.setPersonPosition(state.project, x, y);
+        }
+        updateHud();
+      },
+      onToolChange: function (tool) {
+        document.querySelectorAll('.tool-btn[data-tool]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tool === tool);
+        });
+        el.statusPill2d.innerHTML = TOOL_HINTS[tool] || TOOL_HINTS.select;
+      },
+      onCalibrate: function (currentMeters, applyFn, cancelFn) {
+        state.pendingCalibApply = applyFn;
+        state.pendingCalibCancel = cancelFn;
+        el.calibMetersInput.value = Math.max(0.5, Math.round(currentMeters * 10) / 10).toFixed(1);
+        el.calibModal.classList.add('open');
+        setTimeout(function () { el.calibMetersInput.focus(); el.calibMetersInput.select(); }, 40);
+      },
+      onUndoState: function (canUndo) {
+        el.undoBtn.disabled = !canUndo;
+      }
+    });
+
+    // Click on 3D Room -> Toggle its light & select it
+    if (typeof renderer.onRoomClick === 'function') {
+      renderer.onRoomClick(function (clicked) {
+        var roomId = typeof clicked === 'string' ? clicked : (clicked && clicked.id);
+        if (!roomId || !state.project) return;
+        ha.toggleRoomLight(state.project, roomId);
+        state.selected = { type: 'room', id: roomId };
+        editor.setSelected(state.selected);
+        renderer.setSelectedRoom(roomId);
+        renderInspector();
+        renderQuickLists();
+      });
+    }
+
+    function loadProject(proj, opts) {
+      opts = opts || {};
+      state.project = cloneProject(proj);
+      state.dirty = false;
+      state.selected = null;
+      editor.setProject(state.project, { resetHistory: opts.resetHistory !== false, fit: true });
+      renderer.setProject(state.project);
+      renderer.setSelectedRoom(null);
+      ha.setProject(state.project);
+      if (state.haMode === 'demo' && typeof ha.setDemoMode === 'function') {
+        ha.setDemoMode();
+      }
+      var st = ha.getState ? ha.getState() : null;
+      if (st) {
+        state.liveState = st;
+        renderer.setState(st);
+        editor.setState(st);
+      }
+      // Position person inside first room centroid if state didn't provide one
+      if ((!st || !st.person) && state.project.rooms && state.project.rooms.length) {
+        var r0 = state.project.rooms[0];
+        if (r0.poly && r0.poly.length) {
+          var sx = 0, sy = 0;
+          r0.poly.forEach(function (pt) { sx += pt[0]; sy += pt[1]; });
+          var cx = sx / r0.poly.length, cy = sy / r0.poly.length;
+          editor.setPersonPosition(cx, cy);
+          if (typeof ha.setPersonPosition === 'function') {
+            ha.setPersonPosition(state.project, cx, cy);
+          }
+        }
+      }
+      updateFloorFilterVisibility(true);
+      updateHud();
+      renderQuickLists();
+      renderInspector();
+    }
+
+    function setFloorFilter(mode) {
+      state.floorFilter = mode;
+      document.querySelectorAll('[data-floor]').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.floor === mode);
+      });
+      if (typeof renderer.setFloorFilter === 'function') {
+        renderer.setFloorFilter(mode);
+      }
+    }
+
+    function updateFloorFilterVisibility(resetToAll) {
+      var rooms = (state.project && state.project.rooms) || [];
+      var hasGround = rooms.some(function (r) { return (Number(r.floor_z) || 0) < 1.5; });
+      var hasUpper = rooms.some(function (r) { return (Number(r.floor_z) || 0) >= 1.5; });
+      var multi = hasGround && hasUpper;
+      el.floorFilterGroup.hidden = !multi;
+      el.floorFilterSep.hidden = !multi;
+      if (resetToAll || !multi) {
+        setFloorFilter('all');
+      }
+    }
+
+    function updateHud() {
+      var p = state.project;
+      if (!p) return;
+      var rooms = p.rooms || [];
+      var totalArea = 0;
+      rooms.forEach(function (r) { totalArea += computeArea(r.poly); });
+      var metrics = (typeof renderer.getMetrics === 'function') ? (renderer.getMetrics() || {}) : {};
+      var lightsOn = countLightsOn(p, state.liveState, metrics);
+      var activeRadars = (typeof metrics.activeRadars === 'number')
+        ? metrics.activeRadars
+        : computeActiveRadars(p, state.liveState, editor.person);
+
+      el.hudRooms.textContent = String(rooms.length);
+      el.hudArea.textContent = totalArea.toFixed(1);
+      el.hudLights.textContent = String(lightsOn);
+      el.hudRadars.textContent = String(activeRadars);
+      el.hudRadarChip.classList.toggle('radar-alert', activeRadars > 0);
+    }
+
+    function updateSimButtons(st) {
+      if (!st) return;
+      var doorOpen = !!(st.doorOpen || st.frontDoorOpen || (st.doors && st.doors.front));
+      var musicOn = !!(st.musicOn || st.studioMusic || (st.media && st.media.playing));
+      if (st.entities) {
+        Object.keys(st.entities).forEach(function (k) {
+          var ent = st.entities[k];
+          if (!ent) return;
+          if (k.indexOf('door') !== -1 && (ent.state === 'on' || ent.state === 'open')) doorOpen = true;
+          if (k.indexOf('media_player.') === 0 && ent.state === 'playing') musicOn = true;
+        });
+      }
+      el.doorToggleBtn.classList.toggle('active-amber', doorOpen);
+      el.doorToggleBtn.textContent = doorOpen ? 'Front Door: Open' : 'Front Door';
+      el.musicToggleBtn.classList.toggle('active-violet', musicOn);
+      el.musicToggleBtn.textContent = musicOn ? 'Studio Music: On' : 'Studio Music';
+    }
+
+    function updateHaStatusUi(statusObj) {
+      var mode = state.haMode;
+      var connected = false;
+      var isErr = false;
+      var msg = 'Interactive Demo Active';
+      var sub = 'Simulated lights, thermal drift, acoustics & live mmWave radar.';
+
+      if (typeof statusObj === 'string') {
+        msg = statusObj;
+        connected = /connect/i.test(statusObj) && !/dis|err|fail/i.test(statusObj);
+        isErr = /err|fail/i.test(statusObj);
+      } else if (statusObj && typeof statusObj === 'object') {
+        if (statusObj.mode) mode = statusObj.mode;
+        connected = !!statusObj.connected;
+        isErr = !!(statusObj.error || statusObj.state === 'error' || statusObj.level === 'error');
+        if (mode === 'ha') {
+          msg = statusObj.message || (connected ? 'Connected to Home Assistant' : 'Disconnected');
+          sub = statusObj.detail || (connected
+            ? (el.haAllowControl.checked ? 'Live WebSocket sync • Control enabled' : 'Live WebSocket sync • Strictly Read-Only')
+            : 'Enter your LAN HA WebSocket URL and token below.');
+        } else if (isErr) {
+          msg = statusObj.message || 'Connection failed';
+          sub = 'Still showing the demo. Check the address and token, then connect again.';
+        } else {
+          msg = 'Interactive Demo Active';
+          sub = 'Simulated lights, thermal drift, acoustics & live mmWave radar.';
+        }
+      }
+
+      var haLive = mode === 'ha' && connected;
+      state.haConnected = haLive;
+      el.haStatusCard.classList.toggle('connected', haLive);
+      el.haStatusCard.classList.toggle('error', isErr);
+      el.haStatusTitle.textContent = msg;
+      el.haStatusSub.textContent = sub;
+
+      var dotClass = haLive ? 'hud-dot' : (isErr ? 'hud-dot alert' : (mode === 'ha' ? 'hud-dot warn' : 'hud-dot'));
+      el.haStatusDot.className = dotClass;
+      el.haTabDot.className = dotClass;
+      el.hudModeDot.className = dotClass;
+      el.hudModeText.textContent = haLive ? 'HA Live' : (mode === 'ha' ? 'HA Offline' : 'Demo');
+      el.haDisconnectBtn.disabled = mode !== 'ha';
+    }
+
+    function refreshEntityDatalist() {
+      if (typeof ha.getDiscoveredEntities !== 'function') return;
+      var raw = ha.getDiscoveredEntities() || [];
+      // getDiscoveredEntities() groups the ids: { lights: [...], climates: [...], ... }
+      var list = Array.isArray(raw) ? raw : Object.keys(raw).reduce(function (all, k) { return all.concat(raw[k] || []); }, []);
+      el.haEntityBadge.textContent = list.length + ' entities';
+      el.haEntitiesList.innerHTML = '';
+      list.slice(0, 5000).forEach(function (item) {
+        var id = typeof item === 'string' ? item : (item.entity_id || item.id);
+        if (!id) return;
+        var opt = document.createElement('option');
+        opt.value = id;
+        if (item.friendly_name) opt.label = item.friendly_name;
+        el.haEntitiesList.appendChild(opt);
+      });
+    }
+
+    // Inspector Rendering
+    function renderQuickLists() {
+      var p = state.project;
+      if (!p) return;
+      var rooms = p.rooms || [];
+      var devs = p.devices || [];
+      var props = p.props || [];
+      el.roomListCount.textContent = String(rooms.length);
+      el.deviceListCount.textContent = String(devs.length + props.length);
+
+      el.roomQuickList.innerHTML = rooms.map(function (r) {
+        var sel = state.selected && state.selected.type === 'room' && state.selected.id === r.id;
+        var area = computeArea(r.poly).toFixed(1);
+        var zTag = Number(r.floor_z) ? (' • z=' + Number(r.floor_z).toFixed(1) + 'm') : '';
+        return '<button class="item-row' + (sel ? ' selected' : '') + '" data-pick-type="room" data-pick-id="' + escapeHtml(r.id) + '">' +
+          '<span style="display:flex;align-items:center;gap:7px;min-width:0;"><span class="item-dot" style="background:' + escapeHtml(r.color || '#38bdf8') + '"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(r.name) + '</span></span>' +
+          '<span class="item-meta">' + area + ' m²' + zTag + '</span></button>';
+      }).join('');
+
+      var devRows = devs.map(function (d) {
+        var sel = state.selected && state.selected.type === 'device' && state.selected.id === d.id;
+        return '<button class="item-row' + (sel ? ' selected' : '') + '" data-pick-type="device" data-pick-id="' + escapeHtml(d.id) + '">' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(d.label || d.kind) + '</span>' +
+          '<span class="item-meta">' + escapeHtml(d.kind) + '</span></button>';
+      });
+      var propRows = props.map(function (pr) {
+        var sel = state.selected && state.selected.type === 'prop' && state.selected.id === pr.id;
+        return '<button class="item-row' + (sel ? ' selected' : '') + '" data-pick-type="prop" data-pick-id="' + escapeHtml(pr.id) + '">' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(pr.label || pr.kind) + '</span>' +
+          '<span class="item-meta">' + escapeHtml(pr.kind) + '</span></button>';
+      });
+      el.deviceQuickList.innerHTML = devRows.concat(propRows).join('') || '<div style="font-size:11.5px;color:var(--text-muted);padding:4px;">No devices or props yet.</div>';
+    }
+
+    function syncProjectAfterInspectorEdit() {
+      state.dirty = true;
+      editor.render();
+      renderer.setProject(state.project);
+      ha.setProject(state.project);
+      updateFloorFilterVisibility(false);
+      updateHud();
+      renderQuickLists();
+    }
+
+    function deleteSelected() {
+      if (!state.selected || !state.project) return;
+      editor.pushUndo();
+      var t = state.selected.type;
+      var id = state.selected.id;
+      if (t === 'room') {
+        state.project.rooms = (state.project.rooms || []).filter(function (r) { return r.id !== id; });
+        state.project.acoustics = (state.project.acoustics || []).filter(function (a) { return a.from !== id && a.to !== id; });
+      } else if (t === 'device') {
+        state.project.devices = (state.project.devices || []).filter(function (d) { return d.id !== id; });
+      } else if (t === 'prop') {
+        state.project.props = (state.project.props || []).filter(function (p) { return p.id !== id; });
+      }
+      state.selected = null;
+      editor.setSelected(null);
+      renderer.setSelectedRoom(null);
+      syncProjectAfterInspectorEdit();
+      renderInspector();
+      showToast('Deleted selected ' + t);
+    }
+
+    function renderInspector() {
+      var box = el.inspectorEditor;
+      if (!state.selected || !state.project) {
+        box.innerHTML = '<div class="section-card">' +
+          '<div class="section-title"><span>Selection Inspector</span></div>' +
+          '<div style="font-size:12px;color:var(--text-secondary);">Click any room, mmWave radar, speaker, or furniture item in the 2D studio or pick from the list below to edit elevation (split-level!), walls, colors, and HA entities.</div>' +
+          '</div>';
+        return;
+      }
+
+      if (state.selected.type === 'room') {
+        var room = (state.project.rooms || []).find(function (r) { return r.id === state.selected.id; });
+        if (!room) { state.selected = null; renderInspector(); return; }
+        room.entities = room.entities || { light: '', climate: '', temp: '' };
+        var area = computeArea(room.poly).toFixed(1);
+        var swatchesHtml = SWATCHES.map(function (c) {
+          return '<button type="button" class="swatch' + ((room.color || '').toLowerCase() === c ? ' active' : '') + '" data-room-color="' + c + '" style="background:' + c + ';" title="' + c + '"></button>';
+        }).join('');
+
+        box.innerHTML = '<div class="section-card">' +
+          '<div class="section-title"><span>Room Properties</span><span class="badge badge-info">' + area + ' m²</span></div>' +
+          '<div class="field-row">' +
+            '<div class="field"><label>Name</label><input id="insRoomName" class="input" type="text" value="' + escapeHtml(room.name) + '"></div>' +
+            '<div class="field"><label>Kind</label><select id="insRoomKind" class="select">' +
+              ['living', 'dining', 'bedroom', 'kitchen', 'bath', 'hall', 'hallway', 'office', 'balcony', 'garage', 'studio', 'other'].concat(room.kind).filter(function (k, i, a) { return a.indexOf(k) === i; }).map(function (k) {
+                return '<option value="' + escapeHtml(k) + '"' + (room.kind === k ? ' selected' : '') + '>' + escapeHtml(k) + '</option>';
+              }).join('') +
+            '</select></div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label><span>Floor Elevation (Split-Level)</span><span id="insFloorZRead" class="mono">' + Number(room.floor_z || 0).toFixed(2) + ' m</span></label>' +
+            '<div class="range-row">' +
+              '<input id="insFloorZRange" type="range" min="-1.5" max="4.5" step="0.15" value="' + Number(room.floor_z || 0) + '">' +
+              '<input id="insFloorZNum" class="input" type="number" step="0.1" min="-3" max="10" value="' + Number(room.floor_z || 0) + '">' +
+            '</div>' +
+          '</div>' +
+          '<div class="field">' +
+            '<label><span>Wall Height</span><span id="insWallHRead" class="mono">' + Number(room.wall_h || 2.7).toFixed(2) + ' m</span></label>' +
+            '<div class="range-row">' +
+              '<input id="insWallHRange" type="range" min="1.2" max="4.5" step="0.1" value="' + Number(room.wall_h || 2.7) + '">' +
+              '<input id="insWallHNum" class="input" type="number" step="0.1" min="0.5" max="8" value="' + Number(room.wall_h || 2.7) + '">' +
+            '</div>' +
+          '</div>' +
+          '<div class="field"><label>Architectural Accent</label><div class="swatch-row">' + swatchesHtml + '</div></div>' +
+          '<div class="section-title" style="margin-top:4px;"><span>Home Assistant Entity Bindings</span></div>' +
+          '<div class="field"><label>Light Entity</label><input id="insEntLight" class="input" list="haEntitiesList" placeholder="light.living_room" value="' + escapeHtml(room.entities.light || '') + '"></div>' +
+          '<div class="field"><label>Climate Entity</label><input id="insEntClimate" class="input" list="haEntitiesList" placeholder="climate.living_room" value="' + escapeHtml(room.entities.climate || '') + '"></div>' +
+          '<div class="field"><label>Temperature Sensor</label><input id="insEntTemp" class="input" list="haEntitiesList" placeholder="sensor.living_temp" value="' + escapeHtml(room.entities.temp || '') + '"></div>' +
+          '<div class="btn-row" style="margin-top:4px;">' +
+            '<button id="insToggleLightBtn" class="btn" style="flex:1;">Toggle Light</button>' +
+            '<button id="insDeleteBtn" class="btn btn-danger">Delete</button>' +
+          '</div>' +
+        '</div>';
+
+        document.getElementById('insRoomName').addEventListener('input', function (e) { room.name = e.target.value; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insRoomKind').addEventListener('change', function (e) { room.kind = e.target.value; syncProjectAfterInspectorEdit(); });
+        var fzr = document.getElementById('insFloorZRange');
+        var fzn = document.getElementById('insFloorZNum');
+        var fzRead = document.getElementById('insFloorZRead');
+        function setFloorZ(v) {
+          var num = Number(v);
+          if (isNaN(num)) return;
+          room.floor_z = num;
+          fzr.value = String(num);
+          fzn.value = String(num);
+          fzRead.textContent = num.toFixed(2) + ' m';
+          syncProjectAfterInspectorEdit();
+        }
+        fzr.addEventListener('input', function (e) { setFloorZ(e.target.value); });
+        fzn.addEventListener('input', function (e) { setFloorZ(e.target.value); });
+
+        var whr = document.getElementById('insWallHRange');
+        var whn = document.getElementById('insWallHNum');
+        var whRead = document.getElementById('insWallHRead');
+        function setWallH(v) {
+          var num = Math.max(0.5, Number(v) || 2.7);
+          room.wall_h = num;
+          whr.value = String(num);
+          whn.value = String(num);
+          whRead.textContent = num.toFixed(2) + ' m';
+          syncProjectAfterInspectorEdit();
+        }
+        whr.addEventListener('input', function (e) { setWallH(e.target.value); });
+        whn.addEventListener('input', function (e) { setWallH(e.target.value); });
+
+        box.querySelectorAll('[data-room-color]').forEach(function (sw) {
+          sw.addEventListener('click', function () {
+            room.color = sw.dataset.roomColor;
+            syncProjectAfterInspectorEdit();
+            renderInspector();
+          });
+        });
+
+        document.getElementById('insEntLight').addEventListener('input', function (e) { room.entities.light = e.target.value.trim(); syncProjectAfterInspectorEdit(); });
+        document.getElementById('insEntClimate').addEventListener('input', function (e) { room.entities.climate = e.target.value.trim(); syncProjectAfterInspectorEdit(); });
+        document.getElementById('insEntTemp').addEventListener('input', function (e) { room.entities.temp = e.target.value.trim(); syncProjectAfterInspectorEdit(); });
+        document.getElementById('insToggleLightBtn').addEventListener('click', function () { ha.toggleRoomLight(state.project, room.id); });
+        document.getElementById('insDeleteBtn').addEventListener('click', deleteSelected);
+        return;
+      }
+
+      if (state.selected.type === 'device') {
+        var dev = (state.project.devices || []).find(function (d) { return d.id === state.selected.id; });
+        if (!dev) { state.selected = null; renderInspector(); return; }
+        var isRadar = dev.kind === 'radar';
+
+        box.innerHTML = '<div class="section-card">' +
+          '<div class="section-title"><span>Device Properties</span><span class="badge badge-info">' + escapeHtml(dev.kind) + '</span></div>' +
+          '<div class="field-row">' +
+            '<div class="field"><label>Label</label><input id="insDevLabel" class="input" type="text" value="' + escapeHtml(dev.label || '') + '"></div>' +
+            '<div class="field"><label>Kind</label><select id="insDevKind" class="select">' +
+              ['radar', 'speaker', 'light', 'thermostat', 'sensor', 'washer'].map(function (k) {
+                return '<option value="' + k + '"' + (dev.kind === k ? ' selected' : '') + '>' + k + '</option>';
+              }).join('') +
+            '</select></div>' +
+          '</div>' +
+          '<div class="field-row-3">' +
+            '<div class="field"><label>X (m)</label><input id="insDevX" class="input" type="number" step="0.1" value="' + Number(dev.x || 0) + '"></div>' +
+            '<div class="field"><label>Y (m)</label><input id="insDevY" class="input" type="number" step="0.1" value="' + Number(dev.y || 0) + '"></div>' +
+            '<div class="field"><label>Z (m)</label><input id="insDevZ" class="input" type="number" step="0.1" value="' + Number(dev.z || 1.5) + '"></div>' +
+          '</div>' +
+          (isRadar ? (
+            '<div class="field">' +
+              '<label><span>Yaw Direction</span><span id="insYawRead" class="mono">' + Math.round(Number(dev.yaw_deg) || 0) + '°</span></label>' +
+              '<input id="insDevYaw" type="range" min="0" max="359" step="5" value="' + Math.round(Number(dev.yaw_deg) || 0) + '">' +
+            '</div>' +
+            '<div class="field-row">' +
+              '<div class="field"><label>Range (m)</label><input id="insDevRange" class="input" type="number" step="0.2" min="1" max="12" value="' + Number(dev.range_m || 4.8) + '"></div>' +
+              '<div class="field"><label>FOV (°)</label><input id="insDevFov" class="input" type="number" step="5" min="20" max="360" value="' + Number(dev.fov_deg || 110) + '"></div>' +
+            '</div>'
+          ) : '') +
+          '<div class="field"><label>HA Entity ID</label><input id="insDevEnt" class="input" list="haEntitiesList" placeholder="binary_sensor.hall_radar" value="' + escapeHtml(dev.entity || '') + '"></div>' +
+          '<button id="insDeleteBtn" class="btn btn-danger">Delete Device</button>' +
+        '</div>';
+
+        document.getElementById('insDevLabel').addEventListener('input', function (e) { dev.label = e.target.value; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insDevKind').addEventListener('change', function (e) { dev.kind = e.target.value; syncProjectAfterInspectorEdit(); renderInspector(); });
+        document.getElementById('insDevX').addEventListener('input', function (e) { dev.x = Number(e.target.value) || 0; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insDevY').addEventListener('input', function (e) { dev.y = Number(e.target.value) || 0; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insDevZ').addEventListener('input', function (e) { dev.z = Number(e.target.value) || 0; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insDevEnt').addEventListener('input', function (e) { dev.entity = e.target.value.trim(); syncProjectAfterInspectorEdit(); });
+        if (isRadar) {
+          document.getElementById('insDevYaw').addEventListener('input', function (e) {
+            dev.yaw_deg = Number(e.target.value) || 0;
+            document.getElementById('insYawRead').textContent = dev.yaw_deg + '°';
+            syncProjectAfterInspectorEdit();
+          });
+          document.getElementById('insDevRange').addEventListener('input', function (e) { dev.range_m = Math.max(0.5, Number(e.target.value) || 4.5); syncProjectAfterInspectorEdit(); });
+          document.getElementById('insDevFov').addEventListener('input', function (e) { dev.fov_deg = Math.max(15, Math.min(360, Number(e.target.value) || 110)); syncProjectAfterInspectorEdit(); });
+        }
+        document.getElementById('insDeleteBtn').addEventListener('click', deleteSelected);
+        return;
+      }
+
+      if (state.selected.type === 'prop') {
+        var prop = (state.project.props || []).find(function (p) { return p.id === state.selected.id; });
+        if (!prop) { state.selected = null; renderInspector(); return; }
+
+        box.innerHTML = '<div class="section-card">' +
+          '<div class="section-title"><span>Prop Properties</span><span class="badge badge-info">' + escapeHtml(prop.kind) + '</span></div>' +
+          '<div class="field-row">' +
+            '<div class="field"><label>Label</label><input id="insPropLabel" class="input" type="text" value="' + escapeHtml(prop.label || '') + '"></div>' +
+            '<div class="field"><label>Kind</label><select id="insPropKind" class="select">' +
+              ['furniture', 'stair', 'window', 'door'].map(function (k) {
+                return '<option value="' + k + '"' + (prop.kind === k ? ' selected' : '') + '>' + k + '</option>';
+              }).join('') +
+            '</select></div>' +
+          '</div>' +
+          '<div class="field-row-3">' +
+            '<div class="field"><label>Width (m)</label><input id="insPropW" class="input" type="number" step="0.1" min="0.2" value="' + Number(prop.w || 1.2) + '"></div>' +
+            '<div class="field"><label>Depth (m)</label><input id="insPropD" class="input" type="number" step="0.1" min="0.2" value="' + Number(prop.d || 0.8) + '"></div>' +
+            '<div class="field"><label>Height (m)</label><input id="insPropH" class="input" type="number" step="0.1" min="0.2" value="' + Number(prop.h || 0.8) + '"></div>' +
+          '</div>' +
+          '<div class="field-row">' +
+            '<div class="field"><label>Elevation Z (m)</label><input id="insPropZ" class="input" type="number" step="0.1" value="' + Number(prop.z || 0) + '"></div>' +
+            '<div class="field"><label>Color</label><input id="insPropColor" class="input" type="color" value="' + escapeHtml(prop.color || '#475569') + '"></div>' +
+          '</div>' +
+          '<button id="insDeleteBtn" class="btn btn-danger">Delete Prop</button>' +
+        '</div>';
+
+        document.getElementById('insPropLabel').addEventListener('input', function (e) { prop.label = e.target.value; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insPropKind').addEventListener('change', function (e) { prop.kind = e.target.value; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insPropW').addEventListener('input', function (e) { prop.w = Math.max(0.2, Number(e.target.value) || 1); syncProjectAfterInspectorEdit(); });
+        document.getElementById('insPropD').addEventListener('input', function (e) { prop.d = Math.max(0.2, Number(e.target.value) || 0.8); syncProjectAfterInspectorEdit(); });
+        document.getElementById('insPropH').addEventListener('input', function (e) { prop.h = Math.max(0.2, Number(e.target.value) || 0.8); syncProjectAfterInspectorEdit(); });
+        document.getElementById('insPropZ').addEventListener('input', function (e) { prop.z = Number(e.target.value) || 0; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insPropColor').addEventListener('input', function (e) { prop.color = e.target.value; syncProjectAfterInspectorEdit(); });
+        document.getElementById('insDeleteBtn').addEventListener('click', deleteSelected);
+      }
+    }
+
+    // Event Wiring — Quick Lists
+    function handleQuickPick(e) {
+      var btn = e.target.closest('[data-pick-id]');
+      if (!btn) return;
+      state.selected = { type: btn.dataset.pickType, id: btn.dataset.pickId };
+      editor.setSelected(state.selected);
+      renderer.setSelectedRoom(state.selected.type === 'room' ? state.selected.id : null);
+      renderInspector();
+      renderQuickLists();
+    }
+    el.roomQuickList.addEventListener('click', handleQuickPick);
+    el.deviceQuickList.addEventListener('click', handleQuickPick);
+
+    // Preset selector
+    el.presetSelect.addEventListener('change', function () {
+      var idx = Number(el.presetSelect.value) || 0;
+      if (presets[idx]) {
+        loadProject(presets[idx], { resetHistory: true });
+        showToast('Loaded preset: ' + presets[idx].name);
+      }
+    });
+
+    // View Switcher
+    function setViewMode(mode) {
+      state.view = mode;
+      document.querySelectorAll('[data-view]').forEach(function (b) { b.classList.toggle('active', b.dataset.view === mode); });
+      el.stage.className = 'stage view-' + state.view;
+      requestAnimationFrame(function () {
+        editor.resize();
+        renderer.resize();
+      });
+    }
+    document.querySelectorAll('[data-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setViewMode(btn.dataset.view); });
+    });
+
+    // X-Ray Switcher
+    function setXRayMode(mode) {
+      state.xray = mode;
+      document.querySelectorAll('[data-xray]').forEach(function (b) { b.classList.toggle('active', b.dataset.xray === mode); });
+      renderer.setXRay(mode);
+      editor.setXRay(mode);
+    }
+    document.querySelectorAll('[data-xray]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setXRayMode(btn.dataset.xray); });
+    });
+
+    // Theme Toggle
+    el.themeToggle.addEventListener('click', function () {
+      state.theme = state.theme === 'dark' ? 'blueprint' : 'dark';
+      document.documentElement.dataset.theme = state.theme;
+      el.themeLabel.textContent = state.theme === 'dark' ? 'Dark' : 'Blueprint';
+      renderer.setTheme(state.theme);
+      editor.setTheme(state.theme);
+    });
+
+    // Drawer Toggle & Tabs
+    el.drawerToggle.addEventListener('click', function () {
+      el.drawer.classList.toggle('collapsed');
+      setTimeout(function () { editor.resize(); renderer.resize(); }, 220);
+    });
+    var drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    if (drawerCloseBtn) {
+      drawerCloseBtn.addEventListener('click', function () {
+        el.drawer.classList.add('collapsed');
+        setTimeout(function () { editor.resize(); renderer.resize(); }, 220);
+      });
+    }
+    document.querySelectorAll('.drawer-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.dataset.dtab;
+        document.querySelectorAll('.drawer-tab').forEach(function (t) { t.classList.toggle('active', t === tab); });
+        document.getElementById('paneInspector').classList.toggle('active', target === 'inspector');
+        document.getElementById('paneHa').classList.toggle('active', target === 'ha');
+      });
+    });
+
+    // 2D Toolbar
+    document.querySelectorAll('.tool-btn[data-tool]').forEach(function (btn) {
+      btn.addEventListener('click', function () { editor.setTool(btn.dataset.tool); });
+    });
+    el.undoBtn.addEventListener('click', function () { editor.undo(); });
+    el.zoomInBtn.addEventListener('click', function () { editor.zoomIn(); });
+    el.zoomOutBtn.addEventListener('click', function () { editor.zoomOut(); });
+    el.fit2dBtn.addEventListener('click', function () { editor.fitToProject(); });
+
+    // Underlay Upload
+    el.uploadImgBtn.addEventListener('click', function () { el.floorplanFileInput.click(); });
+    el.floorplanFileInput.addEventListener('change', function (e) {
+      loadUnderlayFile(e.target.files && e.target.files[0]);
+      e.target.value = '';
+    });
+    function loadUnderlayFile(file) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        editor.setUnderlay(ev.target.result);
+        el.underlayBar.classList.add('visible');
+        showToast('Floorplan image loaded — use Calibrate for exact meters');
+      };
+      reader.readAsDataURL(file);
+    }
+    el.underlayOpacity.addEventListener('input', function () { editor.setUnderlayOpacity(el.underlayOpacity.value); });
+    el.clearUnderlayBtn.addEventListener('click', function () {
+      editor.clearUnderlay();
+      el.underlayBar.classList.remove('visible');
+    });
+
+    // 3D Dock Controls
+    document.querySelectorAll('[data-cam]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('[data-cam]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        renderer.setCameraPreset(btn.dataset.cam);
+      });
+    });
+    el.autoOrbitBtn.addEventListener('click', function () {
+      state.autoOrbit = !state.autoOrbit;
+      el.autoOrbitBtn.classList.toggle('active', state.autoOrbit);
+      renderer.setAutoOrbit(state.autoOrbit);
+    });
+    document.querySelectorAll('[data-floor]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setFloorFilter(btn.dataset.floor);
+      });
+    });
+    el.snapshotPngBtn.addEventListener('click', function () {
+      var dataUrl = typeof renderer.captureSnapshotDataURL === 'function'
+        ? renderer.captureSnapshotDataURL(2)
+        : el.canvas3d.toDataURL('image/png');
+      var rawSlug = (state.project && (state.project.id || state.project.name)) || 'twin';
+      var slug = String(rawSlug).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'twin';
+      var fname = 'floorplan2twin-' + slug + '.png';
+      var a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fname;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Saved 2x Retina PNG: ' + fname);
+    });
+    el.tempOffsetSlider.addEventListener('input', function () {
+      var v = Number(el.tempOffsetSlider.value) || 0;
+      el.tempOffsetVal.textContent = (v >= 0 ? '+' : '') + v.toFixed(1) + '°C';
+      if (typeof ha.setAmbientTempOffset === 'function') ha.setAmbientTempOffset(v);
+    });
+    el.doorToggleBtn.addEventListener('click', function () {
+      if (typeof ha.toggleDoor === 'function') ha.toggleDoor();
+    });
+    el.musicToggleBtn.addEventListener('click', function () {
+      if (typeof ha.toggleMusic === 'function') ha.toggleMusic();
+    });
+
+    // Home Assistant Drawer Wiring
+    try {
+      el.haUrlInput.value = localStorage.getItem('f2t_ha_url') || 'ws://homeassistant.local:8123';
+      el.haTokenInput.value = localStorage.getItem('f2t_ha_token') || '';
+    } catch (e) {}
+
+    el.modeDemoBtn.addEventListener('click', function () {
+      state.haMode = 'demo';
+      el.modeDemoBtn.classList.add('active');
+      el.modeLiveBtn.classList.remove('active');
+      ha.disconnectHA();
+      if (typeof ha.setDemoMode === 'function') ha.setDemoMode();
+      updateHaStatusUi({ mode: 'demo', connected: false, message: 'Interactive Demo Active' });
+    });
+
+    el.haAllowControl.addEventListener('change', function () {
+      if (typeof ha.setAllowControl === 'function') {
+        ha.setAllowControl(!!el.haAllowControl.checked);
+      }
+    });
+
+    el.modeLiveBtn.addEventListener('click', function () {
+      state.haMode = 'ha';
+      el.modeLiveBtn.classList.add('active');
+      el.modeDemoBtn.classList.remove('active');
+      updateHaStatusUi({ mode: 'ha', connected: state.haConnected, message: state.haConnected ? 'Connected to Home Assistant' : 'Ready to connect to LAN HA' });
+    });
+
+    el.haConnectBtn.addEventListener('click', function () {
+      var url = el.haUrlInput.value.trim();
+      var token = el.haTokenInput.value.trim();
+      if (!url || !token) {
+        showToast('Enter both HA URL and Long-Lived Access Token');
+        return;
+      }
+      state.haMode = 'ha';
+      el.modeLiveBtn.classList.add('active');
+      el.modeDemoBtn.classList.remove('active');
+      try {
+        localStorage.setItem('f2t_ha_url', url);
+        localStorage.setItem('f2t_ha_token', token);
+      } catch (e) {}
+      ha.connectHA(url, token, !!el.haAllowControl.checked);
+    });
+
+    el.haDisconnectBtn.addEventListener('click', function () {
+      ha.disconnectHA();
+      updateHaStatusUi({ mode: 'ha', connected: false, message: 'Disconnected from HA' });
+    });
+
+    el.clearHaTokenBtn.addEventListener('click', function () {
+      el.haTokenInput.value = '';
+      try { localStorage.removeItem('f2t_ha_token'); } catch (e) {}
+      ha.clearSavedConfig(); // the connector keeps its own copy of the token
+      showToast('Cleared saved HA token from localStorage');
+    });
+
+    // Export Modal Wiring
+    function refreshExportPreview() {
+      if (!state.project || !F2T.Exporter) return;
+      var res = F2T.Exporter.buildStandaloneHtml(state.project, {
+        theme: el.exportDefaultTheme.value,
+        xray: state.xray
+      });
+      state.lastExportHtml = res.html;
+      el.exportKbVal.textContent = res.kb + ' KB';
+      el.exportGeomVal.textContent = (state.project.rooms || []).length + ' rooms • ' + (state.project.devices || []).length + ' dev';
+      var fname = el.exportFilename.value.trim() || 'my-twin.html';
+      el.downloadHtmlBtn.textContent = 'Download ' + fname;
+
+      var yamlObj = F2T.Exporter.buildLovelaceYaml(el.yamlFilename.value.trim() || fname, state.project);
+      el.yamlCardPreview.textContent = yamlObj.cardYaml;
+      el.yamlPanelPreview.textContent = yamlObj.panelYaml;
+    }
+
+    el.openExportBtn.addEventListener('click', function () {
+      el.exportDefaultTheme.value = state.theme;
+      el.exportModal.classList.add('open');
+      if (F2T.Exporter && F2T.Exporter.preloadSources) {
+        F2T.Exporter.preloadSources().then(refreshExportPreview);
+      } else {
+        refreshExportPreview();
+      }
+    });
+    el.closeExportBtn.addEventListener('click', function () { el.exportModal.classList.remove('open'); });
+    el.exportModal.addEventListener('click', function (e) { if (e.target === el.exportModal) el.exportModal.classList.remove('open'); });
+
+    document.querySelectorAll('.modal-tab[data-etab]').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var t = tab.dataset.etab;
+        document.querySelectorAll('.modal-tab[data-etab]').forEach(function (x) { x.classList.toggle('active', x === tab); });
+        document.getElementById('etabHtml').classList.toggle('active', t === 'html');
+        document.getElementById('etabYaml').classList.toggle('active', t === 'yaml');
+        document.getElementById('etabJson').classList.toggle('active', t === 'json');
+      });
+    });
+
+    el.exportFilename.addEventListener('input', function () {
+      el.yamlFilename.value = el.exportFilename.value;
+      refreshExportPreview();
+    });
+    el.yamlFilename.addEventListener('input', refreshExportPreview);
+    el.exportDefaultTheme.addEventListener('change', refreshExportPreview);
+
+    el.downloadHtmlBtn.addEventListener('click', function () {
+      refreshExportPreview();
+      var fname = (el.exportFilename.value.trim() || 'my-twin.html').replace(/[^a-zA-Z0-9._-]/g, '');
+      if (!fname.endsWith('.html')) fname += '.html';
+      F2T.Exporter.downloadText(fname, state.lastExportHtml, 'text/html;charset=utf-8');
+      showToast('Downloaded ' + fname + ' (' + el.exportKbVal.textContent + ')');
+    });
+    el.copyHtmlBtn.addEventListener('click', function () {
+      refreshExportPreview();
+      copyText(state.lastExportHtml, 'Standalone Dashboard HTML');
+    });
+    el.copyCardYamlBtn.addEventListener('click', function () { copyText(el.yamlCardPreview.textContent, 'Lovelace Card YAML'); });
+    el.copyPanelYamlBtn.addEventListener('click', function () { copyText(el.yamlPanelPreview.textContent, 'Sidebar Panel YAML'); });
+
+    el.downloadJsonBtn.addEventListener('click', function () {
+      var slug = (state.project.name || 'floorplan').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home';
+      var json = F2T.Exporter.exportProjectJson(state.project);
+      F2T.Exporter.downloadText(slug + '.f2t.json', json, 'application/json;charset=utf-8');
+      state.dirty = false;
+      showToast('Exported ' + slug + '.f2t.json');
+    });
+    el.copyJsonBtn.addEventListener('click', function () {
+      copyText(F2T.Exporter.exportProjectJson(state.project), 'Project Blueprint JSON');
+    });
+
+    function importBlueprintFile(file) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          var proj = F2T.Exporter.parseProjectJson(ev.target.result);
+          loadProject(proj, { resetHistory: true });
+          el.exportModal.classList.remove('open');
+          showToast('Imported blueprint: ' + proj.name);
+        } catch (err) {
+          showToast('Import failed: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    el.jsonDropzone.addEventListener('click', function () { el.blueprintFileInput.click(); });
+    el.jsonDropzone.addEventListener('dragover', function (e) { e.preventDefault(); el.jsonDropzone.classList.add('dragover'); });
+    el.jsonDropzone.addEventListener('dragleave', function () { el.jsonDropzone.classList.remove('dragover'); });
+    el.jsonDropzone.addEventListener('drop', function (e) {
+      e.preventDefault();
+      el.jsonDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) importBlueprintFile(e.dataTransfer.files[0]);
+    });
+    el.blueprintFileInput.addEventListener('change', function (e) {
+      if (e.target.files && e.target.files[0]) importBlueprintFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    // Files dropped anywhere. Without this the browser leaves the studio to show the file.
+    window.addEventListener('dragover', function (e) { e.preventDefault(); });
+    window.addEventListener('drop', function (e) {
+      if (e.defaultPrevented) return; // a dropzone already took it
+      e.preventDefault();
+      var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      if (/^image\//.test(file.type)) loadUnderlayFile(file);
+      else importBlueprintFile(file);
+    });
+
+    // Plans live only in this tab until they are downloaded
+    window.addEventListener('beforeunload', function (e) {
+      if (state.dirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    // Calibration Modal Wiring
+    function closeCalibModal(apply) {
+      el.calibModal.classList.remove('open');
+      if (apply && typeof state.pendingCalibApply === 'function') {
+        state.pendingCalibApply(Number(el.calibMetersInput.value));
+        showToast('Floorplan scale calibrated to ' + el.calibMetersInput.value + ' m');
+      } else if (!apply && typeof state.pendingCalibCancel === 'function') {
+        state.pendingCalibCancel();
+      }
+      state.pendingCalibApply = null;
+      state.pendingCalibCancel = null;
+    }
+    el.calibApplyBtn.addEventListener('click', function () { closeCalibModal(true); });
+    el.calibCancelBtn.addEventListener('click', function () { closeCalibModal(false); });
+    el.calibMetersInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') closeCalibModal(true);
+      if (e.key === 'Escape') closeCalibModal(false);
+    });
+
+    // Global Keyboard Shortcuts
+    window.addEventListener('keydown', function (e) {
+      var tag = e.target && e.target.tagName;
+      var inField = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !inField) {
+        e.preventDefault();
+        if (editor.undo()) showToast('Undo');
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (el.exportModal.classList.contains('open')) el.exportModal.classList.remove('open');
+        if (el.calibModal.classList.contains('open')) closeCalibModal(false);
+        return;
+      }
+      if (inField || e.ctrlKey || e.metaKey || e.altKey) return;
+
+      var k = e.key.toLowerCase();
+      if (k === 'v') editor.setTool('select');
+      else if (k === 'r') editor.setTool('room');
+      else if (k === 'm') editor.setTool('radar');
+      else if (k === 's') editor.setTool('speaker');
+      else if (k === 'f') editor.setTool('furniture');
+      else if (k === '1') setXRayMode('architecture');
+      else if (k === '2') setXRayMode('thermal');
+      else if (k === '3') setXRayMode('acoustic');
+      else if (k === '4') setXRayMode('fleet');
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && state.selected && editor.tool === 'select') {
+        e.preventDefault();
+        deleteSelected();
+      }
+    });
+
+    // Responsive Canvas Resize Observer
+    if (typeof ResizeObserver === 'function') {
+      var ro = new ResizeObserver(function () {
+        editor.resize();
+        renderer.resize();
+      });
+      ro.observe(el.stage);
+    }
+    window.addEventListener('resize', function () {
+      editor.resize();
+      renderer.resize();
+    });
+
+    // Boot Studio
+    if (F2T.Exporter && F2T.Exporter.preloadSources) {
+      F2T.Exporter.preloadSources();
+    }
+    if (window.innerWidth <= 1120) {
+      el.drawer.classList.add('collapsed');
+    }
+    if (window.innerWidth <= 820) {
+      setViewMode('3d');
+    }
+    loadProject(presets[0], { resetHistory: true });
+    renderer.resize();
+    renderer.start();
+  })();
+  </script>
+</body>
+</html>

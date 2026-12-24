@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floorplan2Twin by Butterbench — 2D Floorplan to 3D Smart Home Digital Twin for Home Assistant</title>
+  <meta name="description" content="Trace any 2D floorplan in meters, visualize live lights, thermal zones, acoustics, and mmWave radar in 3D, and export a single ~115 KB zero-CDN HTML dashboard for Home Assistant.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5e9'/%3E%3Cpath d='M16 5L27 11.2V20.8L16 27L5 20.8V11.2L16 5Z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M16 16.2L27 11.2M16 16.2L5 11.2M16 16.2V27' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #070b13;
+      --bg-elev: #0d1422;
+      --bg-card: #111a2b;
+      --bg-card-hover: #152138;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --border-acc: rgba(56, 189, 248, 0.45);
+      --text: #eef4ff;
+      --text-dim: #9aaac4;
+      --text-muted: #647592;
+      --cyan: #38bdf8;
+      --cyan-strong: #0ea5e9;
+      --cyan-soft: rgba(56, 189, 248, 0.13);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 600px at 50% -120px, rgba(56, 189, 248, 0.13), transparent 65%),
+        radial-gradient(800px 500px at 85% 22%, rgba(167, 139, 250, 0.08), transparent 60%),
+        linear-gradient(180deg, #070b13 0%, #090f1b 50%, #070b13 100%);
+      min-height: 100vh;
+    }
+
+    /* Architectural subtle grid backdrop */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 20%, #000 35%, transparent 100%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(7, 11, 19, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      color: var(--text-dim);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan-strong), var(--cyan));
+      border-color: transparent;
+      color: #031524;
+      box-shadow: 0 6px 24px rgba(56, 189, 248, 0.30);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0284c7, #56ccf8);
+      color: #031524;
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.42);
+    }
+
+    .btn-lg { height: 48px; padding: 0 24px; font-size: 15px; border-radius: 12px; }
+    .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .hero h1 {
+      margin: 0 auto 18px;
+      max-width: 840px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.09;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #eef4ff 15%, var(--cyan) 65%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      margin: 0 auto 30px;
+      max-width: 670px;
+      font-size: 17px;
+      color: var(--text-dim);
+      line-height: 1.58;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 44px;
+    }
+
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-strip span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      opacity: 0.7;
+    }
+
+    /* Interactive Screenshot Stage */
+    .showcase {
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(56, 189, 248, 0.08);
+      overflow: hidden;
+    }
+
+    .showcase-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(17, 26, 43, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .win-dots {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .win-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.25);
+      display: block;
+    }
+
+    .lens-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lens-tab {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .lens-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .lens-tab.active[data-shot="0"] { background: var(--cyan-soft); border-color: rgba(56, 189, 248, 0.45); color: var(--cyan); }
+    .lens-tab.active[data-shot="1"] { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
+    .lens-tab.active[data-shot="2"] { background: var(--violet-soft); border-color: rgba(167, 139, 250, 0.45); color: var(--violet); }
+
+    .showcase-stage {
+      position: relative;
+      background: #060911;
+    }
+
+    .showcase-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .showcase-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      font-size: 13px;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border);
+      background: rgba(13, 20, 34, 0.95);
+    }
+
+    .shot-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .thumb-card {
+      text-align: left;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .thumb-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .thumb-card.active { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35); }
+    .thumb-card img { display: block; width: 100%; height: auto; }
+    .thumb-meta { padding: 10px 12px; }
+    .thumb-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .thumb-desc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Sections */
+    section.block {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 15.5px;
+    }
+
+    /* 4-Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(17, 26, 43, 0.85), rgba(13, 20, 34, 0.9));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-acc);
+      transform: translateY(-2px);
+    }
+
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .feat-icon.cyan { background: var(--cyan-soft); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
+    .feat-icon.amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
+    .feat-icon.emerald { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16, 185, 129, 0.3); }
+    .feat-icon.violet { background: var(--violet-soft); color: var(--violet); border-color: rgba(167, 139, 250, 0.3); }
+
+    .feature-card h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    .feat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .feat-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(7, 11, 19, 0.7);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    /* Setup Block */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .step h4 { margin: 0 0 4px; font-size: 15px; }
+    .step p { margin: 0; font-size: 13.5px; color: var(--text-dim); }
+    .step code { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); }
+
+    .code-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: #060a12;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    pre.yaml {
+      margin: 0;
+      padding: 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.62;
+      color: #dbeafe;
+    }
+
+    .y-k { color: #38bdf8; }
+    .y-v { color: #a7f3d0; }
+    .y-c { color: #647592; }
+
+    /* Pricing Table */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      padding: 28px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .price-card.pro {
+      border-color: rgba(56, 189, 248, 0.5);
+      background: linear-gradient(165deg, rgba(18, 30, 52, 0.96), rgba(11, 18, 31, 0.98));
+      box-shadow: 0 18px 50px rgba(14, 165, 233, 0.14);
+    }
+
+    .price-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .price-badge.mit { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.32); }
+    .price-badge.early { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .price-amount {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .price-amount strong {
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .price-amount span {
+      font-size: 13.5px;
+      color: var(--text-dim);
+    }
+
+    .price-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-dim);
+    }
+
+    .price-list li {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .price-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    .price-card.pro .price-list li::before { color: var(--cyan); }
+
+    .price-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Comparison Matrix */
+    .compare-table-wrap {
+      margin-top: 24px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      background: var(--bg-elev);
+    }
+
+    table.compare {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    table.compare th, table.compare td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table.compare tr:last-child td { border-bottom: none; }
+    table.compare th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      background: var(--bg-card);
+    }
+    table.compare td:nth-child(2), table.compare td:nth-child(3),
+    table.compare th:nth-child(2), table.compare th:nth-child(3) {
+      text-align: center;
+      width: 190px;
+    }
+    .ok { color: var(--emerald); font-weight: 700; }
+    .pro-ok { color: var(--cyan); font-weight: 700; }
+    .dash { color: var(--text-muted); }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    details.faq {
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--cyan);
+      line-height: 1;
+    }
+    details.faq[open] summary::after { content: "−"; }
+    details.faq p {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--text-dim);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .features-grid, .setup-grid, .pricing-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+      .shot-thumbs { grid-template-columns: 1fr; }
+      .feature-card code, .feature-card h3 { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 480px) {
+      .brand-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+            <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z"/>
+            <path d="M12 12L21 7M12 12L3 7M12 12V22"/>
+          </svg>
+        </span>
+        <span>Floorplan2Twin</span>
+        <span class="brand-tag">by Butterbench</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#ha-setup">60s HA Setup</a>
+        <a href="#download">Core and Pro</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="index.html" class="btn btn-primary">
+        Open Live Studio
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Local-First Smart Home 3D Digital Twin Studio
+        </div>
+
+        <h1>Turn any 2D floorplan into a <span class="grad">live 3D Home Assistant twin</span></h1>
+
+        <p class="hero-sub">
+          Trace your apartment or multi-story home in real meters, visualize glowing lights, thermal zones, acoustic spill, and live mmWave radar cones smoothly — then export a single <strong>~115 KB, zero-CDN HTML file</strong> straight to <code>/config/www/</code>.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="index.html" class="btn btn-primary btn-lg">
+            Open Live Studio
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+          <a href="#ha-setup" class="btn btn-lg">60-Second HA Setup</a>
+        </div>
+
+        <div class="trust-strip">
+          <span>Zero External CDNs</span>
+          <span>Zero Cloud Accounts</span>
+          <span>Direct LAN HA WebSocket</span>
+          <span>Read-Only By Default</span>
+          <span>MIT Core Open Source</span>
+        </div>
+
+        <!-- Interactive Screenshot Showcase -->
+        <div class="showcase">
+          <div class="showcase-bar">
+            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="lens-tabs" role="tablist" aria-label="Studio Screenshot Views">
+              <button type="button" class="lens-tab active" data-shot="0" role="tab" aria-selected="true">Split 2D + 3D Studio</button>
+              <button type="button" class="lens-tab" data-shot="1" role="tab" aria-selected="false">Thermal X-Ray</button>
+              <button type="button" class="lens-tab" data-shot="2" role="tab" aria-selected="false">Acoustic Spill 3D</button>
+            </div>
+            <a href="index.html" class="btn btn-sm">Launch Interactive Demo →</a>
+          </div>
+
+          <div class="showcase-stage">
+            <img id="heroShotImg" src="screenshots/01-studio-dark-split.png" alt="Floorplan2Twin Split 2D and 3D Studio showing sunken split-level living room, active lights, and live mmWave radar detection">
+          </div>
+
+          <div class="showcase-caption">
+            <span id="heroShotCaption"><strong>Split 2D + 3D Studio:</strong> Drag room vertices or the green virtual person marker in 2D and watch 3D walls, lighting pools, and mmWave radar FOV respond instantaneously.</span>
+            <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted);">Pure HTML5 Canvas • 0 WebGL / Three.js bloat</span>
+          </div>
+        </div>
+
+        <div class="shot-thumbs" aria-label="Screenshot Gallery">
+          <button type="button" class="thumb-card active" data-shot="0">
+            <img src="screenshots/01-studio-dark-split.png" alt="Split 2D and 3D Architectural Dark Mode">
+            <div class="thumb-meta">
+              <div class="thumb-title">Architecture + Live mmWave</div>
+              <div class="thumb-desc">Split-level elevation, glowing room lights &amp; real-time radar FOV cone.</div>
+            </div>
+          </button>
+          <button type="button" class="thumb-card" data-shot="1">
+            <img src="screenshots/02-studio-thermal-split.png" alt="Thermal X-Ray Heatmap Mode">
+            <div class="thumb-meta">
+              <div class="thumb-title">Thermal X-Ray Lens</div>
+              <div class="thumb-desc">Room-by-room °C heatmap with active heating indicators &amp; ambient drift test.</div>
+            </div>
+          </button>
+          <button type="button" class="thumb-card" data-shot="2">
+            <img src="screenshots/03-studio-acoustic-3d.png" alt="Full 3D Acoustic Spill X-Ray">
+            <div class="thumb-meta">
+              <div class="thumb-title">Acoustic Spill &amp; Fleet 3D</div>
+              <div class="thumb-desc">Animated speaker rings, open-stair sound bleed arcs &amp; full-canvas orbit.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Feature Visual Grid -->
+    <section id="features" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Built For Local-First Smart Homes</div>
+          <h2>Four architectural tools in one zero-dependency studio</h2>
+          <p>No Blender learning curve, no 40 MB Three.js builds, and no cloud floorplan portals. Everything runs locally in your browser.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feat-icon cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+                <line x1="9" y1="3" x2="9" y2="18"/>
+                <line x1="15" y1="6" x2="15" y2="21"/>
+              </svg>
+            </div>
+            <h3>2D Tracer + Metric Scale</h3>
+            <p>Drop any local PNG/JPG floorplan underlay, click two points of known distance (like a 4.0 m wall), and trace polygon rooms in true meters. Supports split-level <code>floor_z</code>, multi-story floor filters (<code>All | Ground | Upper</code>), and 30-step undo.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">2-Click Calibration</span>
+              <span class="feat-pill">0.1m Grid Snap</span>
+              <span class="feat-pill">Split-Level + Multi-Story</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L21 7V17L12 22L3 17V7L12 2Z"/>
+                <path d="M12 12L21 7M12 12L3 7M12 12V22"/>
+              </svg>
+            </div>
+            <h3>Live 3D X-Ray Modes</h3>
+            <p>Inspect your home through 4 live lenses: <strong>Architecture</strong> (cutaway walls &amp; glowing light pools), <strong>Thermal</strong> (°C heatmaps &amp; active TRVs), <strong>Acoustic</strong> (speaker waves &amp; room spill arcs), and <strong>Fleet</strong> (mmWave LD2410/FP2 cones &amp; sensors). Export crisp 2× Retina PNG snapshots in one click.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">Smooth Pure Canvas</span>
+              <span class="feat-pill">4 X-Ray Lenses</span>
+              <span class="feat-pill">2× Retina PNG Snapshot</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon emerald" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h3>Direct Browser HA WebSocket</h3>
+            <p>Connect directly from your browser to <code>ws://homeassistant.local:8123/api/websocket</code> with zero middleman servers. Auto-discovers your entities for inspector autocomplete, stays <strong>Read-Only by default</strong>, and keeps your Long-Lived Access Token strictly in <code>localStorage</code>.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">Read-Only Default</span>
+              <span class="feat-pill">Opt-In Light Control</span>
+              <span class="feat-pill">LAN Only</span>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon violet" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <h3>~115 KB Single-File Zero-CDN Export</h3>
+            <p>Click Export to bake your rooms, furniture, devices, 3D isometric engine, all 4 X-Ray modes, and Home Assistant WebSocket runtime into one self-contained <code>my-twin.html</code> file — zero editor bloat, zero external fonts or scripts, instant load on wall tablets.</p>
+            <div class="feat-pills">
+              <span class="feat-pill">1 Self-Contained .html</span>
+              <span class="feat-pill">0 External Requests</span>
+              <span class="feat-pill">Works Offline</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 60-Second Home Assistant Lovelace Setup -->
+    <section id="ha-setup" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Zero HACS • Zero Add-Ons</div>
+          <h2>60-second Home Assistant Lovelace setup</h2>
+          <p>Drop your exported HTML file into <code>/config/www/</code> and embed it with 8 lines of standard Lovelace YAML.</p>
+        </div>
+
+        <div class="setup-grid">
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>Trace or customize a starter home</h4>
+                <p>Open the <a href="index.html" style="color:var(--cyan);text-decoration:underline;">Live Studio</a>, load your floorplan underlay (or pick a starter home), and bind your <code>light.*</code>, <code>climate.*</code>, and <code>binary_sensor.*</code> entities.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>Export your single-file dashboard</h4>
+                <p>Click <strong>Export → Download <code>my-twin.html</code></strong> and copy the ~115 KB file into your Home Assistant <code>/config/www/</code> directory.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>Paste 8 lines of Lovelace YAML</h4>
+                <p>Add an <code>iframe</code> card (or a full-screen sidebar dashboard), open your dashboard, click <strong>HA Live</strong>, and connect over your LAN WebSocket.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span>lovelace-card.yaml</span>
+              <button type="button" id="copyYamlBtn" class="btn btn-sm">Copy YAML</button>
+            </div>
+            <pre class="yaml" id="haYamlBlock"><span class="y-c"># 1. Copy my-twin.html into /config/www/my-twin.html</span>
+<span class="y-c"># 2. Add this card to any Home Assistant Lovelace view:</span>
+<span class="y-k">type:</span> <span class="y-v">iframe</span>
+<span class="y-k">title:</span> <span class="y-v">3D Smart Home Twin</span>
+<span class="y-k">url:</span> <span class="y-v">/local/my-twin.html</span>
+<span class="y-k">aspect_ratio:</span> <span class="y-v">62%</span>
+<span class="y-k">grid_options:</span>
+  <span class="y-k">columns:</span> <span class="y-v">full</span>
+  <span class="y-k">rows:</span> <span class="y-v">8</span>
+
+<span class="y-c"># Optional: full-screen dashboard in the sidebar</span>
+<span class="y-c"># Settings &gt; Dashboards &gt; Add dashboard &gt; New dashboard from scratch,</span>
+<span class="y-c"># then Edit &gt; three dots &gt; Raw configuration editor:</span>
+<span class="y-k">views:</span>
+  - <span class="y-k">title:</span> <span class="y-v">3D Home Twin</span>
+    <span class="y-k">icon:</span> <span class="y-v">mdi:home-floor-3</span>
+    <span class="y-k">type:</span> <span class="y-v">panel</span>
+    <span class="y-k">cards:</span>
+      - <span class="y-k">type:</span> <span class="y-v">iframe</span>
+        <span class="y-k">url:</span> <span class="y-v">/local/my-twin.html</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core and Pro, both free -->
+    <section id="download" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Free</div>
+          <h2>The studio and the Pro pack are both free.</h2>
+          <p>The Studio, the live Home Assistant connector, the dashboard exporter and the Pro pack with more starter homes and tools are all under the MIT licence.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-top">
+              <div>
+                <h3 style="margin:0 0 4px;font-size:21px;">Floorplan2Twin Core</h3>
+                <div style="font-size:13.5px;color:var(--text-dim);">Everything you need for your home</div>
+              </div>
+              <span class="price-badge mit">MIT Open Source</span>
+            </div>
+
+            <div class="price-amount">
+              <strong>Free</strong>
+              <span>full source included</span>
+            </div>
+
+            <ul class="price-list">
+              <li>Split 2D + 3D Studio with Dark &amp; Blueprint themes</li>
+              <li>Floorplan PNG/JPG underlay &amp; 2-click metric calibration</li>
+              <li>Split-level elevations &amp; multi-story floor filter (<code>All | Ground | Upper</code>)</li>
+              <li>All 4 X-Ray lenses (Architecture, Thermal, Acoustic, Fleet)</li>
+              <li>Live mmWave radar FOV detection &amp; virtual person simulator</li>
+              <li>Direct browser HA WebSocket (Read-Only + opt-in light toggle)</li>
+              <li>~115 KB zero-CDN standalone HTML dashboard + 2× Retina PNG export</li>
+              <li>Open <code>.f2t.json</code> blueprint format (zero vendor lock-in)</li>
+            </ul>
+
+            <div class="price-foot">
+              <a href="index.html" class="btn btn-lg" style="width:100%;">Open Live Studio Free</a>
+              <div class="price-note">Runs 100% locally in your browser or via <code>python3 serve.py</code></div>
+            </div>
+          </div>
+
+          <div class="price-card pro">
+            <div class="price-top">
+              <div>
+                <h3 style="margin:0 0 4px;font-size:21px;">Floorplan2Twin Pro</h3>
+                <div style="font-size:13.5px;color:var(--text-dim);">More starter homes and tools</div>
+              </div>
+              <span class="price-badge early">Free download</span>
+            </div>
+
+            <div class="price-amount">
+              <strong>Free</strong>
+              <span>offline ZIP</span>
+            </div>
+
+            <ul class="price-list">
+              <li>Everything in Core MIT, plus offline single-file Pro Studio bundle</li>
+              <li>12 architectural starter blueprints (bungalow, duplex, loft, studio, office)</li>
+              <li>9 extra props to place (simple 3D blocks): kitchen island, solar battery, EV wallbox, server rack and more</li>
+              <li>HA Area &amp; Entity Registry JSON auto-mapper (suggests a light, thermostat and sensor for each room; you check and apply)</li>
+              <li>24-hour Thermal &amp; Occupancy timeline scrubber for HA Recorder exports</li>
+              <li>Kiosk wall-tablet preset (auto-dim night mode &amp; touch-locked camera)</li>
+            </ul>
+
+            <div class="price-foot">
+              <a href="dist/floorplan2twin-pro-v1.zip" id="packDownloadBtn" class="btn btn-primary btn-lg" style="width:100%;" download>Download ZIP</a>
+              <div class="price-note">Works offline • MIT licence</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare" aria-label="Feature comparison between Core and Pro pack">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Core</th>
+                <th>Pro pack</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2D Floorplan Tracer + Underlay + Metric Calibration</td>
+                <td class="ok">Included</td>
+                <td class="pro-ok">Included</td>
+              </tr>
+              <tr>
+                <td>Smooth 3D Isometric Engine + 4 X-Ray Modes + Multi-Story Filter</td>
+                <td class="ok">Included</td>
+                <td class="pro-ok">Included</td>
+              </tr>
+              <tr>
+                <td>Single-File ~115 KB Zero-CDN HA Dashboard Export + 2× PNG Snapshot</td>
+                <td class="ok">Included</td>
+                <td class="pro-ok">Included</td>
+              </tr>
+              <tr>
+                <td>Direct Browser Home Assistant WebSocket (Read-Only + Opt-In Control)</td>
+                <td class="ok">Included</td>
+                <td class="pro-ok">Included</td>
+              </tr>
+              <tr>
+                <td>Starter Blueprints</td>
+                <td>3 homes</td>
+                <td class="pro-ok">12 (10 new, 2 extended)</td>
+              </tr>
+              <tr>
+                <td>HA Registry Auto-Mapper &amp; Kiosk Wall-Tablet Preset</td>
+                <td class="dash">—</td>
+                <td class="pro-ok">Included</td>
+              </tr>
+              <tr>
+                <td>24h Thermal &amp; Occupancy History Timeline Replay</td>
+                <td class="dash">—</td>
+                <td class="pro-ok">Included</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="block">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">Questions &amp; Answers</div>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq" open>
+            <summary>Does my floorplan or Home Assistant token ever leave my LAN?</summary>
+            <p>We never receive it. There is no backend, no analytics and no CDN. Your token stays in this browser's <code>localStorage</code>, goes only to the Home Assistant address you enter, and is never written into an export. Note: Home Assistant serves files in <code>/config/www</code> without a login, so anyone who can reach your Home Assistant and knows the file name can see the exported plan.</p>
+          </details>
+
+          <details class="faq" open>
+            <summary>Why pure HTML5 Canvas instead of Three.js or WebGL?</summary>
+            <p>WebGL contexts often crash or drain batteries on older wall-mounted tablets and add 600 KB–2 MB of dependencies. A purpose-built isometric 3D Canvas engine runs smoothly, keeps the entire exported dashboard around ~115 KB in a single HTML file, and renders razor-sharp architectural lines and typography at 2× Retina DPI.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can I use it on multi-story and split-level homes?</summary>
+            <p>Yes. Every room has its own <code>floor_z</code> elevation and <code>wall_h</code> wall height in meters. Split-level homes render stepped slabs and staircases cleanly, and two-story homes unlock the <strong>All | Ground | Upper</strong> floor filter in both the Studio and exported dashboards.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Is Home Assistant control safe? What if I only want monitoring?</summary>
+            <p>Floorplan2Twin is strictly <strong>Read-Only by default</strong>. Clicking rooms in Live HA mode will never toggle devices unless you explicitly check <em>Allow control commands</em>. You can safely put it on a hallway kiosk tablet as a live architectural monitor.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong style="color:var(--text);">Floorplan2Twin by Butterbench</strong> — Local-first smart home tools that run smooth. MIT open-source core • Zero CDN • Zero telemetry.
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Open Live Studio</a>
+        <a href="#features">Features</a>
+        <a href="#ha-setup">HA Setup</a>
+        <a href="#download">Download</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SHOTS = [
+        {
+          src: 'screenshots/01-studio-dark-split.png',
+          alt: 'Floorplan2Twin Split 2D and 3D Studio showing sunken split-level living room, active lights, and live mmWave radar detection',
+          caption: '<strong>Split 2D + 3D Studio:</strong> Drag room vertices or the green virtual person marker in 2D and watch 3D walls, lighting pools, and mmWave radar FOV respond instantaneously.'
+        },
+        {
+          src: 'screenshots/02-studio-thermal-split.png',
+          alt: 'Floorplan2Twin Thermal X-Ray mode showing live room temperature heatmaps and active radiator heating indicators',
+          caption: '<strong>Thermal X-Ray:</strong> Visualize room-by-room °C gradients, active radiator heating triangles, and test winter cold snaps with the ambient drift slider.'
+        },
+        {
+          src: 'screenshots/03-studio-acoustic-3d.png',
+          alt: 'Floorplan2Twin Full 3D Acoustic Spill mode showing animated speaker wave rings and cross-room coupling arcs',
+          caption: '<strong>Acoustic Spill 3D:</strong> Inspect animated speaker wave rings, stairwell sound-bleed coupling arcs, and full-canvas isometric orbit.'
+        }
+      ];
+
+      var heroImg = document.getElementById('heroShotImg');
+      var heroCap = document.getElementById('heroShotCaption');
+      var tabs = document.querySelectorAll('.lens-tab[data-shot]');
+      var thumbs = document.querySelectorAll('.thumb-card[data-shot]');
+
+      function selectShot(idx) {
+        var s = SHOTS[idx] || SHOTS[0];
+        heroImg.src = s.src;
+        heroImg.alt = s.alt;
+        heroCap.innerHTML = s.caption;
+        tabs.forEach(function (t) {
+          var active = Number(t.dataset.shot) === idx;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        thumbs.forEach(function (c) {
+          c.classList.toggle('active', Number(c.dataset.shot) === idx);
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { selectShot(Number(t.dataset.shot) || 0); });
+      });
+      thumbs.forEach(function (c) {
+        c.addEventListener('click', function () { selectShot(Number(c.dataset.shot) || 0); });
+      });
+
+      var copyBtn = document.getElementById('copyYamlBtn');
+      var yamlBlock = document.getElementById('haYamlBlock');
+      copyBtn.addEventListener('click', function () {
+        var text = yamlBlock.textContent || '';
+        var done = function () {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = 'Copy YAML'; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "l-shaped-ranch",
+    "version": 1,
+    "name": "L-Shaped Courtyard Ranch",
+    "subtitle": "Pro blueprint · 7 rooms · L-wing layout + courtyard + 2-car garage",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "garage",
+        "name": "Smart 2-Car Garage",
+        "kind": "other",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#64748b",
+        "poly": [
+          [
+            0,
+            6.4
+          ],
+          [
+            5.6,
+            6.4
+          ],
+          [
+            5.6,
+            11.0
+          ],
+          [
+            0,
+            11.0
+          ]
+        ],
+        "entities": {
+          "light": "light.garage",
+          "climate": "climate.garage",
+          "temp": "sensor.garage_temp"
+        }
+      },
+      {
+        "id": "kitchen",
+        "name": "Chef Kitchen & Dining",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 2.75,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            5.6,
+            6.4
+          ],
+          [
+            9.6,
+            6.4
+          ],
+          [
+            9.6,
+            11.0
+          ],
+          [
+            5.6,
+            11.0
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "great_room",
+        "name": "Corner Great Room",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 3.0,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            9.6,
+            6.4
+          ],
+          [
+            15.0,
+            6.4
+          ],
+          [
+            15.0,
+            11.0
+          ],
+          [
+            9.6,
+            11.0
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "courtyard",
+        "name": "Central Courtyard",
+        "kind": "balcony",
+        "floor_z": -0.1,
+        "wall_h": 0.85,
+        "color": "#34d399",
+        "poly": [
+          [
+            3.6,
+            0.8
+          ],
+          [
+            9.6,
+            0.8
+          ],
+          [
+            9.6,
+            6.4
+          ],
+          [
+            3.6,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.patio",
+          "climate": "climate.patio",
+          "temp": "sensor.patio_temp"
+        }
+      },
+      {
+        "id": "bath",
+        "name": "Wing Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            9.6,
+            3.6
+          ],
+          [
+            12.0,
+            3.6
+          ],
+          [
+            12.0,
+            6.4
+          ],
+          [
+            9.6,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "guest_bed",
+        "name": "Guest Room",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#60a5fa",
+        "poly": [
+          [
+            12.0,
+            3.6
+          ],
+          [
+            15.0,
+            3.6
+          ],
+          [
+            15.0,
+            6.4
+          ],
+          [
+            12.0,
+            6.4
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "primary_suite",
+        "name": "Primary Garden Suite",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 2.8,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            9.6,
+            0.0
+          ],
+          [
+            15.0,
+            0.0
+          ],
+          [
+            15.0,
+            3.6
+          ],
+          [
+            9.6,
+            3.6
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "lr_car",
+        "kind": "furniture",
+        "label": "EV Sedan Bay",
+        "x": 0.65,
+        "y": 7.15,
+        "z": 0.0,
+        "w": 4.3,
+        "d": 1.95,
+        "h": 1.42,
+        "color": "#475569"
+      },
+      {
+        "id": "lr_bench",
+        "kind": "furniture",
+        "label": "Garage Workbench",
+        "x": 0.5,
+        "y": 10.25,
+        "z": 0.0,
+        "w": 3.4,
+        "d": 0.6,
+        "h": 0.9,
+        "color": "#b45309"
+      },
+      {
+        "id": "lr_gdoor",
+        "kind": "door",
+        "label": "Overhead Garage Door",
+        "x": 0.0,
+        "y": 7.2,
+        "z": 0.0,
+        "w": 0.16,
+        "d": 3.2,
+        "h": 2.35,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "lr_k_cnt",
+        "kind": "furniture",
+        "label": "North Kitchen Run",
+        "x": 5.9,
+        "y": 10.2,
+        "z": 0.0,
+        "w": 3.45,
+        "d": 0.65,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "lr_k_isl",
+        "kind": "furniture",
+        "label": "Dining Island",
+        "x": 6.2,
+        "y": 7.8,
+        "z": 0.0,
+        "w": 2.4,
+        "d": 1.0,
+        "h": 0.92,
+        "color": "#b45309"
+      },
+      {
+        "id": "lr_sofa",
+        "kind": "furniture",
+        "label": "Sectional Sofa",
+        "x": 10.5,
+        "y": 9.4,
+        "z": 0.0,
+        "w": 3.2,
+        "d": 1.05,
+        "h": 0.8,
+        "color": "#475569"
+      },
+      {
+        "id": "lr_coffee",
+        "kind": "furniture",
+        "label": "Walnut Coffee Table",
+        "x": 11.2,
+        "y": 7.9,
+        "z": 0.0,
+        "w": 1.5,
+        "d": 0.8,
+        "h": 0.42,
+        "color": "#b45309"
+      },
+      {
+        "id": "lr_cy_tbl",
+        "kind": "furniture",
+        "label": "Courtyard Pergola Table",
+        "x": 5.2,
+        "y": 2.8,
+        "z": -0.1,
+        "w": 2.4,
+        "d": 1.2,
+        "h": 0.75,
+        "color": "#d97706"
+      },
+      {
+        "id": "lr_tub",
+        "kind": "furniture",
+        "label": "Deep Soaking Tub",
+        "x": 9.8,
+        "y": 3.85,
+        "z": 0.0,
+        "w": 1.75,
+        "d": 0.8,
+        "h": 0.58,
+        "color": "#0284c7"
+      },
+      {
+        "id": "lr_gbed",
+        "kind": "furniture",
+        "label": "Guest Double Bed",
+        "x": 12.4,
+        "y": 4.1,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 1.6,
+        "h": 0.55,
+        "color": "#6366f1"
+      },
+      {
+        "id": "lr_pbed",
+        "kind": "furniture",
+        "label": "Primary King Bed",
+        "x": 11.4,
+        "y": 0.85,
+        "z": 0.0,
+        "w": 2.2,
+        "d": 1.95,
+        "h": 0.58,
+        "color": "#8b5cf6"
+      },
+      {
+        "id": "lr_pward",
+        "kind": "furniture",
+        "label": "Walk-In Closet Wall",
+        "x": 9.85,
+        "y": 0.25,
+        "z": 0.0,
+        "w": 1.1,
+        "d": 2.9,
+        "h": 2.15,
+        "color": "#475569"
+      },
+      {
+        "id": "lr_fdoor",
+        "kind": "door",
+        "label": "Courtyard Entry Door",
+        "x": 8.2,
+        "y": 6.4,
+        "z": 0.0,
+        "w": 1.0,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "lr_win_gr",
+        "kind": "window",
+        "label": "Courtyard Glass Wall",
+        "x": 10.1,
+        "y": 6.4,
+        "z": 0.45,
+        "w": 3.6,
+        "d": 0.12,
+        "h": 2.05,
+        "color": "#38bdf8"
+      }
+    ],
+    "devices": [
+      {
+        "id": "lr_radar_gr",
+        "kind": "radar",
+        "label": "Great Room LD2450",
+        "room": "great_room",
+        "x": 14.7,
+        "y": 8.7,
+        "z": 1.5,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 180,
+        "range_m": 4.8,
+        "fov_deg": 85
+      },
+      {
+        "id": "lr_radar_gar",
+        "kind": "radar",
+        "label": "Garage Bay mmWave",
+        "room": "garage",
+        "x": 5.3,
+        "y": 8.7,
+        "z": 1.7,
+        "entity": "binary_sensor.garage_radar",
+        "yaw_deg": 180,
+        "range_m": 4.6,
+        "fov_deg": 75
+      },
+      {
+        "id": "lr_door_cnt",
+        "kind": "sensor",
+        "label": "Courtyard Entry Contact",
+        "room": "kitchen",
+        "x": 8.7,
+        "y": 6.52,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "lr_gar_cnt",
+        "kind": "sensor",
+        "label": "Garage Tilt Sensor",
+        "room": "garage",
+        "x": 0.25,
+        "y": 8.8,
+        "z": 2.1,
+        "entity": "binary_sensor.garage_door"
+      },
+      {
+        "id": "lr_spk_gr",
+        "kind": "speaker",
+        "label": "Great Room Soundbar",
+        "room": "great_room",
+        "x": 12.2,
+        "y": 6.7,
+        "z": 0.85,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "lr_spk_kit",
+        "kind": "speaker",
+        "label": "Kitchen Counter Speaker",
+        "room": "kitchen",
+        "x": 7.6,
+        "y": 10.45,
+        "z": 1.05,
+        "entity": "media_player.kitchen_speaker"
+      },
+      {
+        "id": "lr_l_gr",
+        "kind": "light",
+        "label": "Great Room Chandelier",
+        "room": "great_room",
+        "x": 12.3,
+        "y": 8.7,
+        "z": 2.75,
+        "entity": "light.living"
+      },
+      {
+        "id": "lr_l_kit",
+        "kind": "light",
+        "label": "Kitchen Island Drops",
+        "room": "kitchen",
+        "x": 7.6,
+        "y": 8.4,
+        "z": 2.55,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "lr_l_gar",
+        "kind": "light",
+        "label": "Garage Shop LEDs",
+        "room": "garage",
+        "x": 2.8,
+        "y": 8.7,
+        "z": 2.75,
+        "entity": "light.garage"
+      },
+      {
+        "id": "lr_l_prim",
+        "kind": "light",
+        "label": "Primary Suite Halo",
+        "room": "primary_suite",
+        "x": 12.4,
+        "y": 1.8,
+        "z": 2.6,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "lr_trv_gr",
+        "kind": "thermostat",
+        "label": "Great Room Zone",
+        "room": "great_room",
+        "x": 14.75,
+        "y": 10.4,
+        "z": 1.25,
+        "entity": "climate.living"
+      },
+      {
+        "id": "lr_trv_prim",
+        "kind": "thermostat",
+        "label": "Primary Suite Zone",
+        "room": "primary_suite",
+        "x": 14.75,
+        "y": 1.8,
+        "z": 1.25,
+        "entity": "climate.bedroom"
+      },
+      {
+        "id": "lr_ev",
+        "kind": "washer",
+        "label": "EV Wallbox Meter",
+        "room": "garage",
+        "x": 5.25,
+        "y": 10.4,
+        "z": 1.2,
+        "entity": "sensor.ev_charger_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "great_room",
+        "to": "kitchen",
+        "label": "Open ranch living spine"
+      },
+      {
+        "from": "great_room",
+        "to": "courtyard",
+        "label": "Courtyard folding glass"
+      },
+      {
+        "from": "kitchen",
+        "to": "courtyard",
+        "label": "Patio pass-through"
+      },
+      {
+        "from": "primary_suite",
+        "to": "courtyard",
+        "label": "Garden French doors"
+      }
+    ]
+  }
+}

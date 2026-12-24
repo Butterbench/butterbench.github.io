@@ -1,0 +1,516 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "attic-penthouse-loft",
+    "version": 1,
+    "name": "Attic Penthouse Loft",
+    "subtitle": "Pro blueprint · 6 rooms · open penthouse + wrap-around terrace + media room",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "salon",
+        "name": "Penthouse Salon",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 3.2,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            2.4
+          ],
+          [
+            6.4,
+            2.4
+          ],
+          [
+            6.4,
+            7.6
+          ],
+          [
+            0,
+            7.6
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "kitchen",
+        "name": "Chef's Sky Kitchen",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 3.2,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            6.4,
+            2.4
+          ],
+          [
+            10.6,
+            2.4
+          ],
+          [
+            10.6,
+            7.6
+          ],
+          [
+            6.4,
+            7.6
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "media_room",
+        "name": "Acoustic Media Room",
+        "kind": "studio",
+        "floor_z": 0.0,
+        "wall_h": 3.0,
+        "color": "#f43f5e",
+        "poly": [
+          [
+            0,
+            7.6
+          ],
+          [
+            5.2,
+            7.6
+          ],
+          [
+            5.2,
+            11.0
+          ],
+          [
+            0,
+            11.0
+          ]
+        ],
+        "entities": {
+          "light": "light.studio",
+          "climate": "climate.studio",
+          "temp": "sensor.studio_temp"
+        }
+      },
+      {
+        "id": "master_suite",
+        "name": "Penthouse Primary Suite",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 3.0,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            5.2,
+            7.6
+          ],
+          [
+            9.6,
+            7.6
+          ],
+          [
+            9.6,
+            11.0
+          ],
+          [
+            5.2,
+            11.0
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      },
+      {
+        "id": "spa_bath",
+        "name": "Skyline Spa Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.9,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            9.6,
+            7.6
+          ],
+          [
+            12.4,
+            7.6
+          ],
+          [
+            12.4,
+            11.0
+          ],
+          [
+            9.6,
+            11.0
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "roof_terrace",
+        "name": "Wrap-Around Roof Terrace",
+        "kind": "balcony",
+        "floor_z": -0.05,
+        "wall_h": 1.1,
+        "color": "#34d399",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            12.4,
+            0
+          ],
+          [
+            12.4,
+            7.6
+          ],
+          [
+            10.6,
+            7.6
+          ],
+          [
+            10.6,
+            2.4
+          ],
+          [
+            0,
+            2.4
+          ]
+        ],
+        "entities": {
+          "light": "light.balcony",
+          "climate": "climate.balcony",
+          "temp": "sensor.balcony_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "ph_sofa",
+        "kind": "furniture",
+        "label": "Designer Low Sofa",
+        "x": 0.8,
+        "y": 3.6,
+        "z": 0.0,
+        "w": 3.2,
+        "d": 1.05,
+        "h": 0.74,
+        "color": "#475569"
+      },
+      {
+        "id": "ph_coffee",
+        "kind": "furniture",
+        "label": "Travertine Table",
+        "x": 1.5,
+        "y": 5.1,
+        "z": 0.0,
+        "w": 1.6,
+        "d": 0.85,
+        "h": 0.38,
+        "color": "#d97706"
+      },
+      {
+        "id": "ph_bar",
+        "kind": "furniture",
+        "label": "Kitchen Stone Island",
+        "x": 7.0,
+        "y": 4.4,
+        "z": 0.0,
+        "w": 2.6,
+        "d": 1.05,
+        "h": 0.92,
+        "color": "#334155"
+      },
+      {
+        "id": "ph_k_wall",
+        "kind": "furniture",
+        "label": "Appliance Cabinetry",
+        "x": 6.8,
+        "y": 6.85,
+        "z": 0.0,
+        "w": 3.4,
+        "d": 0.65,
+        "h": 2.2,
+        "color": "#475569"
+      },
+      {
+        "id": "ph_cinema",
+        "kind": "furniture",
+        "label": "Cinema Lounger",
+        "x": 1.2,
+        "y": 8.35,
+        "z": 0.0,
+        "w": 2.75,
+        "d": 1.05,
+        "h": 0.82,
+        "color": "#6366f1"
+      },
+      {
+        "id": "ph_screen",
+        "kind": "furniture",
+        "label": "120-Inch Acoustic Wall",
+        "x": 0.8,
+        "y": 10.65,
+        "z": 0.0,
+        "w": 3.4,
+        "d": 0.25,
+        "h": 1.95,
+        "color": "#1e293b"
+      },
+      {
+        "id": "ph_bed",
+        "kind": "furniture",
+        "label": "King Canopy Bed",
+        "x": 6.2,
+        "y": 8.3,
+        "z": 0.0,
+        "w": 2.2,
+        "d": 1.95,
+        "h": 0.6,
+        "color": "#8b5cf6"
+      },
+      {
+        "id": "ph_tub",
+        "kind": "furniture",
+        "label": "Panoramic Soaking Tub",
+        "x": 10.1,
+        "y": 8.2,
+        "z": 0.0,
+        "w": 1.85,
+        "d": 0.9,
+        "h": 0.6,
+        "color": "#0284c7"
+      },
+      {
+        "id": "ph_lounger1",
+        "kind": "furniture",
+        "label": "Terrace Sun Lounger",
+        "x": 1.2,
+        "y": 0.65,
+        "z": -0.05,
+        "w": 2.1,
+        "d": 0.85,
+        "h": 0.42,
+        "color": "#b45309"
+      },
+      {
+        "id": "ph_outdoor",
+        "kind": "furniture",
+        "label": "Rooftop Dining Table",
+        "x": 6.2,
+        "y": 0.6,
+        "z": -0.05,
+        "w": 2.6,
+        "d": 1.05,
+        "h": 0.75,
+        "color": "#b45309"
+      },
+      {
+        "id": "ph_planter",
+        "kind": "furniture",
+        "label": "East Terrace Planter",
+        "x": 11.15,
+        "y": 3.4,
+        "z": -0.05,
+        "w": 0.85,
+        "d": 3.2,
+        "h": 0.65,
+        "color": "#10b981"
+      },
+      {
+        "id": "ph_slider",
+        "kind": "door",
+        "label": "Terrace Glass Sliders",
+        "x": 2.0,
+        "y": 2.4,
+        "z": 0.0,
+        "w": 3.0,
+        "d": 0.14,
+        "h": 2.4,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "ph_fdoor",
+        "kind": "door",
+        "label": "Private Lift Lobby Door",
+        "x": 5.2,
+        "y": 7.6,
+        "z": 0.0,
+        "w": 0.98,
+        "d": 0.14,
+        "h": 2.2,
+        "color": "#f59e0b"
+      }
+    ],
+    "devices": [
+      {
+        "id": "ph_radar_sal",
+        "kind": "radar",
+        "label": "Salon Ceiling LD2450",
+        "room": "salon",
+        "x": 6.1,
+        "y": 5.0,
+        "z": 1.6,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 180,
+        "range_m": 5.2,
+        "fov_deg": 90
+      },
+      {
+        "id": "ph_radar_med",
+        "kind": "radar",
+        "label": "Media Room LD2410",
+        "room": "media_room",
+        "x": 2.6,
+        "y": 10.55,
+        "z": 1.45,
+        "entity": "binary_sensor.studio_radar",
+        "yaw_deg": 270,
+        "range_m": 3.6,
+        "fov_deg": 70
+      },
+      {
+        "id": "ph_door_cnt",
+        "kind": "sensor",
+        "label": "Terrace Slider Contact",
+        "room": "salon",
+        "x": 3.5,
+        "y": 2.52,
+        "z": 1.2,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "ph_spk_sal",
+        "kind": "speaker",
+        "label": "Salon Hi-Fi Pair",
+        "room": "salon",
+        "x": 3.2,
+        "y": 7.2,
+        "z": 1.05,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "ph_spk_med",
+        "kind": "speaker",
+        "label": "Atmos Soundbar",
+        "room": "media_room",
+        "x": 2.5,
+        "y": 10.55,
+        "z": 0.75,
+        "entity": "media_player.studio_speaker"
+      },
+      {
+        "id": "ph_spk_ter",
+        "kind": "speaker",
+        "label": "Terrace Weather Speaker",
+        "room": "roof_terrace",
+        "x": 7.4,
+        "y": 2.15,
+        "z": 1.05,
+        "entity": "media_player.patio_speaker"
+      },
+      {
+        "id": "ph_l_sal",
+        "kind": "light",
+        "label": "Salon Architectural Cove",
+        "room": "salon",
+        "x": 3.2,
+        "y": 5.0,
+        "z": 3.05,
+        "entity": "light.living"
+      },
+      {
+        "id": "ph_l_kit",
+        "kind": "light",
+        "label": "Island Linear Glow",
+        "room": "kitchen",
+        "x": 8.5,
+        "y": 5.0,
+        "z": 2.95,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "ph_l_med",
+        "kind": "light",
+        "label": "Media Bias LEDs",
+        "room": "media_room",
+        "x": 2.6,
+        "y": 9.3,
+        "z": 2.85,
+        "entity": "light.studio"
+      },
+      {
+        "id": "ph_l_bed",
+        "kind": "light",
+        "label": "Primary Halo",
+        "room": "master_suite",
+        "x": 7.4,
+        "y": 9.3,
+        "z": 2.85,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "ph_trv_sal",
+        "kind": "thermostat",
+        "label": "Penthouse HVAC Zone",
+        "room": "salon",
+        "x": 0.25,
+        "y": 5.0,
+        "z": 1.25,
+        "entity": "climate.living"
+      },
+      {
+        "id": "ph_trv_med",
+        "kind": "thermostat",
+        "label": "Media Room Cooling",
+        "room": "media_room",
+        "x": 0.25,
+        "y": 9.2,
+        "z": 1.25,
+        "entity": "climate.studio"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "salon",
+        "to": "kitchen",
+        "label": "Open penthouse loft"
+      },
+      {
+        "from": "salon",
+        "to": "roof_terrace",
+        "label": "Retractable glass wall"
+      },
+      {
+        "from": "salon",
+        "to": "media_room",
+        "label": "Acoustic double door"
+      },
+      {
+        "from": "kitchen",
+        "to": "roof_terrace",
+        "label": "East terrace slider"
+      }
+    ]
+  }
+}

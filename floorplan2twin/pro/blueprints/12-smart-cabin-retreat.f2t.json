@@ -1,0 +1,464 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "smart-cabin-retreat",
+    "version": 1,
+    "name": "Off-Grid Smart Timber Cabin",
+    "subtitle": "Pro blueprint · 5 zones · woodstove thermal hearth, cedar sauna & solar battery",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "great_room",
+        "name": "Timber Hearth & Kitchen",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 3.1,
+        "color": "#f59e0b",
+        "poly": [
+          [
+            0,
+            2.2
+          ],
+          [
+            6.4,
+            2.2
+          ],
+          [
+            6.4,
+            7.0
+          ],
+          [
+            0,
+            7.0
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "sleeping_nook",
+        "name": "Timber Bedroom",
+        "kind": "bedroom",
+        "floor_z": 0.0,
+        "wall_h": 2.8,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            6.4,
+            2.2
+          ],
+          [
+            10.2,
+            2.2
+          ],
+          [
+            10.2,
+            5.6
+          ],
+          [
+            6.4,
+            5.6
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      },
+      {
+        "id": "sauna_bath",
+        "name": "Cedar Sauna & Bath",
+        "kind": "bath",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#f43f5e",
+        "poly": [
+          [
+            6.4,
+            5.6
+          ],
+          [
+            10.2,
+            5.6
+          ],
+          [
+            10.2,
+            8.4
+          ],
+          [
+            6.4,
+            8.4
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      },
+      {
+        "id": "solar_utility",
+        "name": "Solar Battery & Mudroom",
+        "kind": "other",
+        "floor_z": 0.0,
+        "wall_h": 2.7,
+        "color": "#34d399",
+        "poly": [
+          [
+            0,
+            7.0
+          ],
+          [
+            6.4,
+            7.0
+          ],
+          [
+            6.4,
+            8.4
+          ],
+          [
+            0,
+            8.4
+          ]
+        ],
+        "entities": {
+          "light": "light.utility",
+          "climate": "climate.utility",
+          "temp": "sensor.utility_temp"
+        }
+      },
+      {
+        "id": "timber_deck",
+        "name": "Covered Timber Deck",
+        "kind": "balcony",
+        "floor_z": -0.15,
+        "wall_h": 0.95,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            10.2,
+            0
+          ],
+          [
+            10.2,
+            2.2
+          ],
+          [
+            0,
+            2.2
+          ]
+        ],
+        "entities": {
+          "light": "light.patio",
+          "climate": "climate.patio",
+          "temp": "sensor.patio_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "cb_stove",
+        "kind": "furniture",
+        "label": "Cast-Iron Woodstove Hearth",
+        "x": 2.7,
+        "y": 5.85,
+        "z": 0.0,
+        "w": 1.05,
+        "d": 0.9,
+        "h": 1.15,
+        "color": "#dc2626"
+      },
+      {
+        "id": "cb_sofa",
+        "kind": "furniture",
+        "label": "Wool Cabin Sofa",
+        "x": 0.6,
+        "y": 3.3,
+        "z": 0.0,
+        "w": 2.35,
+        "d": 0.95,
+        "h": 0.8,
+        "color": "#475569"
+      },
+      {
+        "id": "cb_dining",
+        "kind": "furniture",
+        "label": "Live-Edge Timber Table",
+        "x": 4.1,
+        "y": 3.15,
+        "z": 0.0,
+        "w": 1.8,
+        "d": 0.95,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "cb_kitchen",
+        "kind": "furniture",
+        "label": "Off-Grid Cabin Kitchen",
+        "x": 0.25,
+        "y": 6.2,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 0.65,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "cb_bed",
+        "kind": "furniture",
+        "label": "Cedar Platform Bed",
+        "x": 7.35,
+        "y": 2.9,
+        "z": 0.0,
+        "w": 2.15,
+        "d": 1.8,
+        "h": 0.56,
+        "color": "#6366f1"
+      },
+      {
+        "id": "cb_sauna",
+        "kind": "furniture",
+        "label": "Cedar Sauna Benches",
+        "x": 8.65,
+        "y": 6.0,
+        "z": 0.0,
+        "w": 1.35,
+        "d": 2.1,
+        "h": 0.9,
+        "color": "#d97706"
+      },
+      {
+        "id": "cb_tub",
+        "kind": "furniture",
+        "label": "Ofuro Soaking Tub",
+        "x": 6.65,
+        "y": 6.1,
+        "z": 0.0,
+        "w": 1.45,
+        "d": 0.95,
+        "h": 0.68,
+        "color": "#0284c7"
+      },
+      {
+        "id": "cb_batt",
+        "kind": "furniture",
+        "label": "15kWh Solar Battery Bank",
+        "x": 0.45,
+        "y": 7.25,
+        "z": 0.0,
+        "w": 1.85,
+        "d": 0.55,
+        "h": 1.75,
+        "color": "#10b981"
+      },
+      {
+        "id": "cb_mppt",
+        "kind": "furniture",
+        "label": "MPPT Off-Grid Inverter",
+        "x": 2.65,
+        "y": 7.25,
+        "z": 0.0,
+        "w": 1.15,
+        "d": 0.45,
+        "h": 1.35,
+        "color": "#059669"
+      },
+      {
+        "id": "cb_deck_tbl",
+        "kind": "furniture",
+        "label": "Deck Firepit Lounge",
+        "x": 2.2,
+        "y": 0.55,
+        "z": -0.15,
+        "w": 2.4,
+        "d": 1.0,
+        "h": 0.55,
+        "color": "#b45309"
+      },
+      {
+        "id": "cb_fdoor",
+        "kind": "door",
+        "label": "Timber Entry Door",
+        "x": 4.7,
+        "y": 8.26,
+        "z": 0.0,
+        "w": 0.96,
+        "d": 0.14,
+        "h": 2.1,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "cb_deck_door",
+        "kind": "door",
+        "label": "Deck French Doors",
+        "x": 1.8,
+        "y": 2.2,
+        "z": 0.0,
+        "w": 1.8,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "cb_win_s",
+        "kind": "window",
+        "label": "Forest View Window",
+        "x": 4.1,
+        "y": 2.2,
+        "z": 0.65,
+        "w": 1.8,
+        "d": 0.12,
+        "h": 1.55,
+        "color": "#38bdf8"
+      }
+    ],
+    "devices": [
+      {
+        "id": "cb_radar_gr",
+        "kind": "radar",
+        "label": "Cabin Hearth LD2410",
+        "room": "great_room",
+        "x": 6.1,
+        "y": 4.6,
+        "z": 1.5,
+        "entity": "binary_sensor.living_radar",
+        "yaw_deg": 180,
+        "range_m": 4.8,
+        "fov_deg": 85
+      },
+      {
+        "id": "cb_door_cnt",
+        "kind": "sensor",
+        "label": "Cabin Door Contact",
+        "room": "solar_utility",
+        "x": 5.18,
+        "y": 8.18,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "cb_deck_cnt",
+        "kind": "sensor",
+        "label": "Deck Door Contact",
+        "room": "great_room",
+        "x": 2.7,
+        "y": 2.32,
+        "z": 1.2,
+        "entity": "binary_sensor.patio_door"
+      },
+      {
+        "id": "cb_spk",
+        "kind": "speaker",
+        "label": "Cabin Acoustic Speaker",
+        "room": "great_room",
+        "x": 1.6,
+        "y": 6.45,
+        "z": 1.05,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "cb_l_gr",
+        "kind": "light",
+        "label": "Timber Beam Warm LEDs",
+        "room": "great_room",
+        "x": 3.2,
+        "y": 4.6,
+        "z": 2.9,
+        "entity": "light.living"
+      },
+      {
+        "id": "cb_l_bed",
+        "kind": "light",
+        "label": "Bedroom Lantern",
+        "room": "sleeping_nook",
+        "x": 8.3,
+        "y": 3.9,
+        "z": 2.6,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "cb_l_sau",
+        "kind": "light",
+        "label": "Sauna Amber Cove",
+        "room": "sauna_bath",
+        "x": 8.3,
+        "y": 7.0,
+        "z": 2.5,
+        "entity": "light.bath"
+      },
+      {
+        "id": "cb_l_deck",
+        "kind": "light",
+        "label": "Deck Eave String LEDs",
+        "room": "timber_deck",
+        "x": 4.8,
+        "y": 1.1,
+        "z": 2.2,
+        "entity": "light.patio"
+      },
+      {
+        "id": "cb_trv_gr",
+        "kind": "thermostat",
+        "label": "Woodstove Thermal Zone",
+        "room": "great_room",
+        "x": 3.2,
+        "y": 6.6,
+        "z": 1.4,
+        "entity": "climate.living"
+      },
+      {
+        "id": "cb_trv_sau",
+        "kind": "thermostat",
+        "label": "Sauna Stove Sensor",
+        "room": "sauna_bath",
+        "x": 9.6,
+        "y": 7.9,
+        "z": 1.55,
+        "entity": "climate.bath"
+      },
+      {
+        "id": "cb_solar_pwr",
+        "kind": "washer",
+        "label": "Solar Inverter Telemetry",
+        "room": "solar_utility",
+        "x": 3.2,
+        "y": 7.55,
+        "z": 1.1,
+        "entity": "sensor.solar_battery_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "great_room",
+        "to": "sleeping_nook",
+        "label": "Timber sliding barn door"
+      },
+      {
+        "from": "great_room",
+        "to": "timber_deck",
+        "label": "Deck French doors"
+      },
+      {
+        "from": "great_room",
+        "to": "solar_utility",
+        "label": "Mudroom pass-through"
+      },
+      {
+        "from": "sleeping_nook",
+        "to": "sauna_bath",
+        "label": "Cedar bath pocket door"
+      }
+    ]
+  }
+}

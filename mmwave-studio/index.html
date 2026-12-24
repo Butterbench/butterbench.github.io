@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mmWaveStudio by Butterbench — ESPHome LD2410 / LD2450 Radar Zone Calibrator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4.2 15.5A10 10 0 0 1 19.8 15.5" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7.3 17.5A6.2 6.2 0 0 1 16.7 17.5" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="19" r="2.2" fill="#38bdf8"/>
+          <line x1="12" y1="19" x2="17.2" y2="9.6" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">
+          <span>mmWaveStudio</span>
+          <span class="brand-badge">V1</span>
+        </div>
+        <div class="brand-sub">by Butterbench • ESPHome LD2410 / LD2450 Calibrator</div>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="tablist" aria-label="Sensor Mode">
+      <button id="btn-mode-ld2410" class="mode-btn active" role="tab" aria-selected="true">LD2410 • 9-Gate Energy</button>
+      <button id="btn-mode-ld2450" class="mode-btn" role="tab" aria-selected="false">LD2450 • 3-Target Zones</button>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="source-pill" class="pill sim">
+        <span class="pill-dot"></span>
+        <span id="source-pill-text">Interactive Simulator</span>
+      </span>
+      <button id="btn-webserial" class="btn" title="Connect real HLK-LD2410 or HLK-LD2450 over USB-UART (256000 bps)">
+        Connect WebSerial
+      </button>
+      <button id="btn-auto-calibrate" class="btn btn-calibrate" title="Record the empty-room peak per gate and set thresholds above it (real sensor: 15 s to leave, 30 s measuring)">
+        Auto-Calibrate Empty Room
+      </button>
+    </div>
+  </header>
+
+  <div id="notice-strip" class="notice-strip">
+    <span id="notice-text">
+      Interactive Simulator active — drag the glowing person on the polar radar or click <strong>Auto-Calibrate Empty Room</strong> to raise the thresholds above the simulated Ceiling Fan (g3–g4) &amp; Pet/Curtain (g5). A real sensor needs desktop Chrome or Edge over HTTPS or localhost.
+    </span>
+    <strong id="untested-note" class="untested-note">Not yet tried with a physical sensor</strong>
+    <div id="calib-progress-wrap" class="calib-progress-wrap" style="display:none;">
+      <span id="calib-timer-text">5.0s</span>
+      <div class="calib-progress-track">
+        <div id="calib-progress-fill" class="calib-progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- Left Column: Polar Radar + Equalizer / Zones -->
+    <section class="left-col">
+      <div class="card radar-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span id="radar-title">Polar Radar &amp; Room Field (0–6.75m • ±60° FOV • 0.75m Gates)</span>
+          </div>
+          <div class="card-subtitle" id="radar-subtitle">Drag virtual person • Red rings = noise false-trigger</div>
+        </div>
+
+        <div class="radar-stage">
+          <canvas id="radar-canvas"></canvas>
+          <div class="radar-hud">
+            <div class="hud-group">
+              <span id="hud-state" class="hud-pill state-moving">STATE: MOVING + STILL</span>
+              <span id="hud-dist" class="hud-pill">DETECT: 2.15m (g2)</span>
+              <span id="hud-false" class="hud-pill state-false">FALSE TRIGGERS: 2 gates</span>
+            </div>
+            <div class="hud-group">
+              <span id="hud-fps" class="hud-pill">60 FPS</span>
+            </div>
+          </div>
+          <div class="hud-hint" id="hud-hint">Drag person inside/outside ±60° FOV</div>
+        </div>
+
+        <div class="sim-bar" id="sim-bar-ld2410">
+          <div class="sim-group">
+            <span class="sim-label">Person</span>
+            <div class="seg-group">
+              <button class="seg-btn active" data-posture="walking">Walking</button>
+              <button class="seg-btn" data-posture="still">Sitting Still</button>
+              <button class="seg-btn" data-posture="absent">Left Room</button>
+            </div>
+            <button id="toggle-autowalk" class="toggle-chip" type="button">Auto-Walk</button>
+          </div>
+          <div class="sim-group">
+            <span class="sim-label">Noise</span>
+            <button id="toggle-fan" class="toggle-chip on-orange" type="button">Ceiling Fan / AC (g3–g4)</button>
+            <button id="toggle-pet" class="toggle-chip on-emerald" type="button">Pet / Curtain (g5)</button>
+            <label class="margin-control" title="Safety margin added above empty-room noise peak">
+              Margin <strong id="margin-value">+15</strong>
+              <input id="margin-slider" type="range" min="10" max="20" step="1" value="15" />
+            </label>
+          </div>
+        </div>
+
+        <div class="sim-bar" id="sim-bar-ld2450" style="display:none;">
+          <div class="sim-group">
+            <span class="sim-label">Simulated Targets</span>
+            <button class="toggle-chip on-blue" data-tidx="0" type="button">Target 1</button>
+            <button class="toggle-chip on-blue" data-tidx="1" type="button">Target 2</button>
+            <button class="toggle-chip on-blue" data-tidx="2" type="button">Target 3 (In Fan Excl)</button>
+          </div>
+          <div class="sim-group">
+            <span class="card-subtitle">Drag zone bodies to move • Drag corner squares to resize • Snap 50mm</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LD2410 9-Gate Equalizer -->
+      <div class="card eq-card" id="panel-equalizer">
+        <div class="card-header">
+          <div class="card-title">
+            <span>9-Gate (g0–g8) Threshold Equalizer</span>
+          </div>
+          <div class="eq-legend">
+            <span class="leg-item"><span class="leg-swatch move-e"></span>Move</span>
+            <span class="leg-item"><span class="leg-swatch still-e"></span>Still</span>
+            <span class="leg-item"><span class="leg-swatch move-t"></span>Move Thr</span>
+            <span class="leg-item"><span class="leg-swatch still-t"></span>Still Thr</span>
+            <button id="btn-preset-factory" class="btn btn-sm" type="button">Factory Default</button>
+            <button id="btn-preset-bedroom" class="btn btn-sm" type="button">Quiet Bedroom</button>
+          </div>
+        </div>
+        <div class="eq-grid" id="eq-grid"></div>
+      </div>
+
+      <!-- LD2450 Multi-Zone Editor -->
+      <div class="card zones-panel" id="panel-zones">
+        <div class="card-header">
+          <div class="card-title">
+            <span>LD2450 Rectangular Detection Zones (3) + Exclusion Zone (1)</span>
+          </div>
+          <button id="btn-reset-zones" class="btn btn-sm" type="button">Reset Default Zones</button>
+        </div>
+        <div class="zones-body" id="zones-body"></div>
+      </div>
+    </section>
+
+    <!-- Right Column: Clean ESPHome YAML Exporter -->
+    <section class="right-col">
+      <div class="card yaml-card">
+        <div class="card-header">
+          <div class="card-title">
+            <span>ESPHome YAML Blueprint</span>
+            <span id="diff-badge" class="pill">0 changes vs default</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button id="btn-copy-yaml" class="btn btn-primary btn-sm" type="button">Copy YAML</button>
+            <button id="btn-download-yaml" class="btn btn-sm" type="button">Download .yaml</button>
+          </div>
+        </div>
+
+        <div class="yaml-controls">
+          <label class="field-inline">
+            Device
+            <input id="device-name" class="input-sm" type="text" value="living_room_radar" spellcheck="false" />
+          </label>
+          <label class="field-inline">
+            Board
+            <select id="board-select" class="select-sm">
+              <option value="esp32" selected>ESP32 DevKit (17/16)</option>
+              <option value="esp32s3">ESP32-S3 (43/44)</option>
+              <option value="esp32c3">ESP32-C3 (21/20)</option>
+            </select>
+          </label>
+          <label class="field-inline" title="UART baud rate for WebSerial &amp; ESPHome YAML">
+            Baud
+            <select id="baud-select" class="select-sm">
+              <option value="256000" selected>256000</option>
+              <option value="115200">115200</option>
+              <option value="9600">9600</option>
+            </select>
+          </label>
+          <label class="field-inline" id="wrap-gate-sensors" style="cursor:pointer;">
+            <input id="chk-gate-sensors" type="checkbox" />
+            g0–g8 Energy Sensors
+          </label>
+          <div class="tabs" style="margin-left:auto;">
+            <button id="tab-yaml" class="tab-btn active" type="button">YAML</button>
+            <button id="tab-diff" class="tab-btn" type="button">Diff vs Default</button>
+            <button id="tab-frames" class="tab-btn" type="button">Binary Log</button>
+          </div>
+        </div>
+
+        <div id="code-viewer" class="code-viewer" aria-label="Generated ESPHome YAML"></div>
+
+        <div class="proto-footer">
+          <div class="proto-meta">
+            <span id="proto-stats">LD2410 Engineering Frame • Parsed: 0 • Dropped: 0</span>
+            <span id="proto-rate">256000 bps (8N1)</span>
+          </div>
+          <div id="proto-hex" class="proto-hex">F4 F3 F2 F1 ... F8 F7 F6 F5</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="ld2410_proto.js"></script>
+  <script src="yaml_exporter.js"></script>
+  <script src="radar_canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

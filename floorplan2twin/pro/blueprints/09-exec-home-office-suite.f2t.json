@@ -1,0 +1,453 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "exec-home-office-suite",
+    "version": 1,
+    "name": "Executive Studio & Acoustic Suite",
+    "subtitle": "Pro blueprint · 5 rooms · podcast booth, dev studio, server closet & lounge",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "dev_studio",
+        "name": "Main Dev & Edit Studio",
+        "kind": "office",
+        "floor_z": 0.0,
+        "wall_h": 2.85,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            5.6,
+            0
+          ],
+          [
+            5.6,
+            4.8
+          ],
+          [
+            0,
+            4.8
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "podcast_booth",
+        "name": "Acoustic Podcast Booth",
+        "kind": "studio",
+        "floor_z": 0.0,
+        "wall_h": 2.85,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            5.6,
+            0
+          ],
+          [
+            8.8,
+            0
+          ],
+          [
+            8.8,
+            3.2
+          ],
+          [
+            5.6,
+            3.2
+          ]
+        ],
+        "entities": {
+          "light": "light.studio",
+          "climate": "climate.studio",
+          "temp": "sensor.studio_temp"
+        }
+      },
+      {
+        "id": "server_closet",
+        "name": "Rack & Server Closet",
+        "kind": "other",
+        "floor_z": 0.0,
+        "wall_h": 2.85,
+        "color": "#f43f5e",
+        "poly": [
+          [
+            5.6,
+            3.2
+          ],
+          [
+            8.8,
+            3.2
+          ],
+          [
+            8.8,
+            4.8
+          ],
+          [
+            5.6,
+            4.8
+          ]
+        ],
+        "entities": {
+          "light": "light.server_closet",
+          "climate": "climate.server_closet",
+          "temp": "sensor.server_closet_temp"
+        }
+      },
+      {
+        "id": "client_lounge",
+        "name": "Executive Lounge",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 2.85,
+        "color": "#34d399",
+        "poly": [
+          [
+            0,
+            4.8
+          ],
+          [
+            5.6,
+            4.8
+          ],
+          [
+            5.6,
+            8.0
+          ],
+          [
+            0,
+            8.0
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "espresso_galley",
+        "name": "Espresso Galley",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 2.85,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            5.6,
+            4.8
+          ],
+          [
+            8.8,
+            4.8
+          ],
+          [
+            8.8,
+            8.0
+          ],
+          [
+            5.6,
+            8.0
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "ex_desk",
+        "kind": "furniture",
+        "label": "L-Shaped Dev Desk",
+        "x": 0.8,
+        "y": 0.7,
+        "z": 0.0,
+        "w": 2.6,
+        "d": 0.9,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "ex_chair",
+        "kind": "furniture",
+        "label": "Ergonomic Chair",
+        "x": 1.85,
+        "y": 1.85,
+        "z": 0.0,
+        "w": 0.65,
+        "d": 0.65,
+        "h": 1.02,
+        "color": "#334155"
+      },
+      {
+        "id": "ex_credenza",
+        "kind": "furniture",
+        "label": "Studio Gear Credenza",
+        "x": 0.35,
+        "y": 3.9,
+        "z": 0.0,
+        "w": 3.2,
+        "d": 0.55,
+        "h": 0.8,
+        "color": "#64748b"
+      },
+      {
+        "id": "ex_pod_tbl",
+        "kind": "furniture",
+        "label": "Podcast Broadcast Desk",
+        "x": 6.3,
+        "y": 1.05,
+        "z": 0.0,
+        "w": 1.8,
+        "d": 1.05,
+        "h": 0.76,
+        "color": "#475569"
+      },
+      {
+        "id": "ex_rack1",
+        "kind": "furniture",
+        "label": "42U Homelab Rack",
+        "x": 6.0,
+        "y": 3.45,
+        "z": 0.0,
+        "w": 0.85,
+        "d": 1.05,
+        "h": 2.1,
+        "color": "#1e293b"
+      },
+      {
+        "id": "ex_rack2",
+        "kind": "furniture",
+        "label": "UPS & NAS Cabinet",
+        "x": 7.1,
+        "y": 3.45,
+        "z": 0.0,
+        "w": 0.85,
+        "d": 1.05,
+        "h": 1.95,
+        "color": "#334155"
+      },
+      {
+        "id": "ex_sofa",
+        "kind": "furniture",
+        "label": "Lounge Leather Sofa",
+        "x": 0.75,
+        "y": 6.7,
+        "z": 0.0,
+        "w": 2.65,
+        "d": 0.95,
+        "h": 0.78,
+        "color": "#475569"
+      },
+      {
+        "id": "ex_coffee",
+        "kind": "furniture",
+        "label": "Low Oak Table",
+        "x": 1.45,
+        "y": 5.55,
+        "z": 0.0,
+        "w": 1.35,
+        "d": 0.7,
+        "h": 0.42,
+        "color": "#b45309"
+      },
+      {
+        "id": "ex_bar",
+        "kind": "furniture",
+        "label": "Espresso & Brew Bar",
+        "x": 6.1,
+        "y": 7.15,
+        "z": 0.0,
+        "w": 2.4,
+        "d": 0.65,
+        "h": 0.92,
+        "color": "#334155"
+      },
+      {
+        "id": "ex_fdoor",
+        "kind": "door",
+        "label": "Suite Entry Door",
+        "x": 4.1,
+        "y": 7.86,
+        "z": 0.0,
+        "w": 0.96,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "ex_win",
+        "kind": "window",
+        "label": "North Studio Window",
+        "x": 1.1,
+        "y": 0.0,
+        "z": 0.75,
+        "w": 3.2,
+        "d": 0.12,
+        "h": 1.65,
+        "color": "#38bdf8"
+      }
+    ],
+    "devices": [
+      {
+        "id": "ex_radar_dev",
+        "kind": "radar",
+        "label": "Dev Desk LD2410",
+        "room": "dev_studio",
+        "x": 5.3,
+        "y": 2.4,
+        "z": 1.5,
+        "entity": "binary_sensor.office_radar",
+        "yaw_deg": 180,
+        "range_m": 4.6,
+        "fov_deg": 78
+      },
+      {
+        "id": "ex_radar_pod",
+        "kind": "radar",
+        "label": "Podcast Booth mmWave",
+        "room": "podcast_booth",
+        "x": 8.55,
+        "y": 1.6,
+        "z": 1.5,
+        "entity": "binary_sensor.studio_radar",
+        "yaw_deg": 180,
+        "range_m": 2.8,
+        "fov_deg": 65
+      },
+      {
+        "id": "ex_door_cnt",
+        "kind": "sensor",
+        "label": "Suite Entry Contact",
+        "room": "client_lounge",
+        "x": 4.58,
+        "y": 7.78,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "ex_spk_dev",
+        "kind": "speaker",
+        "label": "Nearfield Monitors",
+        "room": "dev_studio",
+        "x": 2.1,
+        "y": 0.85,
+        "z": 1.05,
+        "entity": "media_player.office_speaker"
+      },
+      {
+        "id": "ex_spk_lng",
+        "kind": "speaker",
+        "label": "Lounge Hi-Fi Speaker",
+        "room": "client_lounge",
+        "x": 4.7,
+        "y": 5.4,
+        "z": 0.95,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "ex_l_dev",
+        "kind": "light",
+        "label": "Studio Key & Fill Panel",
+        "room": "dev_studio",
+        "x": 2.8,
+        "y": 2.4,
+        "z": 2.65,
+        "entity": "light.office"
+      },
+      {
+        "id": "ex_l_pod",
+        "kind": "light",
+        "label": "On-Air RGB Ring",
+        "room": "podcast_booth",
+        "x": 7.2,
+        "y": 1.6,
+        "z": 2.6,
+        "entity": "light.studio"
+      },
+      {
+        "id": "ex_l_lng",
+        "kind": "light",
+        "label": "Lounge Warm Track",
+        "room": "client_lounge",
+        "x": 2.8,
+        "y": 6.4,
+        "z": 2.65,
+        "entity": "light.living"
+      },
+      {
+        "id": "ex_l_gal",
+        "kind": "light",
+        "label": "Espresso Bar Pendants",
+        "room": "espresso_galley",
+        "x": 7.2,
+        "y": 6.4,
+        "z": 2.6,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "ex_trv_dev",
+        "kind": "thermostat",
+        "label": "Studio Quiet Split",
+        "room": "dev_studio",
+        "x": 0.25,
+        "y": 2.4,
+        "z": 1.3,
+        "entity": "climate.office"
+      },
+      {
+        "id": "ex_trv_srv",
+        "kind": "thermostat",
+        "label": "Server Rack Cooling",
+        "room": "server_closet",
+        "x": 8.55,
+        "y": 4.0,
+        "z": 1.8,
+        "entity": "climate.server_closet"
+      },
+      {
+        "id": "ex_ups",
+        "kind": "washer",
+        "label": "Homelab Rack Load",
+        "room": "server_closet",
+        "x": 6.45,
+        "y": 3.95,
+        "z": 1.1,
+        "entity": "sensor.rack_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "dev_studio",
+        "to": "client_lounge",
+        "label": "Acoustic glass slider"
+      },
+      {
+        "from": "dev_studio",
+        "to": "podcast_booth",
+        "label": "STC-52 studio window"
+      },
+      {
+        "from": "client_lounge",
+        "to": "espresso_galley",
+        "label": "Open hospitality arch"
+      },
+      {
+        "from": "dev_studio",
+        "to": "server_closet",
+        "label": "Baffled rack vent"
+      }
+    ]
+  }
+}

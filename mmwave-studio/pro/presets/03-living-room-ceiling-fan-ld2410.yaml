@@ -1,0 +1,175 @@
+# mmWaveStudio Room Blueprint 03 — Living Room Ceiling Fan Filter (HLK-LD2410)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Meant to ignore spinning ceiling fan blades in gates g3-g4 (2.25m-3.75m) by
+#   raising moving thresholds to 76/72 while keeping low still thresholds (28-34)
+#   meant to notice somebody sitting still on the couch. A raised gate also
+#   detects people less well.
+#
+# Mounting Tip:
+#   Place below ceiling fan plane (1.2-1.6m wall height) angled slightly down
+#   toward couch cushions. Run the mmWaveStudio Auto-Calibrate with the fan on HIGH
+#   to fine-tune g3-g4 for your exact blade span.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: living_room_fan_radar
+  friendly_name: "Living Room Fan-Filtered Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2410_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2410:
+  id: ld2410_radar
+  uart_id: ld2410_uart
+
+binary_sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    has_target:
+      name: "Living Room Presence"
+    has_moving_target:
+      name: "Living Room Moving Target"
+    has_still_target:
+      name: "Living Room Still Target"
+
+sensor:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    moving_distance:
+      name: "Moving Distance"
+    still_distance:
+      name: "Still Distance"
+    detection_distance:
+      name: "Detection Distance"
+    moving_energy:
+      name: "Moving Energy"
+    still_energy:
+      name: "Still Energy"
+
+switch:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    engineering_mode:
+      name: "Engineering Mode"
+
+number:
+  - platform: ld2410
+    ld2410_id: ld2410_radar
+    timeout:
+      id: ld2410_timeout
+      name: "Absence Timeout"
+    max_move_distance_gate:
+      id: ld2410_max_move_gate
+      name: "Max Move Distance Gate"
+    max_still_distance_gate:
+      id: ld2410_max_still_gate
+      name: "Max Still Distance Gate"
+    g0: # 0.00m - 0.75m (suggested: move=50, still=100)
+      move_threshold:
+        id: ld2410_g0_move_thr
+        name: "Gate 0 Move Threshold"
+      still_threshold:
+        id: ld2410_g0_still_thr
+        name: "Gate 0 Still Threshold"
+    g1: # 0.75m - 1.50m (walkway near TV; suggested: move=45, still=100)
+      move_threshold:
+        id: ld2410_g1_move_thr
+        name: "Gate 1 Move Threshold"
+      still_threshold:
+        id: ld2410_g1_still_thr
+        name: "Gate 1 Still Threshold"
+    g2: # 1.50m - 2.25m (coffee table & front couch; suggested: move=42, still=32)
+      move_threshold:
+        id: ld2410_g2_move_thr
+        name: "Gate 2 Move Threshold"
+      still_threshold:
+        id: ld2410_g2_still_thr
+        name: "Gate 2 Still Threshold"
+    g3: # 2.25m - 3.00m (CEILING FAN NOTCH + couch; suggested: move=76, still=30)
+      move_threshold:
+        id: ld2410_g3_move_thr
+        name: "Gate 3 Move Threshold"
+      still_threshold:
+        id: ld2410_g3_still_thr
+        name: "Gate 3 Still Threshold"
+    g4: # 3.00m - 3.75m (CEILING FAN NOTCH + couch; suggested: move=72, still=28)
+      move_threshold:
+        id: ld2410_g4_move_thr
+        name: "Gate 4 Move Threshold"
+      still_threshold:
+        id: ld2410_g4_still_thr
+        name: "Gate 4 Still Threshold"
+    g5: # 3.75m - 4.50m (back couch & armchair; suggested: move=48, still=34)
+      move_threshold:
+        id: ld2410_g5_move_thr
+        name: "Gate 5 Move Threshold"
+      still_threshold:
+        id: ld2410_g5_still_thr
+        name: "Gate 5 Still Threshold"
+    g6: # 4.50m - 5.25m (far side of room; suggested: move=52, still=40)
+      move_threshold:
+        id: ld2410_g6_move_thr
+        name: "Gate 6 Move Threshold"
+      still_threshold:
+        id: ld2410_g6_still_thr
+        name: "Gate 6 Still Threshold"
+    g7: # 5.25m - 6.00m (curtain/window edge; suggested: move=70, still=65)
+      move_threshold:
+        id: ld2410_g7_move_thr
+        name: "Gate 7 Move Threshold"
+      still_threshold:
+        id: ld2410_g7_still_thr
+        name: "Gate 7 Still Threshold"
+    g8: # 6.00m - 6.75m (outside room buffer; suggested: move=85, still=85)
+      move_threshold:
+        id: ld2410_g8_move_thr
+        name: "Gate 8 Move Threshold"
+      still_threshold:
+        id: ld2410_g8_still_thr
+        name: "Gate 8 Still Threshold"
+
+button:
+  - platform: template
+    name: "Apply Suggested Ceiling Fan Thresholds"
+    on_press:
+      - number.set: { id: ld2410_timeout, value: 15 }
+      - number.set: { id: ld2410_max_move_gate, value: 7 }
+      - number.set: { id: ld2410_max_still_gate, value: 7 }
+      - number.set: { id: ld2410_g0_move_thr, value: 50 }
+      - number.set: { id: ld2410_g0_still_thr, value: 100 }
+      - number.set: { id: ld2410_g1_move_thr, value: 45 }
+      - number.set: { id: ld2410_g1_still_thr, value: 100 }
+      - number.set: { id: ld2410_g2_move_thr, value: 42 }
+      - number.set: { id: ld2410_g2_still_thr, value: 32 }
+      - number.set: { id: ld2410_g3_move_thr, value: 76 }
+      - number.set: { id: ld2410_g3_still_thr, value: 30 }
+      - number.set: { id: ld2410_g4_move_thr, value: 72 }
+      - number.set: { id: ld2410_g4_still_thr, value: 28 }
+      - number.set: { id: ld2410_g5_move_thr, value: 48 }
+      - number.set: { id: ld2410_g5_still_thr, value: 34 }
+      - number.set: { id: ld2410_g6_move_thr, value: 52 }
+      - number.set: { id: ld2410_g6_still_thr, value: 40 }
+      - number.set: { id: ld2410_g7_move_thr, value: 70 }
+      - number.set: { id: ld2410_g7_still_thr, value: 65 }
+      - number.set: { id: ld2410_g8_move_thr, value: 85 }
+      - number.set: { id: ld2410_g8_still_thr, value: 85 }

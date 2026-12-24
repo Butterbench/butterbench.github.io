@@ -1,0 +1,537 @@
+[
+  {
+    "entity_id": "light.living",
+    "state": "on",
+    "attributes": {
+      "brightness": 224,
+      "color_temp_kelvin": 2850,
+      "friendly_name": "Living Room Light",
+      "supported_color_modes": [
+        "brightness",
+        "color_temp"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.kitchen",
+    "state": "on",
+    "attributes": {
+      "brightness": 240,
+      "color_temp_kelvin": 3200,
+      "friendly_name": "Kitchen Island Light",
+      "supported_color_modes": [
+        "brightness",
+        "color_temp"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.dining",
+    "state": "on",
+    "attributes": {
+      "brightness": 195,
+      "color_temp_kelvin": 2700,
+      "friendly_name": "Dining Table Pendant",
+      "supported_color_modes": [
+        "brightness",
+        "color_temp"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.hallway",
+    "state": "on",
+    "attributes": {
+      "brightness": 160,
+      "friendly_name": "Hallway Recessed Spots",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.bedroom",
+    "state": "off",
+    "attributes": {
+      "brightness": 0,
+      "friendly_name": "Primary Bedroom Light",
+      "supported_color_modes": [
+        "brightness",
+        "color_temp"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.office",
+    "state": "on",
+    "attributes": {
+      "brightness": 215,
+      "color_temp_kelvin": 4000,
+      "friendly_name": "Home Office Lightbar",
+      "supported_color_modes": [
+        "brightness",
+        "color_temp"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.bath",
+    "state": "off",
+    "attributes": {
+      "brightness": 0,
+      "friendly_name": "Bathroom Vanity Light",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.studio",
+    "state": "off",
+    "attributes": {
+      "brightness": 0,
+      "friendly_name": "Media Studio Cove",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.garage",
+    "state": "off",
+    "attributes": {
+      "brightness": 0,
+      "friendly_name": "Garage Shop LEDs",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "light.patio",
+    "state": "on",
+    "attributes": {
+      "brightness": 140,
+      "friendly_name": "Patio Deck Lights",
+      "supported_color_modes": [
+        "brightness"
+      ]
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.living",
+    "state": "heat",
+    "attributes": {
+      "current_temperature": 21.4,
+      "temperature": 21.5,
+      "hvac_action": "heating",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Living Room Thermostat"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.kitchen",
+    "state": "auto",
+    "attributes": {
+      "current_temperature": 22.3,
+      "temperature": 21.0,
+      "hvac_action": "idle",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Kitchen Radiator TRV"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.dining",
+    "state": "auto",
+    "attributes": {
+      "current_temperature": 21.2,
+      "temperature": 21.0,
+      "hvac_action": "idle",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Dining Radiator TRV"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.hallway",
+    "state": "auto",
+    "attributes": {
+      "current_temperature": 19.6,
+      "temperature": 19.5,
+      "hvac_action": "idle",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Hallway Radiator TRV"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.bedroom",
+    "state": "auto",
+    "attributes": {
+      "current_temperature": 17.8,
+      "temperature": 18.0,
+      "hvac_action": "idle",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Primary Bedroom TRV"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.office",
+    "state": "heat",
+    "attributes": {
+      "current_temperature": 19.1,
+      "temperature": 20.5,
+      "hvac_action": "heating",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Home Office TRV"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.bath",
+    "state": "heat",
+    "attributes": {
+      "current_temperature": 22.8,
+      "temperature": 23.0,
+      "hvac_action": "heating",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "auto"
+      ],
+      "friendly_name": "Bathroom Towel Warmer"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "climate.studio",
+    "state": "auto",
+    "attributes": {
+      "current_temperature": 20.4,
+      "temperature": 20.5,
+      "hvac_action": "idle",
+      "hvac_modes": [
+        "off",
+        "heat",
+        "cool",
+        "auto"
+      ],
+      "friendly_name": "Studio Climate Zone"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.living_temp",
+    "state": "21.4",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Living Room Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.kitchen_temp",
+    "state": "22.3",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Kitchen Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.dining_temp",
+    "state": "21.2",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Dining Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.hallway_temp",
+    "state": "19.6",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Hallway Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.bedroom_temp",
+    "state": "17.8",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Bedroom Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.office_temp",
+    "state": "19.1",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Office Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.bath_temp",
+    "state": "22.8",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Bathroom Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.studio_temp",
+    "state": "20.4",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Studio Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.garage_temp",
+    "state": "14.2",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Garage Temperature"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.patio_temp",
+    "state": "11.5",
+    "attributes": {
+      "unit_of_measurement": "°C",
+      "device_class": "temperature",
+      "friendly_name": "Patio Outdoor Temp"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.washer_power",
+    "state": "4.2",
+    "attributes": {
+      "unit_of_measurement": "W",
+      "device_class": "power",
+      "friendly_name": "Heat-Pump Washer Power"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "sensor.ev_charger_power",
+    "state": "7240.0",
+    "attributes": {
+      "unit_of_measurement": "W",
+      "device_class": "power",
+      "friendly_name": "EV Wallbox Power"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.hallway_radar",
+    "state": "on",
+    "attributes": {
+      "device_class": "occupancy",
+      "distance_m": 1.85,
+      "friendly_name": "Hallway LD2410 Presence"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.living_radar",
+    "state": "on",
+    "attributes": {
+      "device_class": "occupancy",
+      "distance_m": 2.4,
+      "friendly_name": "Living LD2450 Presence"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.office_radar",
+    "state": "off",
+    "attributes": {
+      "device_class": "occupancy",
+      "distance_m": 0.0,
+      "friendly_name": "Office Desk LD2410 Presence"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.kitchen_radar",
+    "state": "off",
+    "attributes": {
+      "device_class": "occupancy",
+      "distance_m": 0.0,
+      "friendly_name": "Kitchen LD2410 Presence"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.studio_radar",
+    "state": "off",
+    "attributes": {
+      "device_class": "occupancy",
+      "distance_m": 0.0,
+      "friendly_name": "Studio LD2410 Presence"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.front_door",
+    "state": "off",
+    "attributes": {
+      "device_class": "door",
+      "friendly_name": "Front Door Contact"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.balcony_door",
+    "state": "off",
+    "attributes": {
+      "device_class": "door",
+      "friendly_name": "Balcony Slider Contact"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "binary_sensor.garage_door",
+    "state": "off",
+    "attributes": {
+      "device_class": "garage_door",
+      "friendly_name": "Garage Overhead Door"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "media_player.living_speaker",
+    "state": "playing",
+    "attributes": {
+      "volume_level": 0.36,
+      "media_title": "Nordic Ambient Radio",
+      "media_artist": "Synthetic Stream",
+      "friendly_name": "Living Studio Speaker"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "media_player.kitchen_speaker",
+    "state": "idle",
+    "attributes": {
+      "volume_level": 0.28,
+      "friendly_name": "Kitchen Voice Pod"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "media_player.bedroom_speaker",
+    "state": "idle",
+    "attributes": {
+      "volume_level": 0.22,
+      "friendly_name": "Bedroom Smart Speaker"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  },
+  {
+    "entity_id": "media_player.office_speaker",
+    "state": "idle",
+    "attributes": {
+      "volume_level": 0.3,
+      "friendly_name": "Office Nearfield Speaker"
+    },
+    "last_changed": "2026-01-15T19:15:00.000000+00:00",
+    "last_updated": "2026-01-15T19:15:00.000000+00:00"
+  }
+]

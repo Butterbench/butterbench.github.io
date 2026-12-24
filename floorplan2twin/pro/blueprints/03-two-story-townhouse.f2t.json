@@ -1,0 +1,609 @@
+{
+  "format": "floorplan2twin",
+  "version": 1,
+  "exportedAt": "2026-01-15T12:00:00.000Z",
+  "project": {
+    "id": "two-story-townhouse",
+    "version": 1,
+    "name": "Two-Story Townhouse",
+    "subtitle": "Pro blueprint · 6 rooms · ground z=0.0 m & upper z=2.9 m + stairs",
+    "units": "m",
+    "rooms": [
+      {
+        "id": "gf_lounge",
+        "name": "Ground Lounge",
+        "kind": "living",
+        "floor_z": 0.0,
+        "wall_h": 2.6,
+        "color": "#38bdf8",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            4.6,
+            0
+          ],
+          [
+            4.6,
+            4.4
+          ],
+          [
+            0,
+            4.4
+          ]
+        ],
+        "entities": {
+          "light": "light.living",
+          "climate": "climate.living",
+          "temp": "sensor.living_temp"
+        }
+      },
+      {
+        "id": "gf_kitchen",
+        "name": "Kitchen & Dining",
+        "kind": "kitchen",
+        "floor_z": 0.0,
+        "wall_h": 2.6,
+        "color": "#2dd4bf",
+        "poly": [
+          [
+            4.6,
+            0
+          ],
+          [
+            8.4,
+            0
+          ],
+          [
+            8.4,
+            4.4
+          ],
+          [
+            4.6,
+            4.4
+          ]
+        ],
+        "entities": {
+          "light": "light.kitchen",
+          "climate": "climate.kitchen",
+          "temp": "sensor.kitchen_temp"
+        }
+      },
+      {
+        "id": "gf_hall",
+        "name": "Stair Entry Hall",
+        "kind": "hallway",
+        "floor_z": 0.0,
+        "wall_h": 2.6,
+        "color": "#818cf8",
+        "poly": [
+          [
+            0,
+            4.4
+          ],
+          [
+            8.4,
+            4.4
+          ],
+          [
+            8.4,
+            6.0
+          ],
+          [
+            0,
+            6.0
+          ]
+        ],
+        "entities": {
+          "light": "light.hallway",
+          "climate": "climate.hallway",
+          "temp": "sensor.hallway_temp"
+        }
+      },
+      {
+        "id": "uf_master",
+        "name": "Upper Primary Suite",
+        "kind": "bedroom",
+        "floor_z": 2.9,
+        "wall_h": 2.5,
+        "color": "#a78bfa",
+        "poly": [
+          [
+            0,
+            0
+          ],
+          [
+            4.6,
+            0
+          ],
+          [
+            4.6,
+            4.4
+          ],
+          [
+            0,
+            4.4
+          ]
+        ],
+        "entities": {
+          "light": "light.bedroom",
+          "climate": "climate.bedroom",
+          "temp": "sensor.bedroom_temp"
+        }
+      },
+      {
+        "id": "uf_office",
+        "name": "Upper Flex Studio",
+        "kind": "office",
+        "floor_z": 2.9,
+        "wall_h": 2.5,
+        "color": "#60a5fa",
+        "poly": [
+          [
+            4.6,
+            0
+          ],
+          [
+            8.4,
+            0
+          ],
+          [
+            8.4,
+            4.4
+          ],
+          [
+            4.6,
+            4.4
+          ]
+        ],
+        "entities": {
+          "light": "light.office",
+          "climate": "climate.office",
+          "temp": "sensor.office_temp"
+        }
+      },
+      {
+        "id": "uf_bath",
+        "name": "Upper Gallery & Bath",
+        "kind": "bath",
+        "floor_z": 2.9,
+        "wall_h": 2.5,
+        "color": "#0ea5e9",
+        "poly": [
+          [
+            0,
+            4.4
+          ],
+          [
+            8.4,
+            4.4
+          ],
+          [
+            8.4,
+            6.0
+          ],
+          [
+            0,
+            6.0
+          ]
+        ],
+        "entities": {
+          "light": "light.bath",
+          "climate": "climate.bath",
+          "temp": "sensor.bath_temp"
+        }
+      }
+    ],
+    "props": [
+      {
+        "id": "th_sofa",
+        "kind": "furniture",
+        "label": "Lounge Sofa",
+        "x": 0.5,
+        "y": 0.65,
+        "z": 0.0,
+        "w": 2.35,
+        "d": 0.92,
+        "h": 0.78,
+        "color": "#475569"
+      },
+      {
+        "id": "th_coffee",
+        "kind": "furniture",
+        "label": "Coffee Table",
+        "x": 1.15,
+        "y": 1.95,
+        "z": 0.0,
+        "w": 1.15,
+        "d": 0.65,
+        "h": 0.42,
+        "color": "#b45309"
+      },
+      {
+        "id": "th_media",
+        "kind": "furniture",
+        "label": "TV Wall Unit",
+        "x": 0.7,
+        "y": 3.72,
+        "z": 0.0,
+        "w": 2.1,
+        "d": 0.45,
+        "h": 0.56,
+        "color": "#64748b"
+      },
+      {
+        "id": "th_k_counter",
+        "kind": "furniture",
+        "label": "Kitchen Counter",
+        "x": 5.05,
+        "y": 0.25,
+        "z": 0.0,
+        "w": 3.1,
+        "d": 0.68,
+        "h": 0.9,
+        "color": "#334155"
+      },
+      {
+        "id": "th_dining",
+        "kind": "furniture",
+        "label": "Dining Table",
+        "x": 5.45,
+        "y": 2.0,
+        "z": 0.0,
+        "w": 1.95,
+        "d": 1.0,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "th_door",
+        "kind": "door",
+        "label": "Townhouse Front Door",
+        "x": 7.05,
+        "y": 5.86,
+        "z": 0.0,
+        "w": 0.96,
+        "d": 0.14,
+        "h": 2.15,
+        "color": "#f59e0b"
+      },
+      {
+        "id": "th_win_gf",
+        "kind": "window",
+        "label": "Garden Window",
+        "x": 0.85,
+        "y": 0.0,
+        "z": 0.7,
+        "w": 2.6,
+        "d": 0.12,
+        "h": 1.5,
+        "color": "#38bdf8"
+      },
+      {
+        "id": "th_st1",
+        "kind": "stair",
+        "label": "Stair 1",
+        "x": 1.2,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 0.36,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st2",
+        "kind": "stair",
+        "label": "Stair 2",
+        "x": 1.65,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 0.72,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st3",
+        "kind": "stair",
+        "label": "Stair 3",
+        "x": 2.1,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 1.08,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st4",
+        "kind": "stair",
+        "label": "Stair 4",
+        "x": 2.55,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 1.45,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st5",
+        "kind": "stair",
+        "label": "Stair 5",
+        "x": 3.0,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 1.81,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st6",
+        "kind": "stair",
+        "label": "Stair 6",
+        "x": 3.45,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 2.17,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st7",
+        "kind": "stair",
+        "label": "Stair 7",
+        "x": 3.9,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 2.53,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_st8",
+        "kind": "stair",
+        "label": "Stair 8",
+        "x": 4.35,
+        "y": 4.75,
+        "z": 0.0,
+        "w": 0.45,
+        "d": 1.0,
+        "h": 2.9,
+        "color": "#a78bfa"
+      },
+      {
+        "id": "th_bed",
+        "kind": "furniture",
+        "label": "King Bed",
+        "x": 0.85,
+        "y": 1.05,
+        "z": 2.9,
+        "w": 2.1,
+        "d": 1.85,
+        "h": 0.58,
+        "color": "#6366f1"
+      },
+      {
+        "id": "th_wardrobe",
+        "kind": "furniture",
+        "label": "Master Closet",
+        "x": 0.5,
+        "y": 3.65,
+        "z": 2.9,
+        "w": 2.5,
+        "d": 0.58,
+        "h": 2.05,
+        "color": "#475569"
+      },
+      {
+        "id": "th_desk",
+        "kind": "furniture",
+        "label": "Studio Desk",
+        "x": 5.45,
+        "y": 0.65,
+        "z": 2.9,
+        "w": 1.9,
+        "d": 0.8,
+        "h": 0.76,
+        "color": "#b45309"
+      },
+      {
+        "id": "th_shelf",
+        "kind": "furniture",
+        "label": "Studio Shelf",
+        "x": 7.7,
+        "y": 1.95,
+        "z": 2.9,
+        "w": 0.48,
+        "d": 1.85,
+        "h": 1.85,
+        "color": "#64748b"
+      },
+      {
+        "id": "th_tub",
+        "kind": "furniture",
+        "label": "Upper Soaking Tub",
+        "x": 5.95,
+        "y": 4.7,
+        "z": 2.9,
+        "w": 1.75,
+        "d": 0.82,
+        "h": 0.58,
+        "color": "#0284c7"
+      },
+      {
+        "id": "th_win_uf",
+        "kind": "window",
+        "label": "Upper Panorama",
+        "x": 0.85,
+        "y": 0.0,
+        "z": 3.6,
+        "w": 2.6,
+        "d": 0.12,
+        "h": 1.45,
+        "color": "#38bdf8"
+      }
+    ],
+    "devices": [
+      {
+        "id": "th_radar_gf",
+        "kind": "radar",
+        "label": "Ground Hall LD2410",
+        "room": "gf_hall",
+        "x": 7.9,
+        "y": 5.15,
+        "z": 1.4,
+        "entity": "binary_sensor.hallway_radar",
+        "yaw_deg": 180,
+        "range_m": 3.8,
+        "fov_deg": 58
+      },
+      {
+        "id": "th_radar_uf",
+        "kind": "radar",
+        "label": "Upper Landing mmWave",
+        "room": "uf_bath",
+        "x": 5.4,
+        "y": 5.2,
+        "z": 4.3,
+        "entity": "binary_sensor.upper_landing_radar",
+        "yaw_deg": 225,
+        "range_m": 3.4,
+        "fov_deg": 62
+      },
+      {
+        "id": "th_door_sensor",
+        "kind": "sensor",
+        "label": "Front Door Contact",
+        "room": "gf_hall",
+        "x": 7.5,
+        "y": 5.82,
+        "z": 1.15,
+        "entity": "binary_sensor.front_door"
+      },
+      {
+        "id": "th_spk_gf",
+        "kind": "speaker",
+        "label": "Lounge Smart Speaker",
+        "room": "gf_lounge",
+        "x": 2.25,
+        "y": 3.85,
+        "z": 0.65,
+        "entity": "media_player.living_speaker"
+      },
+      {
+        "id": "th_spk_uf",
+        "kind": "speaker",
+        "label": "Studio Smart Speaker",
+        "room": "uf_office",
+        "x": 6.4,
+        "y": 0.95,
+        "z": 3.7,
+        "entity": "media_player.office_speaker"
+      },
+      {
+        "id": "th_l_gf_l",
+        "kind": "light",
+        "label": "Lounge Pendant",
+        "room": "gf_lounge",
+        "x": 2.3,
+        "y": 2.2,
+        "z": 2.35,
+        "entity": "light.living"
+      },
+      {
+        "id": "th_l_gf_k",
+        "kind": "light",
+        "label": "Kitchen Linear",
+        "room": "gf_kitchen",
+        "x": 6.5,
+        "y": 2.2,
+        "z": 2.35,
+        "entity": "light.kitchen"
+      },
+      {
+        "id": "th_l_uf_m",
+        "kind": "light",
+        "label": "Master Halo",
+        "room": "uf_master",
+        "x": 2.3,
+        "y": 2.15,
+        "z": 5.2,
+        "entity": "light.bedroom"
+      },
+      {
+        "id": "th_l_uf_o",
+        "kind": "light",
+        "label": "Office Track",
+        "room": "uf_office",
+        "x": 6.5,
+        "y": 2.15,
+        "z": 5.2,
+        "entity": "light.office"
+      },
+      {
+        "id": "th_trv_gf",
+        "kind": "thermostat",
+        "label": "Ground Thermostat",
+        "room": "gf_lounge",
+        "x": 2.1,
+        "y": 0.2,
+        "z": 0.55,
+        "entity": "climate.living"
+      },
+      {
+        "id": "th_trv_uf",
+        "kind": "thermostat",
+        "label": "Upper Suite TRV",
+        "room": "uf_master",
+        "x": 2.1,
+        "y": 0.2,
+        "z": 3.45,
+        "entity": "climate.bedroom"
+      },
+      {
+        "id": "th_washer",
+        "kind": "washer",
+        "label": "Laundry Unit",
+        "room": "uf_bath",
+        "x": 7.8,
+        "y": 5.2,
+        "z": 3.45,
+        "entity": "sensor.washer_power"
+      }
+    ],
+    "acoustics": [
+      {
+        "from": "gf_lounge",
+        "to": "gf_kitchen",
+        "label": "Open living-dining"
+      },
+      {
+        "from": "gf_lounge",
+        "to": "gf_hall",
+        "label": "Staircase archway"
+      },
+      {
+        "from": "gf_hall",
+        "to": "uf_bath",
+        "label": "Open stairwell shaft"
+      },
+      {
+        "from": "uf_bath",
+        "to": "uf_master",
+        "label": "Upper landing"
+      },
+      {
+        "from": "uf_bath",
+        "to": "uf_office",
+        "label": "Upper gallery"
+      }
+    ]
+  }
+}

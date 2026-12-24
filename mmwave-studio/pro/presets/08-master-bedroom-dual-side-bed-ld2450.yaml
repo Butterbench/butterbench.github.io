@@ -1,0 +1,158 @@
+# mmWaveStudio Room Blueprint 08 — Master Bedroom Dual-Side Bed (HLK-LD2450)
+# Brand: Butterbench — Local-first smart-home tools that run smooth
+#
+# Use Case:
+#   Independent left-side and right-side bed occupancy zones (ideal for separate
+#   bedside lamps and wake-up routines) plus a doorway entry zone, with a
+#   hallway/closet bleed exclusion filter:
+#     - Zone 1 (Left Bed Side):  X [-1400..-50] mm,  Y [1100..3300] mm
+#     - Zone 2 (Right Bed Side): X [50..1400] mm,    Y [1100..3300] mm
+#     - Zone 3 (Doorway Entry):  X [-2500..-1450] mm, Y [3400..4800] mm
+#     - Exclusion (Hallway):     X [-3000..3000] mm, Y [4850..6000] mm
+#
+# Mounting Tip:
+#   Mount centered on the headboard wall (or opposite foot-of-bed wall) at 1.6m
+#   height aligned symmetrically with the center line of the mattress.
+#
+# Suggested starting values. Not yet tried with a physical sensor or in a real room.
+#
+# Zero secrets embedded: merge with your own wifi:/api:/ota: block in ESPHome.
+
+substitutions:
+  device_name: master_bedroom_zones_radar
+  friendly_name: "Master Bedroom Dual-Side Radar"
+  uart_baud_rate: "256000"
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+uart:
+  id: ld2450_uart
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  baud_rate: ${uart_baud_rate}
+  parity: NONE
+  stop_bits: 1
+
+ld2450:
+  id: ld2450_radar
+  uart_id: ld2450_uart
+
+select:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    zone_type:
+      id: ld2450_zone_type
+      name: "Zone Mode"
+
+binary_sensor:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    has_target:
+      name: "Bedroom Raw Presence"
+    has_moving_target:
+      name: "Bedroom Moving Target"
+    has_still_target:
+      name: "Bedroom Still Target"
+  - platform: template
+    name: "Master Bedroom Presence (Hallway Excluded)"
+    filters:
+      - delayed_off: 5s
+    lambda: |-
+      auto in_excl = [](float x, float y) {
+        return (x >= -3000 && x <= 3000 && y >= 4850 && y <= 6000);
+      };
+      bool t1 = !isnan(id(t1_x).state) && id(t1_y).state > 0 && !in_excl(id(t1_x).state, id(t1_y).state);
+      bool t2 = !isnan(id(t2_x).state) && id(t2_y).state > 0 && !in_excl(id(t2_x).state, id(t2_y).state);
+      bool t3 = !isnan(id(t3_x).state) && id(t3_y).state > 0 && !in_excl(id(t3_x).state, id(t3_y).state);
+      return t1 || t2 || t3;
+
+sensor:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    target_count:
+      name: "Target Count"
+    target_1:
+      x:
+        id: t1_x
+        name: "Target 1 X"
+      y:
+        id: t1_y
+        name: "Target 1 Y"
+      speed:
+        name: "Target 1 Speed"
+    target_2:
+      x:
+        id: t2_x
+        name: "Target 2 X"
+      y:
+        id: t2_y
+        name: "Target 2 Y"
+      speed:
+        name: "Target 2 Speed"
+    target_3:
+      x:
+        id: t3_x
+        name: "Target 3 X"
+      y:
+        id: t3_y
+        name: "Target 3 Y"
+      speed:
+        name: "Target 3 Speed"
+    zone_1:
+      target_count:
+        name: "Left Bed Side Targets"
+    zone_2:
+      target_count:
+        name: "Right Bed Side Targets"
+    zone_3:
+      target_count:
+        name: "Doorway Entry Targets"
+
+number:
+  - platform: ld2450
+    ld2450_id: ld2450_radar
+    presence_timeout:
+      id: ld2450_presence_timeout
+      name: "Presence Timeout"
+    zone_1: # Left Bed Side (-1400,1100) to (-50,3300) mm
+      x1: { id: z1_x1, name: "Left Bed X1" }
+      y1: { id: z1_y1, name: "Left Bed Y1" }
+      x2: { id: z1_x2, name: "Left Bed X2" }
+      y2: { id: z1_y2, name: "Left Bed Y2" }
+    zone_2: # Right Bed Side (50,1100) to (1400,3300) mm
+      x1: { id: z2_x1, name: "Right Bed X1" }
+      y1: { id: z2_y1, name: "Right Bed Y1" }
+      x2: { id: z2_x2, name: "Right Bed X2" }
+      y2: { id: z2_y2, name: "Right Bed Y2" }
+    zone_3: # Doorway Entry (-2500,3400) to (-1450,4800) mm
+      x1: { id: z3_x1, name: "Doorway X1" }
+      y1: { id: z3_y1, name: "Doorway Y1" }
+      x2: { id: z3_x2, name: "Doorway X2" }
+      y2: { id: z3_y2, name: "Doorway Y2" }
+
+button:
+  - platform: template
+    name: "Apply Suggested Bedroom Dual-Side Zones"
+    on_press:
+      - select.set:
+          id: ld2450_zone_type
+          option: "Detection"
+      - number.set: { id: z1_x1, value: -1400 }
+      - number.set: { id: z1_y1, value: 1100 }
+      - number.set: { id: z1_x2, value: -50 }
+      - number.set: { id: z1_y2, value: 3300 }
+      - number.set: { id: z2_x1, value: 50 }
+      - number.set: { id: z2_y1, value: 1100 }
+      - number.set: { id: z2_x2, value: 1400 }
+      - number.set: { id: z2_y2, value: 3300 }
+      - number.set: { id: z3_x1, value: -2500 }
+      - number.set: { id: z3_y1, value: 3400 }
+      - number.set: { id: z3_x2, value: -1450 }
+      - number.set: { id: z3_y2, value: 4800 }

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "firmtriage"
+version = "0.1.0"
+description = "Zero-dependency firmware & ELF static triage, security diffing, PyGhidra 12.2 headless bridge, and MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "FirmTriage Contributors"}
+]
+keywords = [
+    "firmware",
+    "elf",
+    "reverse-engineering",
+    "static-analysis",
+    "ghidra",
+    "pyghidra",
+    "mcp",
+    "embedded-security",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Embedded Systems",
+]
+dependencies = []
+
+[project.optional-dependencies]
+ghidra = ["pyghidra>=2.0"]
+
+[project.scripts]
+firmtriage = "firmtriage.cli:main"
+firmtriage-mcp = "firmtriage.mcp_server:serve_stdio"
+
+[tool.setuptools.packages.find]
+include = ["firmtriage*"]
