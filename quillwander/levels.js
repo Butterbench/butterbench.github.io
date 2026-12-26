@@ -1,4 +1,4 @@
-// Acorn Trail — 30 Levels across 5 Storybook Woodland Worlds
+// Quillwander — 30 Levels across 5 Storybook Woodland Worlds
 // Tile legend:
 //   '#' = Woodland obstacle (tree/rock/bush)
 //   '.' = Open mossy grass tile (visit 1x)

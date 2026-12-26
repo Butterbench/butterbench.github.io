@@ -1,5 +1,5 @@
-// Acorn Trail — Pluggable Multi-Portal Adapter
-// Supports: standalone / coolmath / crazygames (SDK v3) / poki (SDK v2) / playgama (Bridge) / mobile
+// Waddlefloe — Pluggable Multi-Portal Adapter
+// Supports: standalone / coolmath / crazygames (SDK v3) / poki (SDK v2) / playgama (Bridge stub) / mobile
 // Zero external network requests in standalone / coolmath / mobile builds.
 
 (function (root) {
@@ -7,7 +7,7 @@
 
   const params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
   const mode =
-    (typeof root.ACORN_PORTAL_MODE === 'string' && root.ACORN_PORTAL_MODE) ||
+    (typeof root.FROSTY_PORTAL_MODE === 'string' && root.FROSTY_PORTAL_MODE) ||
     (params && params.get('portal')) ||
     'standalone';
 

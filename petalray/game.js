@@ -1,4 +1,4 @@
-// Bloom Beam — Interactive Storybook Canvas Renderer & Game Controller
+// Petalray — Interactive Storybook Canvas Renderer & Game Controller
 (function () {
   'use strict';
 

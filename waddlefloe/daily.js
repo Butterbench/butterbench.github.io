@@ -1,4 +1,4 @@
-// Frosty Pip — Deterministic Daily Puzzle Generator & Streak Helpers
+// Waddlefloe — Deterministic Daily Puzzle Generator & Streak Helpers
 // Zero dependencies, zero network requests. Works in browser (window.FrostyDaily) and Node.js.
 
 (function (root, factory) {
@@ -343,7 +343,7 @@
   function buildShareText(dateStr, stars, moves, par, streak) {
     const s = Math.max(1, Math.min(3, stars || 1));
     const starRow = '★'.repeat(s) + '☆'.repeat(3 - s);
-    return `Frosty Pip Daily ${dateStr}\n${starRow} (${moves}/${par} par)\nStreak: ${streak}`;
+    return `Waddlefloe Daily ${dateStr}\n${starRow} (${moves}/${par} par)\nStreak: ${streak}`;
   }
 
   function getActiveStreak(dailyState, todayStr) {

@@ -1,4 +1,4 @@
-// Bloom Beam — Pluggable Multi-Portal Adapter
+// Quillwander — Pluggable Multi-Portal Adapter
 // Supports: standalone / coolmath / crazygames (SDK v3) / poki (SDK v2) / playgama (Bridge) / mobile
 // Zero external network requests in standalone / coolmath / mobile builds.
 
@@ -6,7 +6,10 @@
   'use strict';
 
   const params = typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
-  const mode = (typeof root.BLOOM_PORTAL_MODE === 'string' && root.BLOOM_PORTAL_MODE) || (params && params.get('portal')) || 'standalone';
+  const mode =
+    (typeof root.ACORN_PORTAL_MODE === 'string' && root.ACORN_PORTAL_MODE) ||
+    (params && params.get('portal')) ||
+    'standalone';
 
   let initialized = false;
   let playing = false;
@@ -54,7 +57,7 @@
           }
         }
       } catch (_) {
-        // Always degrade gracefully if SDK unavailable or AdBlocked
+        // Always degrade gracefully if SDK unavailable or ad-blocked
       }
     },
 
@@ -129,7 +132,6 @@
     },
 
     async requestRewardedAd(onPause, onResume) {
-      // Ad-free portals grant hint directly without external ad calls
       if (mode === 'coolmath' || mode === 'standalone' || mode === 'mobile') {
         return true;
       }
@@ -140,7 +142,7 @@
             root.CrazyGames.SDK.ad.requestAd('rewarded', {
               adStarted: () => { if (onPause) onPause(); },
               adFinished: () => { rewarded = true; if (onResume) onResume(); resolve(rewarded); },
-              adError: () => { if (onResume) onResume(); resolve(true); }, // Graceful AdBlock fallback
+              adError: () => { if (onResume) onResume(); resolve(true); },
             });
           });
         } else if (mode === 'poki' && root.PokiSDK?.rewardedBreak) {

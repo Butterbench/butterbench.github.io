@@ -1,4 +1,4 @@
-// Acorn Trail — Pure Puzzle Engine & Exact Backtracking Solver
+// Quillwander — Pure Puzzle Engine & Exact Backtracking Solver
 // Zero dependencies. Works identically in browser (window.AcornEngine) and Node.js (module.exports).
 
 (function (root, factory) {

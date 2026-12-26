@@ -1,4 +1,4 @@
-// Frosty Pip — Storybook Winter Canvas Renderer & Interactive Controller
+// Waddlefloe — Storybook Winter Canvas Renderer & Interactive Controller
 (function () {
   'use strict';
 

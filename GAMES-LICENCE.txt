@@ -1,10 +1,10 @@
-Bloom Beam, Frosty Pip and Acorn Trail
+Petalray, Waddlefloe and Quillwander
 Copyright (c) 2026 Butterbench contributors. All rights reserved.
 
 You may play the games here for free and link to them.
 Please do not copy, change or publish the games elsewhere without permission.
 
-This applies to the folders bloom-beam/, frosty-pip/ and acorn-trail/ only.
+This applies to the folders petalray/, waddlefloe/ and quillwander/ only.
 The tools on this site are under the MIT licence; see the licence file in each tool's folder.
 
 The code, pictures and puzzles were made with the help of AI tools.

@@ -1,4 +1,4 @@
-// Bloom Beam — Pure Optics Raytracer & Exact BFS Solver
+// Petalray — Pure Optics Raytracer & Exact BFS Solver
 // Zero dependencies, works identically in browser (window.BloomEngine) and Node.js (CommonJS/ESM).
 
 (function (root, factory) {

@@ -1,4 +1,4 @@
-// Acorn Trail — Deterministic Daily Puzzle Generator & Streak Helpers
+// Quillwander — Deterministic Daily Puzzle Generator & Streak Helpers
 // Zero dependencies, zero network requests. Works in browser (window.AcornDaily) and Node.js.
 
 (function (root, factory) {
@@ -350,7 +350,7 @@
       : undos === 0
         ? `${totalTiles} tiles · Clean!`
         : `${totalTiles} tiles`;
-    return `Acorn Trail Daily ${dateStr}\n${starRow} (${detail})\nStreak: ${streak}`;
+    return `Quillwander Daily ${dateStr}\n${starRow} (${detail})\nStreak: ${streak}`;
   }
 
   function getActiveStreak(dailyState, todayStr) {

@@ -1,4 +1,4 @@
-// Frosty Pip — Pure Ice-Sliding Puzzle Engine & Exact BFS Solver
+// Waddlefloe — Pure Ice-Sliding Puzzle Engine & Exact BFS Solver
 // Shared between browser (window.FrostyEngine) and Node.js verification tests.
 
 (function (root) {

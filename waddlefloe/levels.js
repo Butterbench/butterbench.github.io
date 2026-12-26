@@ -1,4 +1,4 @@
-// Frosty Pip — 5 Worlds, 30 Levels (BFS-Solver-Verified)
+// Waddlefloe — 5 Worlds, 30 Levels (BFS-Solver-Verified)
 // Legend:
 //   '#' Wall / Snow-Pine / Rock
 //   '.' Smooth Ice

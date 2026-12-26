@@ -1,4 +1,4 @@
-// Frosty Pip — Procedural WebAudio Winter Sound Engine
+// Waddlefloe — Procedural WebAudio Winter Sound Engine
 // Strictly unlocks AudioContext ONLY on first user gesture (Poki / Safari / iOS compliant).
 
 (function (root) {

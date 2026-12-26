@@ -1,4 +1,4 @@
-// Bloom Beam — Deterministic Daily Puzzle Generator & Streak Helpers
+// Petalray — Deterministic Daily Puzzle Generator & Streak Helpers
 // Zero dependencies, zero network requests. Works in browser (window.BloomDaily) and Node.js.
 
 (function (root, factory) {
@@ -440,7 +440,7 @@
   function buildShareText(dateStr, stars, moves, par, streak) {
     const s = Math.max(1, Math.min(3, stars || 1));
     const starRow = '★'.repeat(s) + '☆'.repeat(3 - s);
-    return `Bloom Beam Daily ${dateStr}\n${starRow} (${moves}/${par} par)\nStreak: ${streak}`;
+    return `Petalray Daily ${dateStr}\n${starRow} (${moves}/${par} par)\nStreak: ${streak}`;
   }
 
   function getActiveStreak(dailyState, todayStr) {

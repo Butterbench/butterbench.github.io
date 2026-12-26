@@ -1,4 +1,4 @@
-// Bloom Beam — 30 Solver-Verified Garden Optics Puzzles (5 Worlds)
+// Petalray — 30 Solver-Verified Garden Optics Puzzles (5 Worlds)
 // Directions: 0=N, 1=E, 2=S, 3=W
 // Rotations: 0='/' (N<->E, S<->W), 1='\' (N<->W, S<->E)
 // Colors: 0=SUN, 1=YELLOW, 2=RED, 3=ORANGE(Y|R), 4=BLUE, 5=GREEN(Y|B), 6=PURPLE(R|B)

@@ -1,4 +1,4 @@
-// Acorn Trail — Storybook Woodland Canvas Renderer & Interactive Controller
+// Quillwander — Storybook Woodland Canvas Renderer & Interactive Controller
 (function () {
   'use strict';
 

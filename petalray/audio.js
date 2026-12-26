@@ -1,4 +1,4 @@
-// Bloom Beam — Procedural WebAudio Garden Sound Engine
+// Petalray — Procedural WebAudio Garden Sound Engine
 // Strictly unlocks AudioContext ONLY on first user gesture (Poki / Safari compliant).
 
 (function (root) {

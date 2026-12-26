@@ -1,4 +1,4 @@
-// Acorn Trail — Procedural WebAudio Woodland Marimba / Kalimba Sound Engine
+// Quillwander — Procedural WebAudio Woodland Marimba / Kalimba Sound Engine
 // Strictly unlocks AudioContext ONLY on first user gesture (Poki / Safari / iOS compliant).
 
 (function (root) {
